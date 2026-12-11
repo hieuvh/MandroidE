@@ -6,7 +6,7 @@ struct ControlsWorkspaceView: View {
     let profile: DeviceProfile
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            SectionHeading(title: "Điều khiển game", subtitle: "Ánh xạ phím và chuột được lưu riêng cho từng máy.")
+            SectionHeading(title: "Game Controls", subtitle: "Keyboard and mouse mappings are saved separately for each device.")
             GameControlsSettingsView(model: model, profile: profile).sectionSurface()
         }
     }

@@ -1,40 +1,40 @@
-# Khóa con trỏ và điều khiển camera FPS — 0.10.1
+# FPS Mouse Capture and Camera Controls
 
-## Sử dụng
+Behavior described through 0.10.1.
 
-1. Dùng màn hình nhúng hoặc cửa sổ tách MandroidE. Bật ánh xạ game bằng biểu tượng tay cầm hoặc F8 / Fn-F8.
-2. Chọn **Sắp xếp**, kéo **CAM** vào vùng trống dùng xoay camera, **BẮN** vào nút bắn và **NGẮM** vào nút ngắm của game; chọn **Xong**.
-3. Nhấn nút tâm ngắm hoặc **F9 / Fn-F9** để khóa con trỏ. Chuột di chuyển tương đối để xoay camera; chuột trái/phải giữ các nút bắn/ngắm độc lập với WASD và Space/E/Q/R/F.
-4. **Escape hoặc F9** nhả toàn bộ điểm chạm, hiện con trỏ và trả chuột về macOS. Escape khi đang khóa không gửi Back vào game; nhấn Escape lần tiếp theo khi đã mở khóa vẫn có chức năng Back thông thường.
+## Usage
 
-Nút ngắm có thể giữ hoặc bật/tắt tùy game. Ví dụ Valu trên Android dùng bật/tắt: nhấn phải một lần để ngắm và lần nữa để thoát ngắm. Nhả điểm chạm không tự tắt trạng thái ngắm mà game đã bật.
+1. Use the embedded or detached MandroidE display. Enable game mapping with the gamepad button or **F8 / Fn-F8**.
+2. Select **Arrange**. Position **CAM** over the camera region, **FIRE** over the fire button, and **AIM** over the aim button. Select **Done**.
+3. Press the crosshair button or **F9 / Fn-F9** to capture the mouse. Relative movement controls the camera. Left/right mouse buttons hold fire/aim independently of WASD and Space/E/Q/R/F.
+4. **Escape or F9** releases all touches, shows the cursor, and returns control to macOS. Escape while captured does not send Back to Android. A subsequent Escape after release retains normal Back behavior.
 
-**Công cụ và cấu hình → Chuột FPS** có độ nhạy 0,1–5×, đảo chiều dọc, vị trí camera, phạm vi 5–40% cạnh ngắn, vị trí bắn/ngắm và tùy chọn tắt chuột phải. Độ nhạy chuẩn hóa theo cạnh ngắn Android: 1× tương ứng một pixel trên mỗi đơn vị delta chuột khi cạnh ngắn là 720 pixel. macOS vẫn có thể áp dụng gia tốc chuột cho NSEvent; đây không phải đầu vào raw từ thiết bị.
+Aim may be held or toggled by the game. Valu uses a toggle: right-click once to aim and again to exit. Releasing a touch does not clear an aim state already toggled inside the game.
 
-Chế độ khóa không tự bật khi boot, kết nối lại hoặc mở lại ứng dụng. Trackpad đa điểm, thao tác chạm tuyệt đối, Option-kéo và cuộn bị tạm ngưng trong lúc khóa. Mở menu/công cụ, chuyển ứng dụng, mất focus, thu nhỏ/đổi kích thước/đổi màn hình hoặc dừng luồng đều trả chuột về macOS và nhả các ngón đang giữ. Cửa sổ Android Emulator gốc không dùng chế độ này.
+**Controls → FPS Mouse** provides sensitivity 0.1–5×, invert Y, camera position, radius 5–40% of the shorter edge, fire/aim positions, and right-click enablement. Sensitivity is normalized to Android's shorter edge: at 720 pixels, 1× means one pixel per mouse delta unit. macOS may accelerate NSEvent deltas; this is not raw device input.
 
-## Cơ chế
+Capture never activates automatically on boot, reconnect, or app launch. Absolute touch, Option-drag, trackpad multitouch, and scrolling pause while captured. Menus/tools, app switching, focus loss, minimization, resizing, display changes, or stream shutdown release capture and held touches. The native Android Emulator window does not use this mode.
 
-Core Graphics tách chuyển động chuột khỏi vị trí con trỏ; con trỏ được đặt giữa vùng Android và ẩn bằng một cặp hide/show cân bằng. NSView nhận delta từ mouseMoved và cả các sự kiện kéo khi giữ chuột. Không dùng event tap, không bắt phím toàn hệ thống hay xin quyền Input Monitoring.
+## Implementation
 
-Từ 0.10.1, sự kiện có delta bằng 0 nhưng vị trí thay đổi dùng hiệu tọa độ AppKit làm dự phòng. Delta gốc vẫn được ưu tiên và không cộng thêm hiệu tọa độ. Mốc tọa độ được xóa khi nhả đầu vào và đặt lại ở tâm khi khóa chuột, tránh dùng vị trí từ phiên trước.
+Core Graphics decouples mouse movement from cursor position. The pointer is centered in Android and hidden with balanced hide/show calls. NSView receives mouseMoved and drag deltas. No event tap, global keyboard capture, or Input Monitoring permission is used.
 
-Camera là một ngón có ID riêng, khác WASD, bắn, ngắm và các phím hành động. Chuyển động nhỏ tích lũy phần lẻ để tránh mất độ nhạy. Khi đến mép vùng camera, bộ điều khiển gửi UP rồi DOWN ở tâm, sau đó tiếp tục di chuyển theo cùng hướng; không gửi MOVE kéo từ mép ngược về tâm. Delta không hợp lệ bị bỏ qua và delta cực lớn được giới hạn để không tạo hàng đợi gói vô hạn. Tổng số ngón vẫn giới hạn 10.
+Since 0.10.1, zero-delta events with changed positions use AppKit coordinate differences as a fallback. Native deltas take priority and are not added to coordinate differences. The baseline is cleared on release and reset to center on capture to avoid using a previous session's position.
 
-Cấu hình FPS lưu riêng trong profile và theo bản sao lưu/nhân bản format 3. Hồ sơ và gói format 2 từ bản 0.9 giữ bố cục cũ, nhận giá trị FPS mặc định. Ứng dụng 0.10 vẫn đọc gói format 1/2/3; ứng dụng 0.9 từ chối format 3.
+The camera uses its own finger ID, separate from WASD, fire, aim, and action keys. Fractional motion accumulates. At the camera-region edge, the controller sends UP and DOWN at center, then continues in the same direction; it does not drag back across the region. Invalid deltas are discarded and extreme deltas are bounded to prevent unlimited packet queues. The ten-finger limit remains enforced.
 
-## Kiểm tra
+FPS settings are stored in profiles and archive format 3. Version 0.9 profiles/format 2 retain mappings and receive FPS defaults. Version 0.10 onward reads formats 1/2/3; 0.9 rejects format 3.
 
-`FPSInputTests` kiểm tra delta tương đối, phần lẻ, độ nhạy theo độ phân giải, đảo Y, đặt lại camera không đổi hướng, WASD/bắn/ngắm độc lập, nhả nút, giới hạn ngón/gói, NaN/infinity và migration hồ sơ 0.9. `DeviceArchiveTests` kiểm tra FPS qua backup/restore/clone và tương thích gói cũ.
+## Verification
 
-Bản 0.10.0 đã qua **113 test trong 15 suite**, gồm QCOW thực và kiểm tra phím lặp không giành lại điểm chạm sau Escape/mất focus. Hồi quy cũng phát hiện khóa dữ liệu có thể còn bị tiến trình con vừa spawn giữ đến trước exec; chủ sở hữu nay nhả flock rõ ràng trước close. [Nhật ký kiểm thử 0.10.0](fps-evidence/full-tests.log).
+`FPSInputTests` covers relative/fractional deltas, resolution scaling, invert Y, camera recentering, independent WASD/fire/aim, release, finger/packet limits, NaN/infinity, and 0.9 migration. `DeviceArchiveTests` covers FPS backup/restore/clone and older archives.
 
-Bản 0.10.1 đã qua **116 test trong 15 suite**, gồm ba kiểm thử mới cho sự kiện tọa độ tuyệt đối, ưu tiên delta gốc và đặt lại mốc tọa độ. Đã thử trên game Valu thực tế: WASD, camera ngang/dọc và kéo dài, bắn, bật/tắt ngắm, phối hợp di chuyển với bắn/ngắm và Escape mở khóa. Xem [báo cáo game](fps-game-testing.md) và [nhật ký 0.10.1](fps-game-evidence/full-tests.log).
+0.10.0 passed **113 tests in 15 suites**, including real QCOW and ensuring repeated keys cannot reacquire touches after Escape/focus loss. Regression testing also found a child could retain a data lock briefly before exec; the owner now explicitly unlocks flock before close. [0.10.0 log](fps-evidence/full-tests.log).
 
-Kiểm tra Android dùng APK ghi MotionEvent trên AVD AOSP API 35 ARM64 riêng, ở 720 × 1280 và 1280 × 720. Không dùng tài khoản hoặc userdata máy hiện có. Chưa xác minh hiệu năng, độ trễ hoặc tương thích game thương mại.
+0.10.1 passed **116 tests in 15 suites**, including absolute-position fallback, native-delta priority, and baseline reset. Valu testing covered WASD, horizontal/vertical/sustained camera motion, fire, aim toggling, combined controls, and Escape. See the [game report](fps-game-testing.md) and [0.10.1 log](fps-game-evidence/full-tests.log).
 
-Android đã nhận đúng 4 ngón camera + WASD + bắn + ngắm đồng thời, tọa độ khớp trong sai số 2 px; đặt lại camera giữ nguyên ba ngón còn lại. Nhả toàn bộ và dừng luồng đều kết thúc ở active = 0. Xem [kết quả](fps-evidence/result.json), [nhật ký](fps-evidence/probe.log), [sự kiện dọc](fps-evidence/portrait-touch.json) và [sự kiện ngang](fps-evidence/landscape-touch.json).
+A MotionEvent fixture ran on separate AOSP API 35 ARM64 devices at 720 × 1280 and 1280 × 720. It received camera + WASD + fire + aim simultaneously with ≤ 2 px error. Camera recentering retained the other three fingers. Release and stream shutdown ended at active = 0. Evidence: [result](fps-evidence/result.json), [log](fps-evidence/probe.log), [portrait](fps-evidence/portrait-touch.json), [landscape](fps-evidence/landscape-touch.json). These checks do not establish performance, latency, or commercial-game compatibility.
 
-Ở lần kiểm tra 0.10.0, F9 chuyển nút thành **Mở khóa chuột FPS** và hiện trạng thái khóa; Escape mở khóa mà APK vẫn ở Activity đo sự kiện. Chuột trái truyền được DOWN/UP vào APK. Công cụ tự động hóa UI timeout trước khi kiểm tra lại F9 và mất focus; sample tiến trình cho thấy main thread vẫn xử lý vòng lặp sự kiện bình thường. Kéo chuột tổng hợp chưa xác minh được delta tương đối ở bản này; chưa thử chuột vật lý. [Quan sát UI 0.10.0](fps-evidence/ui-result.json) và [MotionEvent từ UI](fps-evidence/ui-touch.json).
+In the 0.10.0 UI check, F9 changed the button to Release FPS Mouse and showed capture state. Escape released capture while the fixture Activity remained open. Left-click delivered DOWN/UP. UI automation timed out before a second F9/focus-loss check; process sampling showed the main thread still running its event loop. Synthetic drags did not verify relative deltas in that build, and no physical mouse test was performed. [UI observations](fps-evidence/ui-result.json), [UI MotionEvents](fps-evidence/ui-touch.json).
 
-Tham khảo: [Apple: liên kết chuột và con trỏ](https://developer.apple.com/documentation/coregraphics/cgassociatemouseandmousecursorposition(_:)), [Apple: di chuyển con trỏ không phát sinh sự kiện](https://developer.apple.com/documentation/coregraphics/cgwarpmousecursorposition(_:)), [Apple Game Porting Toolkit: mouse và cursor](https://github.com/apple/game-porting-toolkit/blob/main/game-porting-skills/skills/setting-up-macos-window/references/mouse-and-cursor.md).
+References: [mouse/cursor association](https://developer.apple.com/documentation/coregraphics/cgassociatemouseandmousecursorposition(_:)), [cursor warping](https://developer.apple.com/documentation/coregraphics/cgwarpmousecursorposition(_:)), [Apple Game Porting Toolkit mouse guidance](https://github.com/apple/game-porting-toolkit/blob/main/game-porting-skills/skills/setting-up-macos-window/references/mouse-and-cursor.md).

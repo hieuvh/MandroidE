@@ -50,8 +50,8 @@ struct AndroidScreenView: NSViewRepresentable {
         layer?.addSublayer(videoLayer)
         setAccessibilityElement(true)
         setAccessibilityRole(.image)
-        setAccessibilityLabel("Màn hình Android tương tác")
-        setAccessibilityHelp("Nhấp để chạm, kéo để vuốt; dùng bàn phím để nhập và Command-V để dán vào Android.")
+        setAccessibilityLabel("Interactive Android display")
+        setAccessibilityHelp("Click to tap and drag to swipe. Type with the keyboard and press Command-V to paste into Android.")
         display.onVideoEvent = { [weak self] event in self?.consume(event) }
         display.onReset = { [weak self] in self?.reset() }
         display.onReleaseInput = { [weak self] in self?.releasePackets() ?? [] }
@@ -142,7 +142,7 @@ struct AndroidScreenView: NSViewRepresentable {
             return
         }
         let nals = DisplayProtocol.annexBNALUnits(packet.data)
-        guard !nals.isEmpty else { throw MandroidError.message("Luồng H.264 không có NAL hợp lệ.") }
+        guard !nals.isEmpty else { throw MandroidError.message("The H.264 stream contains no valid NAL units.") }
         var parametersChanged = false
         for nal in nals {
             switch (nal.first ?? 0) & 0x1f {
@@ -161,7 +161,7 @@ struct AndroidScreenView: NSViewRepresentable {
                         nalUnitHeaderLength: 4, formatDescriptionOut: &format)
                 }
             }
-            guard status == noErr else { throw MandroidError.message("Không khởi tạo được bộ giải mã H.264 (\(status)).") }
+            guard status == noErr else { throw MandroidError.message("Unable to initialize the H.264 decoder (\(status)).") }
         }
         if packet.isConfiguration { return }
         guard let format else { return }
@@ -177,11 +177,11 @@ struct AndroidScreenView: NSViewRepresentable {
         let allocation = CMBlockBufferCreateWithMemoryBlock(allocator: kCFAllocatorDefault, memoryBlock: nil,
             blockLength: avcc.count, blockAllocator: kCFAllocatorDefault, customBlockSource: nil,
             offsetToData: 0, dataLength: avcc.count, flags: 0, blockBufferOut: &block)
-        guard allocation == noErr, let block else { throw MandroidError.message("Không cấp được bộ đệm video.") }
+        guard allocation == noErr, let block else { throw MandroidError.message("Unable to allocate the video buffer.") }
         let copied = avcc.withUnsafeBytes {
             CMBlockBufferReplaceDataBytes(with: $0.baseAddress!, blockBuffer: block, offsetIntoDestination: 0, dataLength: avcc.count)
         }
-        guard copied == noErr else { throw MandroidError.message("Không đọc được khung hình H.264.") }
+        guard copied == noErr else { throw MandroidError.message("Unable to read the H.264 frame.") }
         var timing = CMSampleTimingInfo(duration: .invalid,
             presentationTimeStamp: CMTime(value: Int64(clamping: packet.timestamp), timescale: 1_000_000), decodeTimeStamp: .invalid)
         var size = avcc.count
@@ -189,7 +189,7 @@ struct AndroidScreenView: NSViewRepresentable {
         let status = CMSampleBufferCreateReady(allocator: kCFAllocatorDefault, dataBuffer: block, formatDescription: format,
             sampleCount: 1, sampleTimingEntryCount: 1, sampleTimingArray: &timing,
             sampleSizeEntryCount: 1, sampleSizeArray: &size, sampleBufferOut: &sample)
-        guard status == noErr, let sample else { throw MandroidError.message("Không dựng được khung hình Android (\(status)).") }
+        guard status == noErr, let sample else { throw MandroidError.message("Unable to render the Android frame (\(status)).") }
         if let attachments = CMSampleBufferGetSampleAttachmentsArray(sample, createIfNecessary: true) {
             let dictionary = unsafeBitCast(CFArrayGetValueAtIndex(attachments, 0), to: CFMutableDictionary.self)
             CFDictionarySetValue(dictionary, Unmanaged.passUnretained(kCMSampleAttachmentKey_DisplayImmediately).toOpaque(),
@@ -198,7 +198,7 @@ struct AndroidScreenView: NSViewRepresentable {
                                   Unmanaged.passUnretained(packet.isKeyFrame ? kCFBooleanFalse : kCFBooleanTrue).toOpaque())
         }
         if videoLayer.status == .failed {
-            let message = videoLayer.error?.localizedDescription ?? "Bộ giải mã video cần kết nối lại."
+            let message = videoLayer.error?.localizedDescription ?? "The video decoder needs to reconnect."
             videoLayer.flushAndRemoveImage()
             throw MandroidError.message(message)
         }

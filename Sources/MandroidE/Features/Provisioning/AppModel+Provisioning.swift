@@ -7,7 +7,7 @@ extension AppModel {
         guard let selected, session.state == .stopped else { return }
         pendingProvisionID = nil
         perform(kind: .provisioning) {
-            self.notice = "Đang kiểm tra các gói ổn định từ Google…"
+            self.notice = "Checking stable packages from Google…"
             defer { self.notice = nil }
             self.pendingPlan = try await SDKRepository.resolve(flavor: selected.imageFlavor, version: selected.androidVersion)
             self.showLicenses = true
@@ -17,7 +17,7 @@ extension AppModel {
     func acceptAndInstall() {
         guard let plan = pendingPlan else { return }
         showLicenses = false
-        installProgress = InstallProgress(message: "Đang chuẩn bị…", fraction: 0)
+        installProgress = InstallProgress(message: "Preparing…", fraction: 0)
         perform(kind: .provisioning) {
             defer { self.installProgress = nil; self.pendingPlan = nil }
             let model = self
@@ -30,7 +30,7 @@ extension AppModel {
             self.refreshRuntimes()
             self.magiskProfiles = Set(self.profiles.filter { MagiskInstallation.isInstalled(paths: self.paths, profile: $0) }.map(\.id))
             let flavor = try plan.imageFlavor()
-            self.session.appendLog("Đã cài runtime \(try plan.androidVersion().title) \(flavor.title) từ Google.")
+            self.session.appendLog("Installed the \(try plan.androidVersion().title) \(flavor.title) runtime from Google.")
             self.pendingPlan = nil
             if let id = self.pendingProvisionID {
                 self.pendingProvisionID = nil
@@ -53,11 +53,11 @@ extension AppModel {
     func provisionAndStart(id: UUID) async throws {
         guard let profile = profiles.first(where: { $0.id == id }), session.state == .stopped else { return }
         if !paths.isInstalled(for: profile.imageFlavor, version: profile.androidVersion) {
-            workStatus = "Đang chuẩn bị \(profile.androidVersion.title)…"
+            workStatus = "Preparing \(profile.androidVersion.title)…"
             let plan = try await SDKRepository.resolve(flavor: profile.imageFlavor, version: profile.androidVersion)
             pendingPlan = plan
             if !RuntimeInstaller(paths: paths).licensesAccepted(for: plan) { showLicenses = true; return }
-            installProgress = InstallProgress(message: "Đang cài runtime…", fraction: 0)
+            installProgress = InstallProgress(message: "Installing runtime…", fraction: 0)
             defer { installProgress = nil }
             try await RuntimeInstaller(paths: paths).install(plan) { [weak self] progress in
                 Task { @MainActor [weak self] in
@@ -73,15 +73,15 @@ extension AppModel {
 
     func launch(id: UUID) async throws {
         guard var profile = profiles.first(where: { $0.id == id }), session.state == .stopped else { return }
-        workStatus = "Đang khởi động \(profile.androidVersion.title)…"
+        workStatus = "Starting \(profile.androidVersion.title)…"
         if profile.writableSystem, profile.imageFlavor.supportsRoot, !profile.rootEnabled {
             profile.rootEnabled = true
-            guard update(profile) else { throw MandroidError.message("Không lưu được cấu hình ghi /system.") }
+            guard update(profile) else { throw MandroidError.message("Unable to save writable /system settings.") }
         }
         if profile.automaticRoot, profile.imageFlavor == .googlePlay, !profile.magiskEnabled,
            MagiskInstallation.isInstalled(paths: paths, profile: profile) {
             profile.magiskEnabled = true
-            guard update(profile) else { throw MandroidError.message("Không lưu được cấu hình root.") }
+            guard update(profile) else { throw MandroidError.message("Unable to save root settings.") }
         }
         activeDisplayMode = profile.displayMode
         isEditingGameControls = false
@@ -89,20 +89,20 @@ extension AppModel {
         try await session.start(profile, headless: profile.displayMode == .embedded)
         try await startDisplay()
         if profile.automaticRoot, profile.imageFlavor == .googlePlay, !profile.magiskEnabled {
-            workStatus = "Đang cài Magisk \(MagiskRelease.compatible(with: profile.androidVersion).version)…"
+            workStatus = "Installing Magisk \(MagiskRelease.compatible(with: profile.androidVersion).version)…"
             try await session.installMagisk(for: profile)
             magiskProfiles.insert(profile.id)
             await display.stop(); await session.stop()
             profile.magiskEnabled = true
-            guard update(profile) else { throw MandroidError.message("Không lưu được cấu hình Magisk.") }
-            workStatus = "Đang khởi động lại với Magisk…"
+            guard update(profile) else { throw MandroidError.message("Unable to save Magisk settings.") }
+            workStatus = "Rebooting with Magisk…"
             try await session.start(profile, headless: activeDisplayMode == .embedded)
             try await startDisplay()
         }
         let hadSystemOverlay = try await session.hasManagedSystemOverlay()
         do {
             if profile.automaticRoot, session.magiskAvailable {
-                workStatus = "Cấp quyền cho Shell trong hộp thoại Magisk để hoàn tất root…"
+                workStatus = "Grant Shell access in the Magisk dialog to finish root setup…"
                 try await session.openMagisk()
                 try await session.verifyMagiskRoot()
             }
@@ -121,7 +121,7 @@ extension AppModel {
 
     func activateSystemWrites(_ profile: DeviceProfile) async throws {
         if try await session.prepareSystemWriteBoot() {
-            workStatus = "Đang khởi động lại để áp dụng tùy chọn ghi /system…"
+            workStatus = "Rebooting to apply writable /system settings…"
             try? await frida.stop()
             await capturePolicy.stop()
             await display.stop(); await session.stop()
@@ -129,14 +129,14 @@ extension AppModel {
             try await startDisplay()
             if session.magiskAvailable { try await session.verifyMagiskRoot() }
             guard try await !session.prepareSystemWriteBoot() else {
-                throw MandroidError.message("Lớp ghi /system chưa chạy trong giai đoạn boot. Kiểm tra boot.log của lớp ghi.")
+                throw MandroidError.message("The /system write layer did not start during boot. Check its boot.log.")
             }
         }
         if profile.writableSystem {
-            workStatus = "Đang xác minh ghi /system…"
+            workStatus = "Verifying /system write access…"
             notice = try await session.remountSystem()
         } else {
-            notice = "Đã tắt lớp ghi /system và trở về hệ thống gốc."
+            notice = "Disabled the /system write layer and restored the original system."
         }
         await applyCapturePolicy(profile)
     }

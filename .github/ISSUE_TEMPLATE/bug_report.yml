@@ -1,40 +1,40 @@
-name: Báo lỗi
-description: Báo hành vi có thể tái hiện trong MandroidE.
+name: Bug report
+description: Report reproducible behavior in MandroidE.
 title: "[Bug] "
 body:
   - type: markdown
     attributes:
       value: |
-        Với lỗi bảo mật, xem SECURITY.md và dùng kênh báo riêng tư.
-        Không gửi tài khoản, token, userdata, backup máy hoặc log chưa làm sạch.
+        For security issues, use the private reporting process in SECURITY.md.
+        Do not share accounts, tokens, userdata, device backups, or unsanitized logs.
   - type: input
     id: version
     attributes:
-      label: Phiên bản app hoặc commit
+      label: App version or commit
     validations:
       required: true
   - type: input
     id: environment
     attributes:
-      label: Môi trường
-      description: macOS, CPU, Android API/flavor/revision và root/Frida nếu liên quan.
+      label: Environment
+      description: macOS, CPU, Android API/flavor/revision, and root/Frida configuration if relevant.
     validations:
       required: true
   - type: textarea
     id: reproduction
     attributes:
-      label: Các bước tái hiện
-      description: Ưu tiên máy disposable và APK fixture không có dữ liệu cá nhân.
+      label: Steps to reproduce
+      description: Prefer a disposable device and a fixture APK without personal data.
     validations:
       required: true
   - type: textarea
     id: behavior
     attributes:
-      label: Kết quả mong đợi và kết quả thực tế
+      label: Expected and actual behavior
     validations:
       required: true
   - type: textarea
     id: evidence
     attributes:
-      label: Log hoặc ảnh đã làm sạch
-      description: Nêu cả những lượt thất bại; không đính kèm binary bên thứ ba khi chưa có quyền phân phối.
+      label: Sanitized logs or screenshots
+      description: Include failed attempts. Do not attach third-party binaries without redistribution permission.

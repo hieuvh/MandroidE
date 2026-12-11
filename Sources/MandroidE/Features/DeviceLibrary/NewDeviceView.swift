@@ -7,35 +7,35 @@ struct NewDeviceView: View {
     @State private var customHardware = false
     var body: some View {
         VStack(alignment: .leading, spacing: 20) {
-            SheetHeader(title: "Máy ảo mới", subtitle: "Chọn một cấu hình. Mỗi máy có dữ liệu ứng dụng riêng.")
+            SheetHeader(title: "New Device", subtitle: "Choose a configuration. Each device has its own app data.")
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Tên máy").font(.callout.weight(.medium))
-                        TextField("Tên máy", text: $draft.name).textFieldStyle(.roundedBorder)
-                            .accessibilityLabel("Tên máy ảo")
+                        Text("Device name").font(.callout.weight(.medium))
+                        TextField("Device name", text: $draft.name).textFieldStyle(.roundedBorder)
+                            .accessibilityLabel("Device name")
                             .onSubmit(create)
                     }
                     HStack(spacing: 16) {
                         VStack(alignment: .leading, spacing: 6) {
                             Text("Android").font(.callout.weight(.medium))
-                            Picker("Phiên bản Android", selection: $draft.version) {
+                            Picker("Android version", selection: $draft.version) {
                                 ForEach(AndroidVersion.allCases.reversed()) { Text("\($0.title) · API \($0.rawValue)").tag($0) }
                             }.labelsHidden()
                         }
                         VStack(alignment: .leading, spacing: 6) {
-                            Text("Loại ảnh").font(.callout.weight(.medium))
-                            Picker("Loại ảnh Android", selection: $draft.flavor) {
+                            Text("System image").font(.callout.weight(.medium))
+                            Picker("Android system image", selection: $draft.flavor) {
                                 Text("Google Play").tag(SystemImageFlavor.googlePlay)
                                 Text("AOSP").tag(SystemImageFlavor.aosp)
                             }.labelsHidden()
                         }
                     }
-                    Text(draft.flavor == .googlePlay ? "Có Play Store và Play Services. Hỗ trợ root qua Magisk." : "Hỗ trợ ADB root và ghi /system. Không có dịch vụ Google.")
+                    Text(draft.flavor == .googlePlay ? "Includes the Play Store and Play Services. Supports root through Magisk." : "Supports ADB root and writable /system. Google services are not included.")
                         .font(.caption).foregroundStyle(.secondary)
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Mẫu thiết bị").font(.callout.weight(.medium))
-                        Picker("Mẫu thiết bị", selection: Binding(get: { draft.preset }, set: { preset in
+                        Text("Device preset").font(.callout.weight(.medium))
+                        Picker("Device preset", selection: Binding(get: { draft.preset }, set: { preset in
                             draft.selectPreset(preset)
                             if preset == .custom { customHardware = true }
                         })) {
@@ -46,31 +46,31 @@ struct NewDeviceView: View {
                         HStack(spacing: 8) { hardwareSummary }
                         VStack(alignment: .leading, spacing: 8) { hardwareSummary }
                     }
-                    DisclosureGroup("Tùy chỉnh phần cứng", isExpanded: $customHardware) {
+                    DisclosureGroup("Customize Hardware", isExpanded: $customHardware) {
                         DeviceConfigurationFields(hardware: $draft.hardware, memoryMB: $draft.memoryMB, cpuCount: $draft.cpuCount, showsPreset: false)
                             .padding(.top, 12)
                     }
                     Divider()
-                    Toggle("Tạo và root tự động", isOn: $draft.automaticRoot)
+                    Toggle("Set Up Root Automatically", isOn: $draft.automaticRoot)
                     Text(draft.automaticRoot
-                         ? (draft.flavor == .googlePlay ? "Cài Magisk \(MagiskRelease.compatible(with: draft.version).version), khởi động lại và xác minh root. Lần đầu cần cấp quyền cho Shell trong Android." : "Bật và xác minh ADB root UID 0 khi khởi động.")
-                         : "Tạo máy với ảnh Android gốc, chưa bật root.")
+                         ? (draft.flavor == .googlePlay ? "Install Magisk \(MagiskRelease.compatible(with: draft.version).version), reboot, and verify root. Grant Shell root access in Android on first use." : "Enable and verify ADB root (UID 0) on boot.")
+                         : "Create a device with the original Android image and root disabled.")
                         .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-                    DisclosureGroup("Chụp nội dung được bảo vệ") {
+                    DisclosureGroup("Capture Protected Content") {
                         VStack(alignment: .leading, spacing: 8) {
-                            Toggle("Tắt FLAG_SECURE trong máy ảo", isOn: $draft.disableSecureFlag)
-                            Text("Cần root UID 0. Nội dung bảo vệ, kể cả màn hình xác thực, có thể xuất hiện trong ảnh chụp và video.").font(.caption).foregroundStyle(.secondary)
+                            Toggle("Disable FLAG_SECURE in This Device", isOn: $draft.disableSecureFlag)
+                            Text("Requires root (UID 0). Protected content, including authentication screens, may appear in screenshots and video.").font(.caption).foregroundStyle(.secondary)
                         }.padding(.top, 10)
                     }
-                    Toggle("Cài runtime còn thiếu và khởi động ngay", isOn: $draft.launchImmediately).disabled(model.session.state != .stopped)
-                    if model.session.state != .stopped { InlineNotice(message: "Tắt máy đang chạy rồi khởi động máy mới để thực hiện thiết lập.") }
+                    Toggle("Install Missing Runtime and Start Now", isOn: $draft.launchImmediately).disabled(model.session.state != .stopped)
+                    if model.session.state != .stopped { InlineNotice(message: "Stop the running device, then start the new device to complete setup.") }
                     if let validation = draft.validationMessage { InlineNotice(message: validation, symbol: "exclamationmark.triangle") }
                 }.padding(.trailing, 4)
             }
             HStack {
                 Spacer()
-                Button("Hủy") { model.showNewDevice = false }.keyboardShortcut(.cancelAction)
-                Button("Tạo máy ảo", action: create).buttonStyle(PrimaryActionStyle()).keyboardShortcut(.defaultAction)
+                Button("Cancel") { model.showNewDevice = false }.keyboardShortcut(.cancelAction)
+                Button("Create Device", action: create).buttonStyle(PrimaryActionStyle()).keyboardShortcut(.defaultAction)
                     .disabled(draft.validationMessage != nil || model.isWorking)
             }
         }.padding(28).frame(width: 600, height: 720).tint(AppTheme.accent)

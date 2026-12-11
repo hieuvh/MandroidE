@@ -8,11 +8,11 @@ struct EmbeddedPlayerView: View {
     private var running: Bool { model.selectedIsRunning }
     private var native: Bool { model.activeDisplayMode == .nativeWindow }
     private var displayHint: String {
-        if model.isPointerCaptured { return "Chuột FPS đã khóa · Di chuột để xoay camera · Trái: bắn · Phải: ngắm · Esc / F9: mở khóa" }
+        if model.isPointerCaptured { return "FPS Mouse Captured · Move to look · Left: fire · Right: aim · Esc / F9: release" }
         if running, model.selected?.disableSecureFlag == true, !model.capturePolicy.isActive {
             return model.capturePolicy.status
         }
-        return native ? "Hiển thị trực tiếp bằng Android Emulator" : "Nhấp để chạm · Kéo để vuốt · ⌘V để dán"
+        return native ? "Native rendering in Android Emulator" : "Click to tap · Drag to swipe · ⌘V to paste"
     }
 
     var body: some View {
@@ -25,25 +25,25 @@ struct EmbeddedPlayerView: View {
                 if !native {
                     Button { model.toggleGameControls() } label: {
                         Image(systemName: model.selected?.gameControls.enabled == true ? "gamecontroller.fill" : "gamecontroller")
-                    }.help("Bật/tắt ánh xạ phím game · F8 / ⌘⇧G").accessibilityLabel("Bật/tắt ánh xạ phím game").disabled(!ready || model.isWorking)
+                    }.help("Toggle Game Key Mapping · F8 / ⌘⇧G").accessibilityLabel("Toggle Game Key Mapping").disabled(!ready || model.isWorking)
                     if model.selected?.gameControls.enabled == true {
                         Button { model.togglePointerCapture() } label: {
                             Image(systemName: model.isPointerCaptured ? "viewfinder.circle.fill" : "viewfinder.circle")
-                        }.help("Khóa/mở chuột FPS · F9 / Fn-F9 · Escape để thoát")
-                            .accessibilityLabel(model.isPointerCaptured ? "Mở khóa chuột FPS" : "Khóa chuột FPS")
+                        }.help("Capture or release FPS mouse · F9 / Fn-F9 · Escape to release")
+                            .accessibilityLabel(model.isPointerCaptured ? "Release FPS Mouse" : "Capture FPS Mouse")
                             .disabled(!model.isPointerCaptured && !model.canCapturePointer)
-                        Button(model.isEditingGameControls ? "Xong" : "Sắp xếp") { model.editGameControls(!model.isEditingGameControls) }
+                        Button(model.isEditingGameControls ? "Done" : "Arrange") { model.editGameControls(!model.isEditingGameControls) }
                             .disabled(!ready || model.isWorking)
                     }
                     Button {
                         if model.isDisplayDetached { model.attachDisplay() } else { model.detachDisplay() }
                     } label: {
-                        Label(model.isDisplayDetached ? "Gắn lại" : "Tách màn hình", systemImage: model.isDisplayDetached ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
-                    }.labelStyle(.iconOnly).fixedSize().help(model.isDisplayDetached ? "Đưa màn hình Android về cửa sổ chính" : "Mở màn hình Android trong cửa sổ riêng, không khởi động lại máy")
+                        Label(model.isDisplayDetached ? "Dock" : "Detach Display", systemImage: model.isDisplayDetached ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
+                    }.labelStyle(.iconOnly).fixedSize().help(model.isDisplayDetached ? "Return the Android display to the main window" : "Open the Android display in a separate window without rebooting")
                 }
                 if model.session.rootActive == true {
                     if model.isDisplayDetached || model.showInspector {
-                        Image(systemName: "lock.open").foregroundStyle(accent).help("Root đã xác minh · UID 0")
+                        Image(systemName: "lock.open").foregroundStyle(accent).help("Root Verified · UID 0")
                     } else {
                         Label(model.session.magiskAvailable ? "Magisk · UID 0" : "ADB · UID 0", systemImage: "lock.open")
                             .font(.caption).foregroundStyle(accent)
@@ -52,8 +52,8 @@ struct EmbeddedPlayerView: View {
                 Button {
                     if model.session.state == .starting { model.cancel() } else { model.stop() }
                 } label: {
-                    Label(model.session.state == .starting ? "Hủy" : "Tắt máy", systemImage: "power")
-                }.labelStyle(.iconOnly).fixedSize().help("Tắt máy ảo và lưu dữ liệu Android").disabled(model.isWorking && model.session.state != .starting)
+                    Label(model.session.state == .starting ? "Cancel" : "Stop Device", systemImage: "power")
+                }.labelStyle(.iconOnly).fixedSize().help("Stop the device and save Android data").disabled(model.isWorking && model.session.state != .starting)
             }.padding(.horizontal, 20).padding(.vertical, 14)
             Divider()
             HStack(spacing: 0) {
@@ -62,17 +62,17 @@ struct EmbeddedPlayerView: View {
                     if native {
                         VStack(spacing: 16) {
                             Image(systemName: "macwindow.on.rectangle").font(.system(size: 42))
-                            Text("Android đang ở cửa sổ riêng").font(.title3)
-                            Text("Dùng chuột và bàn phím trực tiếp trong Android Emulator.\nChế độ này không cần mã hóa và truyền video về MandroidE.")
+                            Text("Android Is in a Separate Window").font(.title3)
+                            Text("Use the mouse and keyboard directly in Android Emulator.\nThis mode avoids encoding and streaming video back to MandroidE.")
                                 .multilineTextAlignment(.center).foregroundStyle(.secondary)
-                            Text("Muốn đổi chế độ hiển thị, tắt máy rồi mở Cấu hình.").font(.caption).foregroundStyle(.secondary)
+                            Text("To change the display mode, stop the device and open Configuration.").font(.caption).foregroundStyle(.secondary)
                         }.padding(32)
                     } else {
                     AndroidScreenView(view: model.videoView)
                     if ready { GameControlsOverlay(model: model) }
                     if model.isPointerCaptured {
                         VStack(spacing: 0) {
-                            Text("CHUỘT FPS ĐÃ KHÓA · Esc / F9 để mở")
+                            Text("FPS MOUSE CAPTURED · Esc / F9 to release")
                                 .font(.caption2.weight(.semibold)).padding(8).background(.ultraThinMaterial, in: Capsule()).padding(12)
                             Spacer()
                         }.allowsHitTesting(false)
@@ -80,14 +80,14 @@ struct EmbeddedPlayerView: View {
                     if model.display.state == .failed || model.videoRenderError != nil {
                         VStack(spacing: 14) {
                             Image(systemName: "display.trianglebadge.exclamationmark").font(.largeTitle)
-                            Text(model.videoRenderError ?? model.display.lastError ?? "Mất kết nối màn hình.")
+                            Text(model.videoRenderError ?? model.display.lastError ?? "Display disconnected.")
                                 .font(.callout).multilineTextAlignment(.center).frame(maxWidth: 390)
-                            Button("Kết nối lại") { model.reconnectDisplay() }.disabled(model.isWorking)
+                            Button("Reconnect") { model.reconnectDisplay() }.disabled(model.isWorking)
                         }.padding(28).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
                     } else if !ready {
                         VStack(spacing: 14) {
                             ProgressView().controlSize(.large)
-                            Text(model.session.state == .starting ? "Đang khởi động Android…" : "Đang kết nối màn hình…")
+                            Text(model.session.state == .starting ? "Starting Android…" : "Connecting display…")
                                 .font(.callout).foregroundStyle(.secondary)
                         }
                     }
@@ -106,24 +106,24 @@ struct EmbeddedPlayerView: View {
                 VStack(spacing: 8) {
                     ScrollView(.vertical) {
                     VStack(spacing: 8) {
-                    tool("Quay lại — trở về màn hình trước", icon: "chevron.left", enabled: running && (ready || !model.isWorking)) { model.key(4) }
-                    tool("Home — về màn hình chính Android", icon: "house", enabled: running && (ready || !model.isWorking)) { model.key(3) }
-                    tool("Đa nhiệm — xem các ứng dụng đang mở", icon: "square.on.square", enabled: running && (ready || !model.isWorking)) { model.key(187) }
+                    tool("Back — return to the previous screen", icon: "chevron.left", enabled: running && (ready || !model.isWorking)) { model.key(4) }
+                    tool("Home — return to the Android home screen", icon: "house", enabled: running && (ready || !model.isWorking)) { model.key(3) }
+                    tool("Recent Apps — view open apps", icon: "square.on.square", enabled: running && (ready || !model.isWorking)) { model.key(187) }
                     Divider().padding(.horizontal, 8)
-                    tool("Xoay màn hình — ứng dụng cần hỗ trợ đổi hướng", icon: "rotate.right", enabled: running && !model.isWorking) { model.rotateScreen() }
-                    tool("Tăng âm lượng", icon: "speaker.plus", enabled: running && (ready || !model.isWorking)) { model.key(24) }
-                    tool("Giảm âm lượng", icon: "speaker.minus", enabled: running && (ready || !model.isWorking)) { model.key(25) }
-                    tool("Dán văn bản từ clipboard của Mac", icon: "doc.on.clipboard", enabled: ready, unavailable: native ? "Dùng ⌘V trong cửa sổ Android Emulator" : nil) { model.pasteToAndroid() }
+                    tool("Rotate Screen — the app must support rotation", icon: "rotate.right", enabled: running && !model.isWorking) { model.rotateScreen() }
+                    tool("Volume Up", icon: "speaker.plus", enabled: running && (ready || !model.isWorking)) { model.key(24) }
+                    tool("Volume Down", icon: "speaker.minus", enabled: running && (ready || !model.isWorking)) { model.key(25) }
+                    tool("Paste Text from Mac Clipboard", icon: "doc.on.clipboard", enabled: ready, unavailable: native ? "Use ⌘V in the Android Emulator window" : nil) { model.pasteToAndroid() }
                     Divider().padding(.horizontal, 8)
-                    tool("Cài APK — chọn tập tin ứng dụng Android", icon: "shippingbox", enabled: running && !model.isWorking) { model.chooseAPK() }
-                    tool("Chụp màn hình — lưu ảnh PNG trên Mac", icon: "camera", enabled: running && !model.isWorking) { model.saveScreenshot() }
+                    tool("Install APK — select an Android app package", icon: "shippingbox", enabled: running && !model.isWorking) { model.chooseAPK() }
+                    tool("Take Screenshot — save a PNG on your Mac", icon: "camera", enabled: running && !model.isWorking) { model.saveScreenshot() }
                     if model.session.magiskAvailable {
-                        tool("Xác minh root Magisk", icon: "lock.open", enabled: !model.isWorking) { model.verifyMagiskRoot() }
+                        tool("Verify Magisk Root", icon: "lock.open", enabled: !model.isWorking) { model.verifyMagiskRoot() }
                     }
-                    tool("Frida — mở bảng cài và quản lý frida-server", icon: "ant", enabled: running) { model.openInspector() }
+                    tool("Frida — install and manage frida-server", icon: "ant", enabled: running) { model.openInspector() }
                     }
                     }.scrollIndicators(.hidden)
-                    tool("Công cụ Android", icon: "slider.horizontal.3", enabled: true) { model.openInspector() }
+                    tool("Android Tools", icon: "slider.horizontal.3", enabled: true) { model.openInspector() }
                 }.padding(10).frame(width: 62)
             }
             Divider()
@@ -138,7 +138,7 @@ struct EmbeddedPlayerView: View {
         .background(Color(nsColor: .windowBackgroundColor))
     }
     private func tool(_ title: String, icon: String, enabled: Bool, unavailable: String? = nil, action: @escaping () -> Void) -> some View {
-        let hint = enabled ? title : "\(title) · \(unavailable ?? (model.isWorking ? "Đang xử lý thao tác khác" : "Chờ Android sẵn sàng"))"
+        let hint = enabled ? title : "\(title) · \(unavailable ?? (model.isWorking ? "Another operation is in progress" : "Waiting for Android to be ready"))"
         return VStack(spacing: 0) {
             Button(action: action) {
                 Image(systemName: icon).font(.system(size: 17)).frame(width: 38, height: 34).contentShape(Rectangle())

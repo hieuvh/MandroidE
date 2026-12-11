@@ -31,7 +31,7 @@ public struct RuntimePlan: Codable, Sendable {
         let images = packages.filter { $0.id.hasPrefix("system-images;") }
         guard images.count == 1, let version = AndroidVersion.allCases.first(where: { version in
             SystemImageFlavor.allCases.contains { $0.packageID(architecture: architecture, version: version) == images[0].id }
-        }) else { throw MandroidError.message("Phiên bản Android trong kế hoạch runtime không hợp lệ.") }
+        }) else { throw MandroidError.message("Invalid Android version in the runtime plan.") }
         return version
     }
     public func imageFlavor(architecture: HostArchitecture = .current) throws -> SystemImageFlavor {
@@ -41,7 +41,7 @@ public struct RuntimePlan: Codable, Sendable {
               let flavor = SystemImageFlavor.allCases.first(where: { $0.packageID(architecture: architecture, version: version) == images[0].id }),
               packages.count == 3, Set(packages.map(\.id)).count == 3,
               packages.contains(where: { $0.id == "emulator" }), packages.contains(where: { $0.id == "platform-tools" }) else {
-            throw MandroidError.message("Kế hoạch cài runtime không hợp lệ hoặc không đúng kiến trúc máy.")
+            throw MandroidError.message("The runtime installation plan is invalid or does not match the host architecture.")
         }
         return flavor
     }
@@ -79,7 +79,7 @@ public struct SDKRepository: Sendable {
         }
         let licenses = try licenseIDs.sorted().map { id in
             guard let license = allLicenses.first(where: { $0.id == id }) else {
-                throw MandroidError.message("Không tìm thấy điều khoản sử dụng của gói \(id).")
+                throw MandroidError.message("License terms were not found for package \(id).")
             }
             return license
         }
@@ -90,7 +90,7 @@ public struct SDKRepository: Sendable {
         var request = URLRequest(url: url); request.timeoutInterval = 45
         let (data, response) = try await URLSession.shared.data(for: request)
         guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
-            throw MandroidError.message("Không tải được danh sách Android SDK từ Google.")
+            throw MandroidError.message("Unable to download the Android SDK package list from Google.")
         }
         return data
     }
@@ -112,7 +112,7 @@ public struct SDKRepository: Sendable {
               let relativeURL = complete.value("url"),
               let sizeText = complete.value("size"), let size = Int64(sizeText), size > 0,
               let hash = complete.value("checksum")?.lowercased() else {
-            throw MandroidError.message("Google chưa cung cấp gói ổn định phù hợp: \(id).")
+            throw MandroidError.message("Google does not provide a matching stable package: \(id).")
         }
         let hashType = complete.first("checksum")?.attribute(forName: "type")?.stringValue ?? "sha1"
         guard ["sha1": 40, "sha256": 64][hashType] == hash.count,
@@ -120,7 +120,7 @@ public struct SDKRepository: Sendable {
               let url = URL(string: relativeURL, relativeTo: baseURL)?.absoluteURL,
               url.scheme == "https", url.host == "dl.google.com", url.user == nil, url.password == nil,
               url.path.hasPrefix("/android/repository/") else {
-            throw MandroidError.message("Metadata tải xuống không hợp lệ: \(id).")
+            throw MandroidError.message("Invalid download metadata: \(id).")
         }
         return SDKPackage(id: id, name: item.value("display-name") ?? id,
                           revision: revision(item).map(String.init).joined(separator: "."),

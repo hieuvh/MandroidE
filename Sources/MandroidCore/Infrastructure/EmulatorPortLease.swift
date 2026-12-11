@@ -26,7 +26,7 @@ final class EmulatorPortLease {
             }
             close(fd)
         }
-        throw MandroidError.message("Không tìm được cổng trống cho Android Emulator.")
+        throw MandroidError.message("Unable to find an available port for Android Emulator.")
     }
 
     private static func canBind(_ port: Int) -> Bool {

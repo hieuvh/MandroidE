@@ -6,10 +6,10 @@ public enum SessionState: String, Sendable {
     case stopped, starting, running, stopping
     public var label: String {
         switch self {
-        case .stopped: "Đã tắt"
-        case .starting: "Đang khởi động"
-        case .running: "Đang chạy"
-        case .stopping: "Đang tắt"
+        case .stopped: "Stopped"
+        case .starting: "Starting"
+        case .running: "Running"
+        case .stopping: "Stopping"
         }
     }
 }
@@ -49,7 +49,7 @@ public final class EmulatorSession {
     public func start(_ profile: DeviceProfile, headless: Bool = true, muteAudio: Bool = false) async throws {
         _ = try profile.validated()
         guard state == .stopped, paths.isInstalled(for: profile.imageFlavor, version: profile.androidVersion) else {
-            throw MandroidError.message("Hãy cài runtime và tắt máy ảo đang chạy trước.")
+            throw MandroidError.message("Install the runtime and stop the running device first.")
         }
         state = .starting; profileID = profile.id; rootActive = nil
         activeFlavor = profile.imageFlavor; activeVersion = profile.androidVersion; googleServicesReady = false
@@ -76,13 +76,13 @@ public final class EmulatorSession {
             child.standardOutput = handle; child.standardError = handle
             child.standardInput = FileHandle.nullDevice
             try child.run(); process = child
-            appendLog("Khởi động \(profile.name) · \(serial ?? "") · \(profile.memoryMB) MB RAM")
+            appendLog("Starting \(profile.name) · \(serial ?? "") · \(profile.memoryMB) MB RAM")
             let deadline = Date().addingTimeInterval(240)
             var booted = false
             while Date() < deadline {
                 try Task.checkCancellation()
                 guard child.isRunning, state == .starting else {
-                    throw MandroidError.message("Android Emulator đã dừng. Mở nhật ký emulator để xem chi tiết.")
+                    throw MandroidError.message("Android Emulator has stopped. Open the emulator log for details.")
                 }
                 if let result = try? await adb(["shell", "getprop", "sys.boot_completed"], timeout: 5),
                    result.output.trimmingCharacters(in: .whitespacesAndNewlines) == "1" {
@@ -90,10 +90,10 @@ public final class EmulatorSession {
                 }
                 try await Task.sleep(for: .seconds(2))
             }
-            guard booted else { throw MandroidError.message("Android chưa khởi động xong sau 4 phút. Kiểm tra nhật ký emulator.") }
+            guard booted else { throw MandroidError.message("Android did not finish booting within 4 minutes. Check the emulator log.") }
             let identity = try await adb(["emu", "avd", "name"], timeout: 5)
             guard identity.output.split(whereSeparator: \.isNewline).first.map(String.init) == profile.avdName else {
-                throw MandroidError.message("Thiết bị ADB không khớp với máy ảo vừa khởi động.")
+                throw MandroidError.message("The ADB device does not match the device just started.")
             }
             connectionVerified = true
             if profile.imageFlavor.supportsRoot {
@@ -103,7 +103,7 @@ public final class EmulatorSession {
                 // Production Play images reject root/unroot commands. Verify the normal shell directly.
                 let uid = try await adb(["shell", "id", "-u"])
                 guard RootVerification.matches(uid.output, enabled: false) else {
-                    throw MandroidError.message("Không xác minh được shell thường trên ảnh Google Play.")
+                    throw MandroidError.message("Unable to verify the standard shell on the Google Play image.")
                 }
                 rootActive = false
                 if profile.magiskEnabled {
@@ -115,7 +115,7 @@ public final class EmulatorSession {
                         }
                     }
                     guard magiskBinary != nil else {
-                        throw MandroidError.message("Android đã khởi động nhưng chưa xác minh được Magisk \(release.version). Có thể tắt Magisk để dùng lại ramdisk gốc.")
+                        throw MandroidError.message("Android has booted, but Magisk \(release.version) could not be verified. Disable Magisk to use the original ramdisk.")
                     }
                     // The first patched boot can remove the preinstalled manager while replacing its stub.
                     // Restore only the pinned official APK if Package Manager cannot find it.
@@ -127,32 +127,32 @@ public final class EmulatorSession {
                         try RuntimeInstaller.verify(apk, archive: release.archive)
                         let installed = try await adb(["install", "-r", apk.path], timeout: 90)
                         guard installed.output.split(whereSeparator: \.isNewline).contains("Success") else {
-                            throw MandroidError.message("Không cài được ứng dụng quản lý Magisk: \(installed.output)")
+                            throw MandroidError.message("Unable to install the Magisk manager app: \(installed.output)")
                         }
-                        appendLog("Đã khôi phục ứng dụng quản lý Magisk chính thức sau boot.")
+                        appendLog("Restored the official Magisk manager app after boot.")
                     }
                     magiskAvailable = true
                     rootActive = nil
-                    appendLog("Magisk \(release.version) đã hoạt động. Chọn Xác minh root để cấp quyền su cho ADB shell.")
+                    appendLog("Magisk \(release.version) is ready. Select Verify Root to grant su access to ADB shell.")
                 }
                 for package in GoogleServicesVerification.packages {
                     let result = try await adb(["shell", "pm", "path", package])
                     guard GoogleServicesVerification.isInstalled(result.output) else {
-                        throw MandroidError.message("Ảnh Google Play thiếu gói \(package). Kiểm tra lại runtime.")
+                        throw MandroidError.message("The Google Play image is missing package \(package). Check the runtime.")
                     }
                 }
                 googleServicesReady = true
-                appendLog("Đã xác minh Google Play Store, Google Play Services và Google Services Framework.")
+                appendLog("Verified Google Play Store, Google Play Services, and Google Services Framework.")
             }
-            guard child.isRunning else { throw MandroidError.message("Emulator đã dừng trong lúc khởi động.") }
+            guard child.isRunning else { throw MandroidError.message("The emulator stopped during boot.") }
             state = .running
-            appendLog("Android đã sẵn sàng. \(activeMagisk ? "Magisk su: cần xác minh UID 0." : "Root ADB: \(rootActive == true ? "bật" : "tắt").")")
+            appendLog("Android is ready. \(activeMagisk ? "Magisk su: verify UID 0." : "ADB root: \(rootActive == true ? "enabled" : "disabled").")")
             monitor = Task { [weak self] in
                 while !Task.isCancelled {
                     try? await Task.sleep(for: .seconds(1))
                     guard let self, !Task.isCancelled else { return }
                     if self.process?.isRunning != true {
-                        self.appendLog("Tiến trình Android đã dừng.")
+                        self.appendLog("The Android process has stopped.")
                         self.finish(); return
                     }
                 }
@@ -188,14 +188,14 @@ public final class EmulatorSession {
             }
             if child.isRunning { kill(child.processIdentifier, SIGKILL) }
         }
-        appendLog("Đã tắt máy ảo.")
+        appendLog("Device stopped.")
         finish()
     }
 
     public func setRoot(_ enabled: Bool) async throws {
-        guard state == .running, !rootBusy else { throw MandroidError.message("Máy ảo chưa sẵn sàng.") }
+        guard state == .running, !rootBusy else { throw MandroidError.message("The device is not ready.") }
         guard activeFlavor?.supportsRoot == true else {
-            throw MandroidError.message("Ảnh Google Play chính thức không hỗ trợ root ADB. Hãy dùng máy AOSP để root.")
+            throw MandroidError.message("Official Google Play images do not support ADB root. Use an AOSP device for ADB root.")
         }
         try await applyRoot(enabled)
     }
@@ -203,7 +203,7 @@ public final class EmulatorSession {
     public func installMagisk(for profile: DeviceProfile) async throws {
         guard state == .running, profileID == profile.id, connectionVerified, !activeMagisk,
               profile.imageFlavor == .googlePlay, let serial else {
-            throw MandroidError.message("Khởi động đúng máy Google Play với Magisk đang tắt trước khi cài.")
+            throw MandroidError.message("Start the selected Google Play device with Magisk disabled before installing.")
         }
         let session = self
         try await MagiskInstaller(paths: paths).install(profile: profile, serial: serial) { [weak session] message in
@@ -213,23 +213,23 @@ public final class EmulatorSession {
 
     public func verifyMagiskRoot() async throws {
         guard state == .running, magiskAvailable, let magiskBinary, !rootBusy else {
-            throw MandroidError.message("Hãy khởi động máy Google Play với Magisk trước.")
+            throw MandroidError.message("Start the Google Play device with Magisk first.")
         }
         rootBusy = true; rootActive = nil
         defer { rootBusy = false }
-        appendLog("Đang yêu cầu su cho ADB shell. Chọn Grant trong Magisk trên Android nếu được hỏi.")
+        appendLog("Requesting su access for ADB shell. Select Grant in Magisk on Android if prompted.")
         let result: CommandResult
         do {
             result = try await adb(["shell", ShellQuoting.quote(magiskBinary) + " su -c " + ShellQuoting.quote("id -u")], timeout: 45)
         } catch is CancellationError { throw CancellationError() }
         catch {
-            throw MandroidError.message("Chưa được cấp quyền su cho ADB Shell. Mở Magisk, cấp quyền cho Shell rồi xác minh lại.\n\(error.localizedDescription)")
+            throw MandroidError.message("ADB Shell has not been granted su access. Open Magisk, grant Shell access, and verify again.\n\(error.localizedDescription)")
         }
         guard RootVerification.matches(result.output, enabled: true) else {
-            throw MandroidError.message("Chưa có quyền su cho ADB shell. Mở Magisk để cấp quyền rồi xác minh lại.")
+            throw MandroidError.message("ADB shell has no su access. Grant access in Magisk, then verify again.")
         }
         rootActive = true
-        appendLog("Đã xác minh Magisk qua ADB su: UID 0. Tiến trình adbd vẫn dùng UID 2000.")
+        appendLog("Verified Magisk through ADB su: UID 0. The adbd process still uses UID 2000.")
     }
 
     public func openMagisk() async throws {
@@ -237,35 +237,35 @@ public final class EmulatorSession {
         try await AndroidPackageLauncher.open("com.topjohnwu.magisk") { arguments in
             try await self.adb(arguments, timeout: 10).output
         }
-        appendLog("Đã mở ứng dụng Magisk.")
+        appendLog("Opened the Magisk app.")
     }
 
     public func verifyFridaCompatibility() async throws {
         guard FridaAPI32Compatibility.applies(flavor: activeFlavor, version: activeVersion, magisk: activeMagisk) else { return }
-        guard let magiskBinary else { throw MandroidError.message("Chưa xác minh Magisk.") }
+        guard let magiskBinary else { throw MandroidError.message("Magisk has not been verified.") }
         let result = try await runAsRoot(FridaAPI32Compatibility.query(binary: magiskBinary))
         guard try FridaAPI32Compatibility.setting(from: result.output) == .disabled, !api32ZygiskRestartRequired else {
-            throw MandroidError.message("Google Play API 32: chọn Tắt Zygisk và khởi động lại trước khi chạy Frida. Zygisk mặc định có thể gây crash ART khi tạo tiến trình.")
+            throw MandroidError.message("Google Play API 32: select Disable Zygisk and Reboot before running Frida. The default Zygisk configuration can cause ART crashes when spawning processes.")
         }
     }
 
     /// Called only by the explicit compatibility action. The caller must cold-restart this VM.
     public func disableZygiskForFridaAPI32() async throws {
         guard FridaAPI32Compatibility.applies(flavor: activeFlavor, version: activeVersion, magisk: activeMagisk),
-              let magiskBinary else { throw MandroidError.message("Tùy chọn này chỉ áp dụng cho Google Play API 32 với Magisk.") }
+              let magiskBinary else { throw MandroidError.message("This option only applies to Google Play API 32 with Magisk.") }
         // ADB can lose the reply after SQL committed. Keep the restart gate set
         // even when the command or its verification fails.
         api32ZygiskRestartRequired = true
         let result = try await runAsRoot(FridaAPI32Compatibility.disable(binary: magiskBinary))
         guard try FridaAPI32Compatibility.setting(from: result.output) == .disabled else {
-            throw MandroidError.message("Chưa xác minh được Zygisk đã tắt.")
+            throw MandroidError.message("Unable to verify that Zygisk is disabled.")
         }
-        appendLog("Đã tắt Zygisk cho Frida API 32. Cần khởi động nguội lại máy ảo để áp dụng.")
+        appendLog("Disabled Zygisk for Frida API 32. A cold boot is required to apply the change.")
     }
 
     public func runAsRoot(_ command: String, timeout: TimeInterval = 30, mountMaster: Bool = false) async throws -> CommandResult {
         guard state == .running, connectionVerified, rootActive == true else {
-            throw MandroidError.message("Hãy bật và xác minh root UID 0 trước khi chạy lệnh quản trị.")
+            throw MandroidError.message("Enable and verify root (UID 0) before running administrator commands.")
         }
         if activeMagisk, let magiskBinary {
             let options = mountMaster ? " su -M -c " : " su -c "
@@ -281,13 +281,13 @@ public final class EmulatorSession {
         var requested = false
         while Date() < deadline {
             try Task.checkCancellation()
-            guard process?.isRunning == true else { throw MandroidError.message("Máy ảo đã dừng.") }
+            guard process?.isRunning == true else { throw MandroidError.message("The device has stopped.") }
             // Check first: a previous request may have restarted adbd even when
             // its reply was lost. Never report success until the UID is verified.
             if let result = try? await adb(["shell", "id", "-u"], timeout: 4),
                RootVerification.matches(result.output, enabled: enabled) {
                 rootActive = enabled
-                appendLog(enabled ? "Đã xác minh ADB UID 0 (root)." : "Đã xác minh ADB UID 2000 (shell).")
+                appendLog(enabled ? "Verified ADB UID 0 (root)." : "Verified ADB UID 2000 (shell).")
                 return
             }
             if !requested {
@@ -305,20 +305,20 @@ public final class EmulatorSession {
             }
             try await Task.sleep(for: .milliseconds(500))
         }
-        throw MandroidError.message("Không xác minh được quyền ADB. Ảnh Android phải hỗ trợ adb root; trạng thái quyền hiện chưa xác định.")
+        throw MandroidError.message("Unable to verify ADB privileges. The Android image must support adb root. The current privilege state is unknown.")
     }
 
     public func installAPK(_ file: URL) async throws {
-        guard state == .running, !rootBusy else { throw MandroidError.message("Hãy đợi máy ảo sẵn sàng.") }
+        guard state == .running, !rootBusy else { throw MandroidError.message("Wait for the device to be ready.") }
         guard file.pathExtension.lowercased() == "apk", FileManager.default.fileExists(atPath: file.path) else {
-            throw MandroidError.message("Hãy chọn một tệp .apk.")
+            throw MandroidError.message("Select an .apk file.")
         }
-        appendLog("Đang cài \(file.lastPathComponent)…")
+        appendLog("Installing \(file.lastPathComponent)…")
         let result = try await adb(["install", "-r", file.path], timeout: 180)
         guard result.output.split(whereSeparator: \.isNewline).contains("Success") else {
             throw MandroidError.message(result.output)
         }
-        appendLog("Đã cài \(file.lastPathComponent). Mở APK từ màn hình Android.")
+        appendLog("Installed \(file.lastPathComponent). Open the app from the Android display.")
     }
 
     public func key(_ code: Int) async throws {
@@ -327,10 +327,10 @@ public final class EmulatorSession {
     }
 
     public func openPlayStore() async throws {
-        guard state == .running, googleServicesReady else { throw MandroidError.message("Máy Google Play chưa sẵn sàng.") }
+        guard state == .running, googleServicesReady else { throw MandroidError.message("The Google Play device is not ready.") }
         let result = try await adb(["shell", "am", "start", "-a", "android.intent.action.MAIN", "-c", "android.intent.category.LAUNCHER", "-p", "com.android.vending"])
         guard !result.output.contains("Error:") else { throw MandroidError.message(result.output) }
-        appendLog("Đã mở Google Play Store. Đăng nhập tài khoản Google trong cửa sổ Android.")
+        appendLog("Opened Google Play Store. Sign in to your Google account in the Android window.")
     }
 
     public func rotateScreen() async throws {
@@ -339,13 +339,13 @@ public final class EmulatorSession {
         let policy = previous.output.trimmingCharacters(in: .whitespacesAndNewlines)
         let wasFree = policy == "free"
         let original = UserRotation.lockedValue(policy)
-        guard wasFree || original != nil else { throw MandroidError.message("Không đọc được chế độ xoay Android: \(policy)") }
+        guard wasFree || original != nil else { throw MandroidError.message("Unable to read the Android rotation mode: \(policy)") }
         do {
             // Freeze the actual display angle before reading it, including when
             // auto-rotate was enabled. Sensor rotation alone cannot rotate a locked device.
             _ = try await adb(["shell", "wm", "user-rotation", "lock"])
             let frozen = try await adb(["shell", "wm", "user-rotation"])
-            guard let current = UserRotation.lockedValue(frozen.output) else { throw MandroidError.message("Không đọc được hướng màn hình Android.") }
+            guard let current = UserRotation.lockedValue(frozen.output) else { throw MandroidError.message("Unable to read the Android display orientation.") }
             let sensors = try await adb(["emu", "rotate"], timeout: 10)
             guard !sensors.output.contains("KO:") else { throw MandroidError.message(sensors.output) }
             _ = try await adb(["shell", "wm", "user-rotation", "lock", String((current & 1) ^ 1)])
@@ -359,30 +359,30 @@ public final class EmulatorSession {
 
     public func remountSystem() async throws -> String {
         guard state == .running, allowsSystemWrite, rootActive == true else {
-            throw MandroidError.message("Bật Cho phép ghi /system trước khi khởi động và xác minh root UID 0.")
+            throw MandroidError.message("Enable Writable /system before booting and verify root (UID 0).")
         }
         let plan = SystemWritePlan()
         do {
             let result = try await runAsRoot(plan.setupScript, timeout: 90, mountMaster: true)
             appendLog(result.output.trimmingCharacters(in: .whitespacesAndNewlines))
             guard result.output.split(whereSeparator: \.isNewline).contains("MANDROID_SYSTEM_OVERLAY_READY") else {
-                throw MandroidError.message("Không nhận được xác nhận mount /system.")
+                throw MandroidError.message("No /system mount confirmation was received.")
             }
             // Verify from ordinary ADB too: a successful mount in su's isolated
             // namespace alone is not enough to make the system globally writable.
             let read = try await adb(["shell", "cat", plan.probe], timeout: 10)
             guard read.output.trimmingCharacters(in: .whitespacesAndNewlines) == plan.token else {
-                throw MandroidError.message("Lớp ghi chưa xuất hiện trong mount namespace của ADB.")
+                throw MandroidError.message("The write layer is not present in the ADB mount namespace.")
             }
             _ = try await runAsRoot(plan.cleanupProbe, timeout: 10, mountMaster: true)
             systemWritable = true
-            let message = "/system đã ghi được · OverlayFS riêng 512 MB · giữ thay đổi trong dữ liệu máy ảo."
+            let message = "/system is writable · Private 512 MB OverlayFS · Changes stored in device data."
             appendLog(message)
             return message
         } catch {
             _ = await Task { try? await self.runAsRoot(plan.cleanupProbe, timeout: 5, mountMaster: true) }.value
             systemWritable = false
-            appendLog("Chưa bật được ghi /system: \(error.localizedDescription)")
+            appendLog("Unable to enable writable /system: \(error.localizedDescription)")
             throw error
         }
     }
@@ -398,12 +398,12 @@ public final class EmulatorSession {
         }
         let environment = try await runAsRoot("if [ -x /data/adb/magisk/busybox ]; then echo MANDROID_MAGISK_ENV_READY; fi", mountMaster: true)
         guard environment.output.split(whereSeparator: \.isNewline).contains("MANDROID_MAGISK_ENV_READY") else {
-            throw MandroidError.message("Magisk chưa hoàn tất thiết lập bổ sung. Mở Magisk, chọn OK trong “Requires Additional Setup”, đợi Android khởi động lại rồi kết nối và thử lại tùy chọn ghi /system.")
+            throw MandroidError.message("Magisk has not completed additional setup. Open Magisk, select OK in “Requires Additional Setup”, wait for Android to reboot, then reconnect and try writable /system again.")
         }
         let result = try await runAsRoot(SystemWriteBootPlan().installScript, timeout: 30, mountMaster: true)
         let changed = result.output.split(whereSeparator: \.isNewline).contains("MANDROID_BOOT_INSTALLED")
         guard changed || result.output.split(whereSeparator: \.isNewline).contains("MANDROID_BOOT_UNCHANGED") else {
-            throw MandroidError.message("Không xác minh được boot script ghi /system.")
+            throw MandroidError.message("Unable to verify the writable /system boot script.")
         }
         let boot = try await runAsRoot("cat /proc/sys/kernel/random/boot_id; cat " + ShellQuoting.quote(SystemWriteBootPlan.bootIDPath) + " 2>/dev/null || true", mountMaster: true)
         let ids = boot.output.split(whereSeparator: \.isNewline)
@@ -419,7 +419,7 @@ public final class EmulatorSession {
     }
 
     public func screenshot(to file: URL) async throws {
-        guard state == .running else { throw MandroidError.message("Máy ảo chưa sẵn sàng.") }
+        guard state == .running else { throw MandroidError.message("The device is not ready.") }
         let remote = "/sdcard/mandroide-\(UUID().uuidString).png"
         do {
             _ = try await adb(["shell", "screencap", "-p", remote])
@@ -427,14 +427,14 @@ public final class EmulatorSession {
             _ = try? await adb(["shell", "rm", remote])
         } catch {
             _ = try? await adb(["shell", "rm", remote])
-            throw MandroidError.message("Không chụp được màn hình Android.\n\(error.localizedDescription)")
+            throw MandroidError.message("Unable to capture the Android screen.\n\(error.localizedDescription)")
         }
-        appendLog("Đã lưu ảnh: \(file.lastPathComponent)")
+        appendLog("Screenshot saved: \(file.lastPathComponent)")
     }
 
     public func shellScript(root: Bool = false) throws -> URL {
-        guard state == .running, let serial, let profileID else { throw MandroidError.message("Máy ảo chưa sẵn sàng.") }
-        guard !root || (magiskAvailable && rootActive == true) else { throw MandroidError.message("Hãy xác minh root Magisk trước.") }
+        guard state == .running, let serial, let profileID else { throw MandroidError.message("The device is not ready.") }
+        guard !root || (magiskAvailable && rootActive == true) else { throw MandroidError.message("Verify Magisk root first.") }
         let prefix = "mandroide_" + profileID.uuidString.lowercased().replacingOccurrences(of: "-", with: "")
         let file = paths.logs.appendingPathComponent(prefix + (root ? "-root-shell.command" : "-shell.command"))
         let rootArguments = root ? " \(magiskBinary ?? "/debug_ramdisk/magisk") su" : ""
@@ -445,7 +445,7 @@ public final class EmulatorSession {
     }
 
     private func adb(_ arguments: [String], timeout: TimeInterval = 30) async throws -> CommandResult {
-        guard let serial else { throw MandroidError.message("Chưa kết nối thiết bị Android.") }
+        guard let serial else { throw MandroidError.message("No Android device is connected.") }
         return try await CommandRunner.run(paths.adb, ["-s", serial] + arguments, environment: paths.environment, timeout: timeout)
     }
 

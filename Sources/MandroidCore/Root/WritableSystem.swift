@@ -44,13 +44,13 @@ public struct SystemWritePlan: Sendable {
           exit "$result"
         }
         trap cleanup EXIT
-        [ "$(id -u)" = 0 ] || fail 'Cần quyền UID 0.'
-        grep -q '[[:space:]]overlay$' /proc/filesystems || fail 'Kernel Android không hỗ trợ OverlayFS.'
+        [ "$(id -u)" = 0 ] || fail 'UID 0 is required.'
+        grep -q '[[:space:]]overlay$' /proc/filesystems || fail 'The Android kernel does not support OverlayFS.'
         for item in /data/adb "$base" "$image" "$base/owner" "$backing"; do
-          [ ! -L "$item" ] || fail "Từ chối symlink: $item"
+          [ ! -L "$item" ] || fail "Refusing symlink: $item"
         done
         if [ -d "$base" ]; then
-          [ -f "$base/owner" ] && [ "$(cat "$base/owner")" = 'MandroidE-system-rw-v1' ] || fail 'Thư mục backing không thuộc MandroidE.'
+          [ -f "$base/owner" ] && [ "$(cat "$base/owner")" = 'MandroidE-system-rw-v1' ] || fail 'The backing folder is not owned by MandroidE.'
         else
           mkdir -p /data/adb
           mkdir "$base"
@@ -58,8 +58,8 @@ public struct SystemWritePlan: Sendable {
         fi
         chmod 0700 "$base"
         if [ ! -e "$image" ]; then
-          command -v mke2fs >/dev/null || fail 'Ảnh Android thiếu mke2fs để tạo lớp ghi riêng.'
-          [ ! -e "$fresh" ] && [ ! -L "$fresh" ] || fail 'Tệp staging đã tồn tại.'
+          command -v mke2fs >/dev/null || fail 'The Android image is missing mke2fs to create a private write layer.'
+          [ ! -e "$fresh" ] && [ ! -L "$fresh" ] || fail 'The staging file already exists.'
           set -C
           : > "$fresh"
           set +C
@@ -69,7 +69,7 @@ public struct SystemWritePlan: Sendable {
           mv "$fresh" "$image"
           fresh_created=0
         fi
-        [ -f "$image" ] || fail 'Backing không phải tệp ảnh thường.'
+        [ -f "$image" ] || fail 'Backing storage is not a regular image file.'
         chmod 0600 "$image"
         # Loop I/O runs in kernel's SELinux domain. AOSP explicitly allows
         # read/write of vold_data_file virtual disks; adb_data_file fails with
@@ -81,20 +81,20 @@ public struct SystemWritePlan: Sendable {
         overlay_present=0
         while read device point type options rest; do
           if [ "$point" = "$backing" ]; then
-            [ "$type" = ext4 ] || fail 'Mount backing đang được sử dụng bởi filesystem khác.'
-            [ "$(cat /sys/class/block/${device##*/}/loop/backing_file)" = "$image" ] || fail 'Loop device không trỏ tới backing của MandroidE.'
+            [ "$type" = ext4 ] || fail 'The backing mount is in use by another filesystem.'
+            [ "$(cat /sys/class/block/${device##*/}/loop/backing_file)" = "$image" ] || fail 'The loop device does not point to MandroidE backing storage.'
             backing_device="$device"
           fi
           if [ "$point" = /system ] && [ "$type" = overlay ]; then
-            [ "$device" = '\(Self.source)' ] || fail '/system đã có overlay khác; không chồng lớp ghi lên mount đó.'
+            [ "$device" = '\(Self.source)' ] || fail '/system already has another overlay. Refusing to add a write layer to that mount.'
             case ",$options," in
               *,upperdir="$backing/upper",*) overlay_present=1 ;;
-              *) fail 'Overlay /system không thuộc backing của MandroidE.' ;;
+              *) fail 'The /system overlay does not belong to MandroidE backing storage.' ;;
             esac
           fi
         done < /proc/mounts
         if [ -z "$backing_device" ]; then
-          [ "$overlay_present" = 0 ] || fail 'Overlay tồn tại nhưng không xác minh được backing.'
+          [ "$overlay_present" = 0 ] || fail 'An overlay exists, but its backing storage could not be verified.'
           # Older guests may return a free loop number before ueventd creates
           # its block node. Retry that transient lookup, preserving the image.
           loop_attempt=0
@@ -113,7 +113,7 @@ public struct SystemWritePlan: Sendable {
           done
         fi
         for item in "$backing/upper" "$backing/work"; do
-          [ ! -L "$item" ] || fail "Từ chối symlink: $item"
+          [ ! -L "$item" ] || fail "Refusing symlink: $item"
         done
         mkdir -p "$backing/upper" "$backing/work"
         chmod 0755 "$backing/upper"
@@ -123,7 +123,7 @@ public struct SystemWritePlan: Sendable {
           mount -t overlay '\(Self.source)' -o "lowerdir=/system,upperdir=$backing/upper,workdir=$backing/work,index=off" /system
           overlay_here=1
         fi
-        [ ! -e "$probe" ] && [ ! -L "$probe" ] || fail 'Tệp kiểm tra đã tồn tại.'
+        [ ! -e "$probe" ] && [ ! -L "$probe" ] || fail 'The probe file already exists.'
         set -C
         exec 3> "$probe"
         set +C
@@ -131,7 +131,7 @@ public struct SystemWritePlan: Sendable {
         printf '%s' '\(token)' >&3
         exec 3>&-
         chmod 0644 "$probe"
-        [ "$(cat "$probe")" = '\(token)' ] || fail 'Không đọc lại được dữ liệu vừa ghi.'
+        [ "$(cat "$probe")" = '\(token)' ] || fail 'Unable to read back the data just written.'
         committed=1
         echo MANDROID_SYSTEM_OVERLAY_READY
         """

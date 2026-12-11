@@ -1,36 +1,36 @@
-# Phục hồi giao dịch và tải tiếp runtime
+# Transaction Recovery and Resumable Downloads
 
-## Giao dịch tệp
+## File transactions
 
-`FileTransaction` lưu kế hoạch ở `.transactions/<UUID>/journal.json` trước khi di chuyển tệp. Mỗi mục ghi đường dẫn nguồn, đích và việc đích đã tồn tại hay chưa. Bản cũ nằm trong `originals/<index>` của giao dịch; receipt hoặc danh sách máy được thay cuối cùng. Cài runtime, lưu ramdisk Magisk và xóa máy đều dùng cơ chế này.
+`FileTransaction` writes `.transactions/<UUID>/journal.json` before moving files. Entries record source, destination, and whether the destination existed. Originals are kept in `originals/<index>`. Receipts or the device list are replaced last. Runtime installation, Magisk ramdisk storage, and device deletion use this mechanism.
 
-Sau khi toàn bộ thay đổi thành công, app ghi commit marker bằng thao tác ghi tệp nguyên tử. Trước marker, recovery khôi phục bản cũ; sau marker, recovery giữ kết quả mới. Rollback suy ra bước đã hoàn tất từ vị trí tệp và bản sao, nên có thể chạy tiếp nếu chính recovery bị gián đoạn. Giao dịch đã xử lý được chuyển nguyên tử sang `.transaction-trash` trước khi xóa đệ quy, tránh một nhật ký bị xóa dở.
+After every change succeeds, an atomic file write creates a commit marker. Recovery before that marker restores old data; recovery after it retains the new result. Rollback infers completed steps from file locations and originals so interrupted recovery can resume. Handled transactions move atomically to `.transaction-trash` before recursive removal, avoiding partially deleted journals.
 
-App giữ `flock` riêng cho thư mục dữ liệu suốt phiên; descriptor có `O_CLOEXEC`. Phiên khác dùng cùng thư mục bị từ chối trước khi recovery chạy. Recovery hoàn tất trước khi đọc profiles và kiểm tra runtime. Lỗi recovery chặn thao tác ghi và giữ bản sao; nhật ký không hợp lệ hoặc đường dẫn symlink không được dùng để xóa/phục hồi tự động.
+The app holds a per-data-root `flock` for its lifetime using `O_CLOEXEC`. Another instance using that root is rejected before recovery. Recovery finishes before profiles or runtime state are read. Recovery errors block writes and preserve originals. Invalid journals and symlink paths cannot trigger automatic deletion/recovery.
 
-Các thư mục staging cũ chưa có nhật ký được giữ nguyên. Phục hồi giao dịch không tự tiếp quản emulator sống sót sau khi app crash, cũng không thay thế sao lưu ổ đĩa.
+Old staging directories without journals are preserved. Transaction recovery does not adopt surviving emulator processes and does not replace disk backups.
 
-## Tải tiếp
+## Resumable downloads
 
-`RuntimeDownload` ghi từng khối trực tiếp xuống `.downloads/<hash>.part`. Khóa cache bao gồm URL, kích thước và checksum. Sidecar ghi archive và ETag mạnh hoặc Last-Modified. Không dùng resume data opaque của URLSession, nên dữ liệu đã ghi vẫn dùng được sau khi process bị đóng.
+`RuntimeDownload` writes chunks directly to `.downloads/<hash>.part`. The cache key includes URL, size, and checksum. A sidecar stores archive metadata and a strong ETag or Last-Modified value. It avoids opaque URLSession resume data, so written bytes survive process termination.
 
-- Tải tiếp gửi Range và If-Range khi có validator.
-- HTTP 206 phải có Content-Range khớp offset, tổng dung lượng và độ dài phản hồi.
-- HTTP 200 thay thế phần cũ từ byte 0; không nối toàn bộ archive vào phần tải dở.
-- Validator thay đổi hoặc HTTP 416 bỏ phần cũ rồi thử lại từ đầu.
-- Lỗi mạng, HTTP 408/429/5xx được thử lại tối đa ba lần, chờ 1/2/4 giây. Hủy không tự thử lại.
-- Hết lượt thử hoặc hủy vẫn giữ phần đã ghi. Người dùng bắt đầu lại cùng luồng thiết lập khi có mạng.
-- Mỗi archive hoàn chỉnh, kể cả cache, phải qua kích thước và checksum trước khi giải nén. Cache sai checksum bị loại bỏ. Cache đúng được giữ qua lỗi giải nén/cài đặt và được dọn sau commit thành công.
-- Tiến độ toàn kế hoạch được tính theo dung lượng từng gói. Callback dữ liệu được giới hạn khoảng 10 lần/giây.
+- Resume requests use Range and If-Range when a validator exists.
+- HTTP 206 must have a matching Content-Range offset, total size, and response length.
+- HTTP 200 replaces partial data from byte zero instead of appending a full archive.
+- A changed validator or HTTP 416 discards the partial file and restarts.
+- Network errors and HTTP 408/429/5xx receive up to three retries with 1/2/4-second delays. Cancellation is not retried.
+- Exhausted retries and cancellation retain written bytes. Start the same setup flow again to resume.
+- Every complete archive, including cached files, passes size/checksum checks before extraction. Invalid caches are removed. Valid caches survive extraction/install failures and are cleared after a successful commit.
+- Plan progress is weighted by package size. Data callbacks are limited to roughly ten per second.
 
-Callback URLSession, continuation, file handle và yêu cầu hủy được bảo vệ bởi cùng một lock. Không giữ lock qua `await`; continuation chỉ được lấy ra một lần khi tác vụ kết thúc.
+URLSession callbacks, continuations, file handles, and cancellation share a lock. The lock is not held across `await`, and completion takes the continuation only once.
 
-## Kiểm tra
+## Verification
 
-`RecoveryTests` dừng ở từng ranh giới di chuyển tệp, rồi tạo recovery mới đọc trạng thái trên đĩa. Bao phủ receipt, runtime cũ/mới, xóa máy trước/sau commit, rollback gián đoạn, lỗi I/O rồi thử lại, nhật ký hỏng, symlink và khóa phiên.
+`RecoveryTests` interrupts each file-move boundary and creates a new recovery instance from disk state. It covers receipts, old/new runtimes, deletion before/after commit, interrupted rollback, retried I/O errors, invalid journals, symlinks, and session locking.
 
-`RuntimeDownloadTests` kiểm tra nối Range, If-Range, hủy, mở downloader mới, phản hồi 200/206/416, lỗi HTTP tạm thời, checksum, cache hỏng và symlink. Một test khởi động HTTP server Python chỉ trên localhost, đóng TCP sau 64 KiB dù Content-Length còn dữ liệu, rồi xác nhận yêu cầu tiếp theo bắt đầu đúng byte 65536 và archive cuối khớp checksum.
+`RuntimeDownloadTests` covers Range/If-Range, cancellation, a new downloader instance, HTTP 200/206/416, transient errors, checksums, corrupt caches, and symlinks. A localhost Python server closes TCP after 64 KiB despite a longer Content-Length; the next request must start at byte 65536 and the completed archive must match its checksum.
 
-Chạy `bash scripts/test.sh`. Các test localhost cần môi trường cho phép mở socket. Test dùng dữ liệu tạm và không khởi động máy ảo của người dùng.
+Run `bash scripts/test.sh --no-parallel` with localhost sockets allowed. Tests use temporary data and do not boot user devices.
 
-Tham khảo giao thức: [HTTP Semantics — Range và Content-Range](https://www.rfc-editor.org/rfc/rfc9110.html#name-range-requests), [URLSessionDataDelegate](https://developer.apple.com/documentation/foundation/urlsessiondatadelegate).
+References: [HTTP Range/Content-Range semantics](https://www.rfc-editor.org/rfc/rfc9110.html#name-range-requests), [URLSessionDataDelegate](https://developer.apple.com/documentation/foundation/urlsessiondatadelegate).

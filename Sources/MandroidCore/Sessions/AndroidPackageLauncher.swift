@@ -16,7 +16,7 @@ enum AndroidPackageLauncher {
             }
             if attempt + 1 < attempts { try await Task.sleep(for: retryDelay) }
         }
-        throw MandroidError.message("Chưa tìm thấy màn hình mở của \(package). Chờ Android sẵn sàng rồi thử lại.")
+        throw MandroidError.message("No launchable activity was found for \(package). Wait for Android to be ready and try again.")
     }
 
     static func component(in output: String, package: String) -> String? {

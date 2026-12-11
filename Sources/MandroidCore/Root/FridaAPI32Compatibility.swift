@@ -15,7 +15,7 @@ public enum FridaAPI32Compatibility {
         case "": return .emulatorDefault
         case "value=0": return .disabled
         case "value=1": return .enabled
-        default: throw MandroidError.message("Không đọc được cấu hình Zygisk. Kiểm tra Magisk trước khi chạy Frida.")
+        default: throw MandroidError.message("Unable to read the Zygisk configuration. Check Magisk before running Frida.")
         }
     }
 

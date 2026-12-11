@@ -1,20 +1,20 @@
-# Giấy phép và thành phần bên thứ ba
+# Third-Party Components and Licenses
 
-[MIT](LICENSE) áp dụng cho mã và tài liệu MandroidE do người đóng góp của dự án tạo ra. Giấy phép này không cấp lại quyền cho Android SDK, APK, công cụ tải riêng, thư viện hệ thống hoặc nội dung game trong bằng chứng thử nghiệm.
+The [MIT License](LICENSE) covers MandroidE code and documentation created by project contributors. It does not relicense Android SDK components, APKs, separately downloaded tools, system libraries, or game content shown in test evidence.
 
-| Thành phần | Phân phối trong repo/app | Nguồn và giấy phép |
+| Component | Repository/app distribution | Source and license |
 |---|---|---|
-| scrcpy-server 5.0.1 | Tải riêng khi dùng màn hình nhúng; app mang notice và bản giấy phép | [Upstream v5.0.1](https://github.com/Genymobile/scrcpy/tree/v5.0.1), Apache-2.0; [bản giấy phép đi kèm](Resources/Apache-2.0-scrcpy.txt) |
-| Magisk 26.4 / 30.6 | Tải riêng từ release chính thức; không commit APK/ramdisk | [Magisk](https://github.com/topjohnwu/Magisk), GPL-3.0; [v26.4 LICENSE](https://github.com/topjohnwu/Magisk/blob/v26.4/LICENSE) |
-| frida-server / frida-inject | Tải riêng theo phiên bản/ABI, không kèm client Python toàn cục | [Frida 17.31.1 COPYING](https://github.com/frida/frida/blob/17.31.1/COPYING), wxWindows Library Licence 3.1; [Frida 16.7.19 COPYING](https://github.com/frida/frida/blob/16.7.19/COPYING) |
-| frida-java-bridge 7.1.0 | Dependency npm của fixture kiểm thử; `node_modules` và agent bundle sinh ra nằm ngoài Git | [Source được pin](https://github.com/frida-packages/frida-java-bridge/tree/f9d1620947f926fa0f5c8ba2095666be74fb2e36); package khai báo `LGPL-2.0 WITH WxWindows-exception-3.1` |
-| libarchive, SwiftUI/AppKit, AVFoundation, Hypervisor.Framework | Do macOS/SDK cung cấp; không đóng gói lại thư viện hệ thống | Theo giấy phép và điều khoản của nhà cung cấp |
-| Android Emulator, Platform Tools, system images | Tải riêng từ Google sau khi người dùng chấp nhận đúng điều khoản | [Android SDK](https://developer.android.com/studio/terms); không thuộc giấy phép MIT của MandroidE |
+| scrcpy-server 5.0.1 | Downloaded when using the embedded display; app includes notice and license | [Upstream v5.0.1](https://github.com/Genymobile/scrcpy/tree/v5.0.1), Apache-2.0; [bundled license](Resources/Apache-2.0-scrcpy.txt) |
+| Magisk 26.4 / 30.6 | Downloaded from official releases; APKs/ramdisks are not committed | [Magisk](https://github.com/topjohnwu/Magisk), GPL-3.0; [v26.4 license](https://github.com/topjohnwu/Magisk/blob/v26.4/LICENSE) |
+| frida-server / frida-inject | Downloaded by version/ABI; no global Python client is bundled | [Frida 17.31.1 COPYING](https://github.com/frida/frida/blob/17.31.1/COPYING), wxWindows Library Licence 3.1; [Frida 16.7.19 COPYING](https://github.com/frida/frida/blob/16.7.19/COPYING) |
+| frida-java-bridge 7.1.0 | npm dependency of the test fixture; `node_modules` and generated agents are excluded | [Pinned source](https://github.com/frida-packages/frida-java-bridge/tree/f9d1620947f926fa0f5c8ba2095666be74fb2e36); package declares `LGPL-2.0 WITH WxWindows-exception-3.1` |
+| libarchive, SwiftUI/AppKit, AVFoundation, Hypervisor.Framework | Provided by macOS/SDK; system libraries are not redistributed | Respective vendor licenses and terms |
+| Android Emulator, Platform Tools, system images | Downloaded from Google after the user accepts the applicable terms | [Android SDK terms](https://developer.android.com/studio/terms); outside MandroidE's MIT license |
 
-App đóng gói [ThirdPartyNotices.txt](Resources/ThirdPartyNotices.txt). Checksum công cụ được giữ trong source và receipt runtime; khi đổi phiên bản phải kiểm tra lại cả nguồn, giấy phép và hành vi thực tế.
+The app bundles [ThirdPartyNotices.txt](Resources/ThirdPartyNotices.txt). Tool checksums are maintained in source and runtime receipts. Version changes require reviewing source, licenses, checksums, and runtime behavior.
 
-App icon dùng monogram M hình học tự vẽ trong `scripts/generate-icon.swift`. SF Symbols chỉ dùng cho control trong giao diện, không được xuất thành app icon/logo; xem [hướng dẫn Apple](https://developer.apple.com/design/human-interface-guidelines/sf-symbols). Repo không phân phối font hoặc bộ asset SF Symbols.
+The app icon is an original geometric M monogram drawn in `scripts/generate-icon.swift`. SF Symbols are used only in interface controls and are not exported as the app icon or logo. See [Apple's guidance](https://developer.apple.com/design/human-interface-guidelines/sf-symbols). The repository does not distribute SF Symbols fonts or asset collections.
 
-Fixture trong `Tests/` do dự án tạo ra. Hai ZIP và hai fixture gzip/XZ dưới `Tests/MandroidCoreTests/Fixtures/` là dữ liệu thử giải nén, không phải runtime hoặc APK để phân phối. Video/ảnh trong `docs/` là bằng chứng thao tác trên môi trường thử; quyền đối với game/giao diện bên thứ ba vẫn thuộc chủ sở hữu tương ứng.
+Project-owned fixtures live in `Tests/`. The two ZIP and two gzip/XZ fixtures in `Tests/MandroidCoreTests/Fixtures/` test decompression and are not runtimes or APK distributions. Images/videos in `docs/` record test environments; third-party game/interface rights remain with their owners. Historical raw evidence may retain the language used by the tested build.
 
-`google-one-scanner-macos/` là dự án cục bộ riêng và không thuộc phạm vi repo MandroidE. Không đưa APK, cache, môi trường Python hoặc dữ liệu của thư mục đó vào source archive hay release app. Nếu cần phân phối thêm binary bên thứ ba, phải kiểm tra riêng điều kiện của đúng phiên bản đó trước khi phát hành.
+The separate local `google-one-scanner-macos/` project is outside this repository. Its APKs, caches, Python environment, and data must not enter source archives or app releases. Review the exact version's redistribution terms before adding any other third-party binary.

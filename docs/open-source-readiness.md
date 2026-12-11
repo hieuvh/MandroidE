@@ -1,38 +1,38 @@
-# Chuẩn bị open source — 11/12/2026
+# Open-Source Preparation — 2026-12-11
 
-**Source đã sẵn sàng để đưa lên repo công khai:** đã bổ sung MIT, tài liệu cộng đồng/phát hành, README Việt/Anh và CI macOS; loại dự án scanner cùng dữ liệu runtime khỏi phạm vi Git. Không tạo repo/remote hoặc đẩy dữ liệu lên GitHub trong lượt này.
+**Historical preparation milestone:** MIT licensing, community/release documentation, English/Vietnamese READMEs, and macOS CI were added, with scanner/runtime data excluded from Git. No repository or remote was created during that preparation run. The repository was subsequently published at [hieuvh/MandroidE](https://github.com/hieuvh/MandroidE). The [English edition](english-edition.md) supersedes the earlier language scope.
 
-## Thay đổi
+## Changes
 
-- [MIT](../LICENSE) cho MandroidE; [third-party notices](../THIRD_PARTY.md) giữ ranh giới giấy phép của công cụ/SDK tải riêng.
-- [Đóng góp](../CONTRIBUTING.md), [bảo mật](../SECURITY.md), [quy tắc cộng đồng](../CODE_OF_CONDUCT.md), [changelog](../CHANGELOG.md), [phát hành](../RELEASING.md) và issue/PR templates.
-- README gọn hơn, có bản tiếng Anh, sơ đồ workspace, [hướng dẫn sử dụng](user-guide.md) và [lịch sử kiểm chứng](validation-history.md) riêng.
-- `.gitignore`, `.gitattributes` và publication gate loại scanner, APK, môi trường/cache, runtime, AVD, backup và khóa ký. Bốn fixture nén cần cho unit test được giữ rõ ràng.
-- Bằng chứng công khai dùng đường dẫn đã ẩn; bản gốc được giữ riêng ngoài Git. Generator app icon dùng monogram M tự vẽ thay SF Symbol, theo [hướng dẫn Apple](https://developer.apple.com/design/human-interface-guidelines/sf-symbols).
+- [MIT](../LICENSE) for project-owned content and [third-party boundaries](../THIRD_PARTY.md).
+- [Contributing](../CONTRIBUTING.md), [security](../SECURITY.md), [community rules](../CODE_OF_CONDUCT.md), [changelog](../CHANGELOG.md), [releasing](../RELEASING.md), and issue/PR templates.
+- A concise README, English version, workspace diagram, separate [user guide](user-guide.md), and [validation history](validation-history.md).
+- `.gitignore`, `.gitattributes`, and publication checks excluding the scanner, APKs, environments/caches, runtimes, AVDs, backups, and signing keys, while retaining four required compression fixtures.
+- Sanitized public evidence with private originals outside Git. An original M monogram replaced SF Symbol icon export, following [Apple guidance](https://developer.apple.com/design/human-interface-guidelines/sf-symbols).
 
-## Kiểm chứng cục bộ
+## Local verification at that milestone
 
-| Kiểm tra | Kết quả |
+| Check | Result |
 |---|---|
-| Git clone sạch từ source trong phạm vi xuất bản | Qua; không dùng `.build`, `.research`, SDK, scanner hoặc cache của workspace gốc |
-| Publication gate và liên kết Markdown cục bộ | Qua; quét mẫu credential/đường dẫn cá nhân có giới hạn, không in giá trị secret |
-| Test publication | 9 test qua, gồm tệp bị force-track và việc giữ nguyên dữ liệu bị ignore |
-| Test Python Frida | 3 test qua |
-| Test Swift tuần tự | 141 Core + 16 feature qua |
-| YAML và actionlint 1.7.12 | Qua |
-| Release build từ clone sạch | Qua; chữ ký ad-hoc, MIT/notice và shim đóng gói khớp source |
-| Dữ liệu scanner | 958/958 tệp giữ nguyên hash/kích thước/mtime |
-| Thư viện người dùng | 542/542 tệp giữ nguyên hash/kích thước/mtime |
-| App local đang dùng | 7/7 tệp giữ nguyên; không thay bundle hoặc khởi động app/AVD |
+| Clean Git clone of publication scope | Passed without original build/research/SDK/scanner caches |
+| Publication scope and local Markdown links | Passed; bounded credential/path checks without printing secrets |
+| Publication tests | Nine passed, including force-tracked exclusions and preserved ignored files |
+| Frida Python tests | Three passed |
+| Serial Swift suite | 141 Core + 16 feature passed |
+| YAML and actionlint 1.7.12 | Passed |
+| Release build from clean clone | Passed; strict ad-hoc verification and matching MIT/notices/shim |
+| Scanner | 958/958 files unchanged in hash/size/mtime |
+| User library | 542/542 files unchanged in hash/size/mtime |
+| Existing local app | 7/7 files unchanged; no app/AVD launch |
 
-Lượt Swift song song đầu gặp một lỗi cấp cổng emulator. Test đó chạy riêng đã qua; toàn bộ suite chạy tuần tự đã qua. CI và lệnh chuẩn dùng `--no-parallel` để lịch fixture IPC dễ dự đoán; không bỏ test hoặc ghi đè kết quả thất bại. [Log lượt đầu](open-source-evidence/swift-tests-parallel-first.log), [suite tuần tự](open-source-evidence/swift-tests-serial.log).
+An initial parallel Swift run failed to acquire an emulator fixture port. That test passed alone, and the full serial suite passed. Standard commands/CI use `--no-parallel` for predictable IPC scheduling without removing tests or overwriting failure evidence. [Initial log](open-source-evidence/swift-tests-parallel-first.log), [serial log](open-source-evidence/swift-tests-serial.log).
 
-[Bằng chứng tổng hợp](open-source-evidence/verification.json), [publication tests](open-source-evidence/publication-tests.log), [Python Frida](open-source-evidence/frida-python-tests.log), [build](open-source-evidence/release-build.log), [bảo toàn dữ liệu](open-source-evidence/preservation.json).
+Evidence: [summary](open-source-evidence/verification.json), [publication tests](open-source-evidence/publication-tests.log), [Frida Python](open-source-evidence/frida-python-tests.log), [build](open-source-evidence/release-build.log), [preservation](open-source-evidence/preservation.json).
 
-## Phạm vi CI và phát hành
+## CI and release boundaries
 
-[Workflow](../.github/workflows/macos.yml) cấu hình macOS 15 Apple Silicon/Intel, action pin bằng SHA và quyền contents read. Workflow kiểm tra source, test, build, chữ ký/resource và artifact phát triển có checksum. Không boot AVD, dùng tài khoản Google hoặc signing secret.
+The [workflow](../.github/workflows/macos.yml) configures macOS 15 Apple Silicon/Intel, SHA-pinned actions, and read-only contents access. It checks source, tests, release build, signature/resources, and development artifacts with checksums. It does not boot AVDs or use Google accounts/signing secrets.
 
-**Chưa chạy GitHub-hosted workflow**, vì repo chưa được xuất bản. Cần quan sát run thật và bật private vulnerability reporting khi tạo repo. Runtime Intel và UI/Android journey không được kiểm thử lại trong lượt chuẩn hóa source này. Không suy diễn build ad-hoc là Developer ID signed/notarized.
+At the preparation milestone, **no hosted workflow had run**, because publication had not occurred. Current hosted results must be read from [Actions](https://github.com/hieuvh/MandroidE/actions). Local clean-checkout results are separate evidence. Private vulnerability reporting requires maintainer setup. Intel Android runtime and UI/Android journeys were not repeated for source preparation. Ad-hoc builds are not Developer ID signed/notarized.
 
-Gói source kiểm chứng được tạo bằng `git archive` từ bản chụp Git tạm; không mang metadata Git riêng tư, scanner, APK hoặc userdata. Các dữ liệu bị loại vẫn ở nguyên trên máy; AVD người dùng đã xóa không được tạo lại.
+The verified source archive was generated with `git archive` from a temporary Git snapshot, without private Git metadata, scanner files, APKs, or userdata. Excluded local data remained on disk. The user-deleted AVD was not recreated.

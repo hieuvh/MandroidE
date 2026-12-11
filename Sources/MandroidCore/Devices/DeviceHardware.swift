@@ -11,7 +11,7 @@ public struct DeviceHardware: Codable, Equatable, Sendable {
     public func validate() throws {
         guard (320...3840).contains(width), (320...3840).contains(height), width.isMultiple(of: 2), height.isMultiple(of: 2),
               (120...640).contains(density), (6...128).contains(dataDiskGB) else {
-            throw MandroidError.message("Màn hình cần số pixel chẵn từ 320–3840, DPI 120–640 và dung lượng 6–128 GB.")
+            throw MandroidError.message("Display dimensions must be even numbers from 320 to 3840 pixels, DPI from 120 to 640, and storage from 6 to 128 GB.")
         }
     }
 }
@@ -21,11 +21,11 @@ public enum DevicePreset: String, CaseIterable, Identifiable, Sendable {
     public var id: String { rawValue }
     public var title: String {
         switch self {
-        case .custom: "Tùy chỉnh"
-        case .compactPhone: "Điện thoại HD · 720 × 1280"
-        case .fullHDPhone: "Điện thoại Full HD · 1080 × 1920"
-        case .tablet: "Máy tính bảng · 1920 × 1200"
-        case .gaming: "Chơi game ngang · 1280 × 720"
+        case .custom: "Custom"
+        case .compactPhone: "HD Phone · 720 × 1280"
+        case .fullHDPhone: "Full HD Phone · 1080 × 1920"
+        case .tablet: "Tablet · 1920 × 1200"
+        case .gaming: "Landscape Gaming · 1280 × 720"
         }
     }
     public var hardware: DeviceHardware? {

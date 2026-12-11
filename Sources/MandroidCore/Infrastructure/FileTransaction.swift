@@ -7,10 +7,10 @@ public final class RuntimeDataLock: Sendable {
     public init(paths: RuntimePaths) throws {
         try paths.prepareDirectories()
         let file = open(paths.root.appendingPathComponent(".data-lock").path, O_CREAT | O_RDWR | O_NOFOLLOW | O_CLOEXEC, 0o600)
-        guard file >= 0 else { throw MandroidError.message("Không mở được khóa thư mục dữ liệu.") }
+        guard file >= 0 else { throw MandroidError.message("Unable to open the data folder lock.") }
         guard flock(file, LOCK_EX | LOCK_NB) == 0 else {
             close(file)
-            throw MandroidError.message("Thư mục dữ liệu này đang được một phiên MandroidE khác sử dụng.")
+            throw MandroidError.message("This data folder is already in use by another MandroidE instance.")
         }
         descriptor = file
     }
@@ -34,7 +34,7 @@ public enum RuntimeRecovery {
             // data root. Retain the caller's spelling for relative journal paths.
             let file = directory.appendingPathComponent(item.lastPathComponent, isDirectory: true)
             guard UUID(uuidString: file.lastPathComponent) != nil else {
-                throw MandroidError.message("Nhật ký giao dịch không hợp lệ tại \(file.path). Dữ liệu được giữ để phục hồi.")
+                throw MandroidError.message("Invalid transaction journal at \(file.path). Data is preserved for recovery.")
             }
             try FileTransaction.validate(file.appendingPathComponent("journal.json"), inside: paths.root)
             let journal = file.appendingPathComponent("journal.json")
@@ -49,10 +49,10 @@ public enum RuntimeRecovery {
             let transaction = try FileTransaction(root: paths.root, directory: file)
             if transaction.journal.committed {
                 do { try transaction.cleanUp() }
-                catch { messages.append("Còn dữ liệu giao dịch đã hoàn tất cần dọn tại \(file.path).") }
+                catch { messages.append("Completed transaction data still needs cleanup at \(file.path).") }
             } else {
                 try transaction.rollBack()
-                messages.append("Đã phục hồi thao tác bị gián đoạn: \(transaction.journal.label).")
+                messages.append("Recovered interrupted operation: \(transaction.journal.label).")
             }
         }
         // These directories were introduced with the journal protocol. Legacy
@@ -62,7 +62,7 @@ public enum RuntimeRecovery {
             if FileTransaction.exists(disposable) {
                 try FileTransaction.validate(disposable.appendingPathComponent("entry"), inside: paths.root)
                 do { try FileManager.default.removeItem(at: disposable) }
-                catch { messages.append("Còn tệp tạm cần dọn tại \(disposable.path).") }
+                catch { messages.append("Temporary files still need cleanup at \(disposable.path).") }
             }
         }
         return messages
@@ -95,14 +95,14 @@ struct FileTransaction {
         try Self.validate(metadataURL, inside: self.root)
         var isDirectory: ObjCBool = false
         if FileManager.default.fileExists(atPath: metadataURL.path, isDirectory: &isDirectory), isDirectory.boolValue {
-            throw MandroidError.message("Tệp trạng thái bị thay bằng thư mục: \(metadataURL.path)")
+            throw MandroidError.message("The state file has been replaced with a directory: \(metadataURL.path)")
         }
         let metadataSource = directory.appendingPathComponent("metadata")
         let all = changes + [Change(source: metadataSource, destination: metadataURL)]
         let destinations = all.map { $0.destination.standardizedFileURL.path }
         guard Set(destinations).count == destinations.count,
               !destinations.contains(where: { a in destinations.contains { b in a != b && a.hasPrefix(b + "/") } }) else {
-            throw MandroidError.message("Các đường dẫn giao dịch chồng lấn.")
+            throw MandroidError.message("Transaction paths overlap.")
         }
         let transactionRoot = self.root
         let entries = try all.map { change -> Entry in
@@ -214,12 +214,12 @@ struct FileTransaction {
         guard file.standardizedFileURL.path.hasPrefix(prefix),
               (parent + "/" == resolvedPrefix || parent.hasPrefix(resolvedPrefix)),
               (try? file.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink) != true else {
-            throw MandroidError.message("Từ chối giao dịch qua symlink hoặc ngoài dữ liệu MandroidE: \(file.path)")
+            throw MandroidError.message("Refusing a transaction through a symlink or outside MandroidE data: \(file.path)")
         }
         var cursor = file.standardizedFileURL
         while cursor.path != root.standardizedFileURL.path {
             if (try? FileManager.default.attributesOfItem(atPath: cursor.path)[.type] as? FileAttributeType) == .typeSymbolicLink {
-                throw MandroidError.message("Từ chối giao dịch qua symlink: \(cursor.path)")
+                throw MandroidError.message("Refusing a transaction through a symlink: \(cursor.path)")
             }
             cursor.deleteLastPathComponent()
         }

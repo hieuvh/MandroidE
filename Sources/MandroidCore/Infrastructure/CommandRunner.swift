@@ -18,7 +18,7 @@ public enum CommandRunner {
                 try Task.checkCancellation()
                 if Date() >= deadline {
                     running.cancel()
-                    throw MandroidError.message("Lệnh quá thời gian chờ: \(executable.lastPathComponent).")
+                    throw MandroidError.message("Command timed out: \(executable.lastPathComponent).")
                 }
                 try await Task.sleep(for: .milliseconds(100))
             }

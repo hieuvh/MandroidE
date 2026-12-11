@@ -1,0 +1,8 @@
+test_background_native_crash_fails_a_successful_fixture (test_cold_start.ColdStartResultTests.test_background_native_crash_fails_a_successful_fixture) ... ok
+test_java_messages_are_not_counted_as_native_signals (test_cold_start.ColdStartResultTests.test_java_messages_are_not_counted_as_native_signals) ... ok
+test_missing_or_failed_client_is_never_success (test_cold_start.ColdStartResultTests.test_missing_or_failed_client_is_never_success) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

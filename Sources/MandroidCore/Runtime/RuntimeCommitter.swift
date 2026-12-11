@@ -6,9 +6,9 @@ public enum RuntimeRecoveryError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .rollbackFailed(let directory):
-            "Không phục hồi đủ thao tác bị gián đoạn. Dữ liệu và nhật ký được giữ tại: \(directory.path)"
+            "Unable to fully recover the interrupted operation. Data and logs are preserved at: \(directory.path)"
         case .operationFailed(let directory, let detail):
-            "Không phục hồi đủ thao tác bị gián đoạn tại \(directory.path): \(detail). Dữ liệu và nhật ký được giữ nguyên."
+            "Unable to fully recover the interrupted operation at \(directory.path): \(detail). Data and logs are preserved."
         }
     }
 }
@@ -18,7 +18,7 @@ enum RuntimeCommitter {
     static func commit(stagedSDK: URL, sdk: URL, components: [String], receipt: Data,
                        receiptURL: URL, dataRoot: URL) throws {
         let changes = components.map { FileTransaction.Change(source: stagedSDK.appendingPathComponent($0), destination: sdk.appendingPathComponent($0)) }
-        var transaction = try FileTransaction(root: dataRoot, changes: changes, metadata: receipt, metadataURL: receiptURL, label: "Cài runtime / ramdisk")
+        var transaction = try FileTransaction(root: dataRoot, changes: changes, metadata: receipt, metadataURL: receiptURL, label: "Install runtime / ramdisk")
         try transaction.commit()
     }
 }

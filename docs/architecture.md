@@ -1,62 +1,62 @@
-# Cấu trúc MandroidE
+# MandroidE Architecture
 
-Ứng dụng giữ nguyên các target SwiftPM: `MandroidE`, `MandroidCore`, `CArchive`, `MandroidEProbe`. Cấu trúc theo tính năng nằm bên trong từng target, không thêm framework bên ngoài.
+The SwiftPM targets remain `MandroidE`, `MandroidCore`, `CArchive`, and `MandroidEProbe`. Features are organized inside each target without additional external frameworks.
 
 ## App
 
-`Sources/MandroidE/App/` chứa entry point, menu, workspace và composition root. `AppModel` sở hữu một bộ session dùng chung cho một VM đang chạy, đồng thời điều phối operation và lỗi. Các phương thức được nhóm trong `Features/*/AppModel+*.swift` theo chủ đề.
+`Sources/MandroidE/App/` contains the entry point, menus, workspace, and composition root. `AppModel` owns shared sessions for one running VM and coordinates operations and errors. Related methods live in `Features/*/AppModel+*.swift`.
 
-Trạng thái trình bày được tách thành các model `@Observable`:
+Presentation state is separated into `@Observable` models:
 
-| Model | Trách nhiệm |
+| Model | Responsibility |
 |---|---|
-| `DeviceLibraryModel` | Danh sách, lựa chọn máy, runtime đã cài, hồ sơ Magisk |
-| `ProvisioningModel` | Kế hoạch tải/cài, license, tiến độ và máy chờ khởi động |
-| `PlayerModel` | Chế độ hiển thị, cửa sổ tách, game mapping và trạng thái con trỏ |
-| `ToolsModel` | Phiên bản Frida và mở/đóng log |
-| `ArchivesModel` | Tiến độ sao lưu, nhân bản và khôi phục |
-| `WorkspaceNavigation` | Bốn khu vực và bảng inspector |
+| `DeviceLibraryModel` | Profiles, selection, installed runtimes, and Magisk profiles |
+| `ProvisioningModel` | Download/install plans, licenses, progress, and pending launches |
+| `PlayerModel` | Display mode, detached window, game mapping, and pointer state |
+| `ToolsModel` | Frida version and log visibility |
+| `ArchivesModel` | Backup, clone, and restore progress |
+| `WorkspaceNavigation` | Four workspace sections and the inspector |
 
-`AppModel` hiện giữ các property chuyển tiếp để các tác vụ cũ tiếp tục dùng cùng một nguồn trạng thái. Các model con không tạo thêm emulator, kết nối ADB hay stream video. Session và I/O vẫn được khởi tạo tập trung trong composition root; đây chưa phải một hệ thống service hoàn toàn có thể thay bằng mock.
+`AppModel` retains forwarding properties so existing operations use a single source of state. Child models do not create emulator processes, ADB connections, or video streams. Sessions and I/O are still initialized centrally; this is not yet a fully mockable service architecture.
 
-`AppOperation` biểu diễn loại thao tác, máy liên quan và thông điệp hiện tại. `isWorking` được tính từ operation đang tồn tại; không có một cờ busy độc lập có thể lệch trạng thái.
+`AppOperation` identifies the operation kind, associated device, and current message. `isWorking` derives from the active operation rather than a separate busy flag.
 
-## Luồng hiển thị
+## Display flow
 
 ```mermaid
 flowchart LR
-    Sidebar[Danh sách thiết bị] --> Workspace[Workspace]
-    Workspace --> Tabs[Tổng quan / Cấu hình / Điều khiển / Công cụ]
-    Tabs -->|Máy đã tắt hoặc màn hình đã tách| Page[Nội dung theo khu vực]
-    Tabs -->|Máy đang chạy| Player[Player giữ nguyên trong view tree]
-    Player --> Inspector[Cấu hình và công cụ bên cạnh]
+    Sidebar[Device Library] --> Workspace[Workspace]
+    Workspace --> Tabs[Overview / Configuration / Controls / Tools]
+    Tabs -->|Stopped or detached| Page[Section Page]
+    Tabs -->|Running| Player[Player Retained in View Tree]
+    Player --> Inspector[Configuration and Tools]
 ```
 
-Chuyển tab khi VM đang chạy chỉ mở inspector; `AndroidVideoView` vẫn giữ nguyên trong nhánh player. Chuyển về Tổng quan đóng inspector. Khi dừng VM, khu vực đang chọn tiếp tục xuất hiện dưới dạng trang đầy đủ. Tách/gắn màn hình tiếp tục dùng cơ chế cửa sổ AppKit hiện có.
+Switching sections while a VM runs opens the inspector and keeps `AndroidVideoView` in the player branch. Overview closes the inspector. After stopping, the selected section becomes a full page. Detach/dock uses the existing AppKit window mechanism.
 
-Điều hướng và mở panel giải phóng input đang giữ. Các cơ chế Escape, mất focus, thay đổi hình học và nhả đa điểm trong `AndroidVideoView`/`PointerCapture` được giữ nguyên.
+Navigation and opening panels release held input. Escape, focus loss, geometry changes, and multitouch release remain handled by `AndroidVideoView` and `PointerCapture`.
 
 ## Core
 
-| Thư mục trong `Sources/MandroidCore` | Nội dung |
+| Directory in `Sources/MandroidCore` | Contents |
 |---|---|
-| `Devices` | Profile, validation, phần cứng, lưu trữ và quy tắc cấu hình |
-| `Runtime` | Metadata, tải, cài và commit runtime |
-| `Sessions` | Vòng đời emulator và truyền màn hình |
-| `Root` | Magisk, Frida, system-write và capture policy |
-| `Archives` | Backup, clone và restore |
-| `Input` | Game controls, FPS và motion |
-| `Infrastructure` | Tiến trình, transaction filesystem và giải nén |
+| `Devices` | Profiles, validation, hardware, storage, and configuration rules |
+| `Runtime` | Metadata, downloads, installation, and commits |
+| `Sessions` | Emulator lifecycle and display streaming |
+| `Root` | Magisk, Frida, system writes, and capture policy |
+| `Archives` | Backup, clone, and restore |
+| `Input` | Game controls, FPS, and motion |
+| `Infrastructure` | Processes, filesystem transactions, and decompression |
 
-Ở lượt refactor giao diện, các tệp Core hiện có được chuyển thư mục mà không sửa nội dung. Quy tắc bật ghi `/system` trước đây nằm trong binding của view được thêm dưới dạng `DeviceProfile.settingWritableSystem`, có kiểm thử riêng. Những bản sửa Core phát hiện trong hồi quy sau đó được ghi tại [báo cáo hồi quy](regression-2026-12-10.md); schema profile, migration và dữ liệu người dùng được giữ nguyên.
+The original UI refactor moved existing Core files without changing their contents. The writable-system binding rule became the tested `DeviceProfile.settingWritableSystem` method. Later Core fixes are documented in the [regression report](regression-2026-12-10.md). The English edition changes presentation strings while retaining profile schemas, migration behavior, and user data.
 
-## Kiểm thử
+## Testing
 
 ```bash
-bash scripts/test.sh
+bash scripts/test.sh --no-parallel
 bash scripts/build-app.sh
 ```
 
-`MandroidCoreTests` kiểm tra domain và dịch vụ bằng fixture/process có kiểm soát. `MandroidEFeatureTests` kiểm tra điều hướng workspace và draft tạo máy mà không khởi tạo AppModel hoặc chạm runtime người dùng. Test vòng đời Core cần mở socket localhost; sandbox chặn socket sẽ làm nhóm này thất bại dù code build thành công.
+`MandroidCoreTests` exercises domain/services through controlled fixtures and processes. `MandroidEFeatureTests` checks navigation and creation drafts without initializing `AppModel` or accessing user runtimes. Core lifecycle tests need localhost sockets; a sandbox can block them even when compilation succeeds.
 
-Các probe và journey trong `Tests/DisplaySmoke`, `Tests/FridaSmoke`, `Tests/GamingSmoke`, `Tests/FPSGameJourney` vẫn dùng Android thật. Unit test không thay thế các lượt này.
+Probes and journeys in `Tests/DisplaySmoke`, `Tests/FridaSmoke`, `Tests/GamingSmoke`, and `Tests/FPSGameJourney` use real Android guests. Unit tests do not replace them.

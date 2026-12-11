@@ -8,11 +8,13 @@
     <key>CFBundleDisplayName</key><string>MandroidE</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundlePackageType</key><string>APPL</string>
-    <key>CFBundleShortVersionString</key><string>0.10.4</string>
-    <key>CFBundleVersion</key><string>16</string>
+    <key>CFBundleShortVersionString</key><string>0.11.0</string>
+    <key>CFBundleVersion</key><string>17</string>
+    <key>CFBundleDevelopmentRegion</key><string>en</string>
+    <key>CFBundleLocalizations</key><array><string>en</string></array>
     <key>LSMinimumSystemVersion</key><string>14.0</string>
     <key>NSHighResolutionCapable</key><true/>
-    <key>NSMicrophoneUsageDescription</key><string>Microphone cho ứng dụng Android khi bạn bật âm thanh đầu vào.</string>
+    <key>NSMicrophoneUsageDescription</key><string>Microphone access for Android apps when audio input is enabled.</string>
     <key>UTExportedTypeDeclarations</key>
     <array><dict>
         <key>UTTypeIdentifier</key><string>app.mandroide.backup</string>

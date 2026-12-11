@@ -21,7 +21,7 @@ enum FridaJavaTemplate {
             const compatibility = MandroidEApi32.install(Java);
             if (!compatibility.applied) throw new Error('This template requires API 32 ARM64');
             Java.deoptimizeEverything();
-            // Đặt các hook Java của bạn tại đây.
+            // Add your Java hooks here.
           });
         });
         """

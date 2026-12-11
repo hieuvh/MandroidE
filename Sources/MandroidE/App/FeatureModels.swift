@@ -43,10 +43,10 @@ enum WorkspaceSection: String, CaseIterable, Identifiable {
     var id: Self { self }
     var title: String {
         switch self {
-        case .overview: "Tổng quan"
-        case .configuration: "Cấu hình"
-        case .controls: "Điều khiển"
-        case .tools: "Công cụ"
+        case .overview: "Overview"
+        case .configuration: "Configuration"
+        case .controls: "Controls"
+        case .tools: "Tools"
         }
     }
 }
@@ -71,11 +71,11 @@ struct AppOperation {
         case device, provisioning, player, tools, archive
         var title: String {
             switch self {
-            case .device: "Đang cập nhật thiết bị…"
-            case .provisioning: "Đang chuẩn bị Android…"
-            case .player: "Đang kết nối Android…"
-            case .tools: "Đang xử lý…"
-            case .archive: "Đang xử lý dữ liệu máy…"
+            case .device: "Updating device…"
+            case .provisioning: "Preparing Android…"
+            case .player: "Connecting to Android…"
+            case .tools: "Working…"
+            case .archive: "Processing device data…"
             }
         }
     }

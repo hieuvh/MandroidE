@@ -47,7 +47,7 @@ public enum MagiskInstallation {
               receipt.version == MagiskRelease.compatible(with: profile.androidVersion).version, receipt.architecture == HostArchitecture.current.androidABI,
               stockDigest.count == 64, patchedDigest.count == 64, stockDigest != patchedDigest,
               receipt.sourceSHA256 == stockDigest, receipt.patchedSHA256 == patchedDigest else {
-            throw MandroidError.message("Ramdisk Magisk không khớp với máy ảo hoặc runtime hiện tại. Hãy tắt Magisk và cài lại bản vá.")
+            throw MandroidError.message("The Magisk ramdisk does not match the current device or runtime. Disable Magisk and reinstall the patch.")
         }
         return receipt
     }
@@ -67,18 +67,18 @@ public struct MagiskInstaller: Sendable {
     public func install(profile: DeviceProfile, serial: String,
                         onProgress: @escaping @Sendable (String) -> Void) async throws {
         guard profile.imageFlavor == .googlePlay, !profile.magiskEnabled else {
-            throw MandroidError.message("Hãy khởi động máy Google Play bằng ramdisk gốc trước khi cài Magisk.")
+            throw MandroidError.message("Start the Google Play device with its original ramdisk before installing Magisk.")
         }
         try paths.prepareDirectories()
         let identity = try await adb(serial, ["emu", "avd", "name"])
         guard identity.output.split(whereSeparator: \.isNewline).first.map(String.init) == profile.avdName else {
-            throw MandroidError.message("Thiết bị ADB không khớp với máy cần cài Magisk.")
+            throw MandroidError.message("The ADB device does not match the device selected for Magisk installation.")
         }
         let abi = try await adb(serial, ["shell", "getprop", "ro.product.cpu.abi"])
         let api = try await adb(serial, ["shell", "getprop", "ro.build.version.sdk"])
         guard abi.output.trimmingCharacters(in: .whitespacesAndNewlines) == HostArchitecture.current.androidABI,
               api.output.trimmingCharacters(in: .whitespacesAndNewlines) == String(profile.androidVersion.rawValue) else {
-            throw MandroidError.message("Phiên bản Android hoặc kiến trúc máy đang chạy không khớp hồ sơ cần root.")
+            throw MandroidError.message("The running Android version or architecture does not match the profile selected for root setup.")
         }
         let release = MagiskRelease.compatible(with: profile.androidVersion)
         let cache = paths.root.appendingPathComponent("tools")
@@ -86,16 +86,16 @@ public struct MagiskInstaller: Sendable {
         let apk = cache.appendingPathComponent("Magisk-v\(release.version).apk")
         let archive = release.archive
         if (try? RuntimeInstaller.verify(apk, archive: archive)) == nil {
-            onProgress("Đang tải Magisk \(release.version) từ nguồn chính thức…")
+            onProgress("Downloading Magisk \(release.version) from the official source…")
             let (temporary, response) = try await URLSession.shared.download(from: archive.url)
             defer { try? FileManager.default.removeItem(at: temporary) }
             guard (response as? HTTPURLResponse)?.statusCode == 200 else {
-                throw MandroidError.message("Không tải được Magisk từ GitHub chính thức.")
+                throw MandroidError.message("Unable to download Magisk from its official GitHub repository.")
             }
             try RuntimeInstaller.verify(temporary, archive: archive)
             try Data(contentsOf: temporary).write(to: apk, options: .atomic)
         }
-        onProgress("Đang chuẩn bị ramdisk và kiểm tra SHA-256…")
+        onProgress("Preparing the ramdisk and verifying SHA-256…")
         let staging = paths.root.appendingPathComponent(".staging/magisk-\(UUID().uuidString)")
         try FileTransaction.validate(staging.appendingPathComponent("entry"), inside: paths.root)
         try FileManager.default.createDirectory(at: staging, withIntermediateDirectories: true)
@@ -116,7 +116,7 @@ public struct MagiskInstaller: Sendable {
             binaries.append(name)
         }
         guard Set(["busybox", "magiskboot", "magiskinit", "magiskpolicy"]).isSubset(of: Set(binaries)),
-              binaries.contains("magisk") || binaries.contains("magisk64") else { throw MandroidError.message("APK Magisk thiếu công cụ vá ramdisk.") }
+              binaries.contains("magisk") || binaries.contains("magisk64") else { throw MandroidError.message("The Magisk APK is missing ramdisk patching tools.") }
         for name in ["boot_patch.sh", "util_functions.sh", "stub.apk"] {
             try FileManager.default.copyItem(at: tools.appendingPathComponent("assets/\(name)"), to: payload.appendingPathComponent(name))
         }
@@ -134,7 +134,7 @@ public struct MagiskInstaller: Sendable {
                 try Task.checkCancellation()
                 _ = try await adb(serial, ["push", payload.appendingPathComponent(name).path, remote + "/" + name], timeout: 45)
             }
-            onProgress("Đang vá ramdisk bằng công cụ Magisk trong Android…")
+            onProgress("Patching the ramdisk with Magisk tools inside Android…")
             let patched = try await adb(serial, ["shell", "sh", remote + "/patch.sh", compression], timeout: 120)
             onProgress(patched.output)
             let newRamdisk = staging.appendingPathComponent("ramdisk.img")
@@ -142,9 +142,9 @@ public struct MagiskInstaller: Sendable {
             let size = try Data(contentsOf: newRamdisk).count
             guard size > 100_000, size < 33_554_432, sourceDigest == MagiskInstallation.digest(stock),
                   MagiskInstallation.digest(newRamdisk) != sourceDigest else {
-                throw MandroidError.message("Ramdisk Magisk không hợp lệ; giữ nguyên ramdisk gốc.")
+                throw MandroidError.message("The Magisk ramdisk is invalid. The original ramdisk is preserved.")
             }
-            onProgress("Đang cài ứng dụng quản lý Magisk…")
+            onProgress("Installing the Magisk manager app…")
             let installed = try await adb(serial, ["install", "-r", apk.path], timeout: 90)
             guard installed.output.split(whereSeparator: \.isNewline).contains("Success") else {
                 throw MandroidError.message(installed.output)
@@ -164,7 +164,7 @@ public struct MagiskInstaller: Sendable {
             throw error
         }
         _ = try? await adb(serial, ["shell", "rm", "-rf", remote])
-        onProgress("Đã lưu ramdisk Magisk riêng cho máy ảo. Ramdisk Google Play gốc được giữ nguyên.")
+        onProgress("Saved a private Magisk ramdisk for this device. The original Google Play ramdisk is preserved.")
     }
 
     private func adb(_ serial: String, _ arguments: [String], timeout: TimeInterval = 30) async throws -> CommandResult {

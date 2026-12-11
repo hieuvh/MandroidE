@@ -17,7 +17,7 @@ struct DeviceConfigurationFields: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             if showsPreset {
-            Picker("Mẫu thiết bị", selection: Binding(get: { preset }, set: { value in
+            Picker("Device preset", selection: Binding(get: { preset }, set: { value in
                 guard var next = value.hardware else { return }
                 if storageLocked { next.dataDiskGB = hardware.dataDiskGB }
                 hardware = next; memoryMB = value.memoryMB; cpuCount = value.cpuCount
@@ -27,24 +27,24 @@ struct DeviceConfigurationFields: View {
             }
             VStack(alignment: .leading, spacing: 12) {
                 Stepper("RAM: \(ByteCountFormatter.string(fromByteCount: Int64(memoryMB) * 1_048_576, countStyle: .memory))", value: $memoryMB, in: 1024...16384, step: 512)
-                Stepper("CPU: \(cpuCount) nhân", value: $cpuCount, in: 1...16)
+                Stepper("CPU: \(cpuCount) cores", value: $cpuCount, in: 1...16)
             }
             HStack(spacing: 14) {
-                number("Rộng (px)", value: $hardware.width)
-                number("Cao (px)", value: $hardware.height)
+                number("Width (px)", value: $hardware.width)
+                number("Height (px)", value: $hardware.height)
                 number("DPI", value: $hardware.density)
             }
             VStack(alignment: .leading, spacing: 10) {
-                Picker("Lưu trữ tối đa", selection: $hardware.dataDiskGB) {
+                Picker("Maximum storage", selection: $hardware.dataDiskGB) {
                     ForEach(Array(Set([6, 8, 16, 32, 64, 128, hardware.dataDiskGB])).sorted(), id: \.self) { Text("\($0) GB").tag($0) }
                 }.disabled(storageLocked)
-                Button("Đổi rộng / cao", systemImage: "arrow.triangle.swap") {
+                Button("Swap width / height", systemImage: "arrow.triangle.swap") {
                     let width = hardware.width; hardware.width = hardware.height; hardware.height = width
                 }
             }
-            Text(storageLocked ? "Lưu trữ đã được tạo. Tạo máy mới để chọn dung lượng khác; RAM, CPU, màn hình và DPI vẫn đổi được khi máy đã tắt." : "Dung lượng lưu trữ chỉ đổi trước lần khởi động đầu. Ảnh đĩa có thể dùng ít dung lượng thực hơn mức tối đa.")
+            Text(storageLocked ? "Storage has already been created. Create a new device to choose a different capacity. RAM, CPU, display size, and DPI can still be changed while the device is stopped." : "Storage capacity can only be changed before the first boot. Disk images may use less physical space than their maximum capacity.")
                 .font(.caption2).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            Text("Mac này: \(ProcessInfo.processInfo.activeProcessorCount) nhân CPU · \(ByteCountFormatter.string(fromByteCount: Int64(ProcessInfo.processInfo.physicalMemory), countStyle: .memory)) RAM")
+            Text("This Mac: \(ProcessInfo.processInfo.activeProcessorCount) CPU cores · \(ByteCountFormatter.string(fromByteCount: Int64(ProcessInfo.processInfo.physicalMemory), countStyle: .memory)) RAM")
                 .font(.caption2).foregroundStyle(.secondary)
         }
     }
@@ -80,9 +80,9 @@ struct HardwareSettingsView: View {
                 .disabled(model.configurationLocked)
             if let validation { Text(validation).font(.caption).foregroundStyle(.orange) }
             HStack {
-                Text(model.configurationLocked ? "Tắt máy để đổi cấu hình phần cứng." : "Áp dụng ở lần khởi động tiếp theo.").font(.caption).foregroundStyle(.secondary)
+                Text(model.configurationLocked ? "Stop the device to change its hardware configuration." : "Applies on the next boot.").font(.caption).foregroundStyle(.secondary)
                 Spacer()
-                Button("Áp dụng cấu hình") { _ = model.update(candidate) }
+                Button("Apply Configuration") { _ = model.update(candidate) }
                     .disabled(model.configurationLocked || !changed || validation != nil)
             }
         }

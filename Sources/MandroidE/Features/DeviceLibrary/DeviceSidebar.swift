@@ -9,7 +9,7 @@ struct DeviceSidebar: View {
                 .font(.title3.weight(.semibold)).labelStyle(.titleAndIcon)
                 .foregroundStyle(AppTheme.accent).padding(.horizontal, 20).padding(.vertical, 24)
             List(selection: $model.selectedID) {
-                Section("Thiết bị của bạn") {
+                Section("Your Devices") {
                     ForEach(model.profiles) { profile in
                         DeviceRow(profile: profile,
                                   status: model.session.profileID == profile.id ? model.session.state.label : profile.imageFlavor.title,
@@ -22,10 +22,10 @@ struct DeviceSidebar: View {
                 .onChange(of: model.selectedID) { _, _ in model.navigation.select(.overview, whileRunning: false) }
             VStack(alignment: .leading, spacing: 12) {
                 Button { model.showNewDevice = true } label: {
-                    Label("Thêm máy ảo", systemImage: "plus").frame(maxWidth: .infinity, alignment: .leading)
+                    Label("Add Device", systemImage: "plus").frame(maxWidth: .infinity, alignment: .leading)
                 }.disabled(model.isWorking)
                 Button { model.chooseRestore() } label: {
-                    Label("Khôi phục…", systemImage: "arrow.counterclockwise").frame(maxWidth: .infinity, alignment: .leading)
+                    Label("Restore…", systemImage: "arrow.counterclockwise").frame(maxWidth: .infinity, alignment: .leading)
                 }.disabled(!model.canManageArchives)
             }.buttonStyle(.borderless).padding(20)
             Divider()
@@ -56,12 +56,12 @@ struct DeviceManagementMenu: View {
     @Bindable var model: AppModel
     let profile: DeviceProfile
     var body: some View {
-        Button("Sao lưu máy…", systemImage: "externaldrive.badge.plus") { model.chooseBackup(profile) }.disabled(!model.canArchive(profile))
-        Button("Nhân bản máy…", systemImage: "doc.on.doc") { model.deviceToClone = profile }.disabled(!model.canArchive(profile))
-        Button("Khôi phục từ bản sao lưu…", systemImage: "arrow.counterclockwise") { model.chooseRestore() }.disabled(!model.canManageArchives)
+        Button("Back Up Device…", systemImage: "externaldrive.badge.plus") { model.chooseBackup(profile) }.disabled(!model.canArchive(profile))
+        Button("Clone Device…", systemImage: "doc.on.doc") { model.deviceToClone = profile }.disabled(!model.canArchive(profile))
+        Button("Restore from Backup…", systemImage: "arrow.counterclockwise") { model.chooseRestore() }.disabled(!model.canManageArchives)
         Divider()
-        Button("Xóa máy ảo và dữ liệu…", systemImage: "trash", role: .destructive) { model.deviceToDelete = profile }.disabled(model.isWorking)
+        Button("Delete Device and Data…", systemImage: "trash", role: .destructive) { model.deviceToDelete = profile }.disabled(model.isWorking)
     }
 }
 
-#Preview { DeviceRow(profile: DeviceProfile(name: "Pixel · Android 15"), status: "Đã tắt", active: false).padding().frame(width: 240) }
+#Preview { DeviceRow(profile: DeviceProfile(name: "Pixel · Android 15"), status: "Stopped", active: false).padding().frame(width: 240) }

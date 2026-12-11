@@ -1,0 +1,75 @@
+{
+  "version": "0.11.0",
+  "build": 17,
+  "validationDatesLocal": "2026-12-11–12",
+  "platform": "macOS Apple Silicon",
+  "cleanCheckout": true,
+  "swiftTests": {
+    "core": 141,
+    "feature": 16,
+    "passed": 157
+  },
+  "pythonTests": {
+    "publication": 12,
+    "frida": 3,
+    "passed": 15
+  },
+  "checks": {
+    "publicationScope": true,
+    "englishCopy": true,
+    "actionlint": true,
+    "releaseBuild": true,
+    "strictAdHocSignature": true,
+    "bundledLicensesAndShim": true,
+    "englishBundleMetadata": true
+  },
+  "ui": {
+    "root": "isolated canary without SDK or userdata",
+    "separateBundleID": true,
+    "sections": [
+      "Overview",
+      "Configuration",
+      "Controls",
+      "Tools"
+    ],
+    "newDeviceForm": true,
+    "emptyNameShowsEnglishErrorAndDisablesCreation": true,
+    "draftCancelled": true,
+    "qaProfileBytesPreserved": true,
+    "windowObservedPoints": {
+      "width": 920,
+      "height": 702
+    },
+    "appearance": "dark",
+    "screenshotLabelTruncationFixed": true,
+    "clipboardNotModified": true,
+    "ownedProcessesStopped": true
+  },
+  "preservation": {
+    "scanner": {
+      "regular_files": 955,
+      "unchanged": 955,
+      "added": 0,
+      "changed_or_missing": 0
+    },
+    "library": {
+      "regular_files": 542,
+      "unchanged": 542,
+      "added": 0,
+      "changed_or_missing": 0
+    },
+    "installed_app": {
+      "regular_files": 7,
+      "unchanged": 7,
+      "added": 0,
+      "changed_or_missing": 0
+    }
+  },
+  "limitations": [
+    "Android/Frida runtime journeys were not repeated for this language-only change.",
+    "Intel runtime and full light-mode/VoiceOver/input-hardware coverage remain outside this check.",
+    "Hosted CI status must be checked separately.",
+    "App is ad-hoc signed, not notarized."
+  ],
+  "api32ShimSHA256": "de7e086611e6ba6b8ac3e6a7a36def5a82d7fd13ed48418c3b2a88cbc2a99504"
+}

@@ -27,53 +27,53 @@ struct MandroidEApp: App {
         .commands {
             SidebarCommands()
             InspectorCommands()
-            CommandMenu("Thiết bị") {
-                Button("Tổng quan") { model.navigate(to: .overview) }.keyboardShortcut("1")
-                Button("Cấu hình") { model.navigate(to: .configuration) }.keyboardShortcut("2")
-                Button("Điều khiển") { model.navigate(to: .controls) }.keyboardShortcut("3")
-                Button("Công cụ") { model.navigate(to: .tools) }.keyboardShortcut("4")
+            CommandMenu("Device") {
+                Button("Overview") { model.navigate(to: .overview) }.keyboardShortcut("1")
+                Button("Configuration") { model.navigate(to: .configuration) }.keyboardShortcut("2")
+                Button("Controls") { model.navigate(to: .controls) }.keyboardShortcut("3")
+                Button("Tools") { model.navigate(to: .tools) }.keyboardShortcut("4")
             }
             CommandGroup(replacing: .newItem) {
-                Button("Máy ảo mới…") { model.showNewDevice = true }
+                Button("New Device…") { model.showNewDevice = true }
                     .keyboardShortcut("n").disabled(model.isWorking)
             }
             CommandMenu("Android") {
-                Button(model.isPointerCaptured ? "Mở khóa chuột FPS" : "Khóa chuột FPS") { model.togglePointerCapture() }
+                Button(model.isPointerCaptured ? "Release FPS Mouse" : "Capture FPS Mouse") { model.togglePointerCapture() }
                     .keyboardShortcut(KeyEquivalent(Character(UnicodeScalar(NSF9FunctionKey)!)), modifiers: [])
                     .disabled(!model.isPointerCaptured && !model.canCapturePointer)
-                Button("Bật/tắt ánh xạ phím game") { model.toggleGameControls() }
+                Button("Toggle Game Key Mapping") { model.toggleGameControls() }
                     .keyboardShortcut("g", modifiers: [.command, .shift])
                     .disabled(model.session.state != .running || model.activeDisplayMode == .nativeWindow || model.isWorking)
                 Divider()
-                Button(model.isDisplayDetached ? "Gắn lại màn hình" : "Tách màn hình Android") {
+                Button(model.isDisplayDetached ? "Dock Display" : "Detach Android Display") {
                     if model.isDisplayDetached { model.attachDisplay() } else { model.detachDisplay() }
                 }.keyboardShortcut("d", modifiers: [.command, .shift])
                     .disabled(model.session.state == .stopped || model.activeDisplayMode == .nativeWindow)
                 Divider()
-                Button("Khởi động máy ảo") { model.start() }
+                Button("Start Device") { model.start() }
                     .keyboardShortcut("r").disabled(!model.runtimeReady || model.isWorking || model.session.state != .stopped)
-                Button("Tắt máy ảo") { model.stop() }
+                Button("Stop Device") { model.stop() }
                     .disabled(model.session.state != .running || model.isWorking)
                 Divider()
-                Button("Sao lưu máy đã chọn…") { if let profile = model.selected { model.chooseBackup(profile) } }
+                Button("Back Up Selected Device…") { if let profile = model.selected { model.chooseBackup(profile) } }
                     .disabled(model.selected.map { !model.canArchive($0) } ?? true)
-                Button("Nhân bản máy đã chọn…") { model.deviceToClone = model.selected }
+                Button("Clone Selected Device…") { model.deviceToClone = model.selected }
                     .disabled(model.selected.map { !model.canArchive($0) } ?? true)
-                Button("Khôi phục từ bản sao lưu…") { model.chooseRestore() }
+                Button("Restore from Backup…") { model.chooseRestore() }
                     .disabled(!model.canManageArchives)
                 Divider()
-                Button("Mở Google Play Store") { model.openPlayStore() }
+                Button("Open Google Play Store") { model.openPlayStore() }
                     .disabled(!model.selectedIsRunning || !model.session.googleServicesReady || model.isWorking)
-                Button("Cài APK…") { model.chooseAPK() }
+                Button("Install APK…") { model.chooseAPK() }
                     .keyboardShortcut("i").disabled(!model.selectedIsRunning || model.isWorking)
-                Button("Mở ADB shell") { model.openShell() }
+                Button("Open ADB Shell") { model.openShell() }
                     .keyboardShortcut("t").disabled(!model.selectedIsRunning || model.isWorking)
-                Button("Xác minh root Magisk") { model.verifyMagiskRoot() }
+                Button("Verify Magisk Root") { model.verifyMagiskRoot() }
                     .disabled(!model.selectedIsRunning || !model.session.magiskAvailable || model.isWorking)
-                Button("Mở root shell Magisk") { model.openRootShell() }
+                Button("Open Magisk Root Shell") { model.openRootShell() }
                     .disabled(!model.selectedIsRunning || !model.session.magiskAvailable || model.session.rootActive != true || model.isWorking)
                 Divider()
-                Button("Mở thư mục dữ liệu") { model.revealData() }
+                Button("Open Data Folder") { model.revealData() }
             }
         }
     }

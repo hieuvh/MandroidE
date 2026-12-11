@@ -6,7 +6,7 @@ struct ToolsWorkspaceView: View {
     let profile: DeviceProfile
     var body: some View {
         VStack(alignment: .leading, spacing: 24) {
-            SectionHeading(title: "Công cụ cho thiết bị", subtitle: "Các tác vụ Android và dữ liệu máy, tập trung theo mục đích.")
+            SectionHeading(title: "Device Tools", subtitle: "Manage Android tools and device data in one place.")
             QuickActionsView(model: model)
             RootToolsView(model: model, profile: profile)
             FridaToolsView(model: model)

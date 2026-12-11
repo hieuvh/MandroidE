@@ -1,81 +1,79 @@
-# Crash spawn đầu Google Play API 32 — 11/12/2026
+# First-Spawn Crashes on Google Play API 32 — 2026-12-11
 
-**Cập nhật 0.10.4:** xem [sửa deoptimization Frida 17](frida-api32-deoptimization.md). Kết quả và lựa chọn 16.7.19 dưới đây là lịch sử của 0.10.3; cấu hình tắt Zygisk vẫn được giữ.
+**0.10.4 update:** use the [Frida 17 deoptimization fix](frida-api32-deoptimization.md). This report records 0.10.3 history and its Frida 16.7.19 option. The Zygisk configuration remains relevant.
 
-**Kết quả cuối:** cấu hình Frida 16.7.19 + Zygisk tắt qua **18 cold boot**, **90 spawn**, **36 attach lại** và **378 callback Java**, không có native crash. Kiểm chứng UI thêm ba spawn, hai attach lại và 15 callback. **155 test Swift + 3 test Python** qua; **542/542 tệp thư viện gốc** giữ nguyên SHA-256, kích thước và mtime. Các thất bại Frida 17 và timeout trước sửa được giữ riêng.
+Frida 16.7.19 with Zygisk off passed **18 cold boots, 90 spawns, 36 reattachments, and 378 Java callbacks** without native crashes. UI verification added three spawns, two reattachments, and 15 callbacks. **155 Swift and three Python tests** passed. All **542 original library files** retained hashes, sizes, and mtimes. Frida 17 failures and a pre-fix timeout remain recorded separately.
 
-MandroidE 0.10.3 (build 15) bổ sung cấu hình tương thích có chủ đích cho Google Play API 32 ARM64: **tắt Zygisk và khởi động nguội lại máy đang chọn**, rồi dùng client/server Frida 16.7.19 cùng mẫu Java API 32. Java có sẵn trong runtime Frida 16; shim vẫn kiểm tra layout native trước khi deoptimize. Offset ART `0x150` / 336 của bản 0.10.2 được giữ nguyên. Đây là cách tránh xung đột Zygisk/ART trên ảnh đã kiểm chứng; không vá binary ART hoặc mã upstream Magisk.
+0.10.3 (build 15) introduced **Disable Zygisk and Reboot** for Google Play API 32 ARM64, followed by Frida client/server 16.7.19 and the API 32 Java template. Frida 16 includes Java. The shim validates native layout before deoptimization; offset 336 / `0x150` is unchanged. This avoids the observed Zygisk/ART conflict without patching ART binaries or upstream Magisk.
 
-## Điều tra và đối chứng
+## Investigation and controls
 
-Bộ thử cũ kiểm tra hook của APK nhưng chưa kiểm tra log crash của toàn Android. Lượt mới cho thấy **5/12 cold boot trước sửa có tổng 8 native crash**, dù cả 78 spawn của fixture đều qua. Vì vậy, hook thành công chưa chứng minh môi trường Android ổn định. [Đối chiếu baseline](regression-evidence/frida-api32-coldspawn-2026-12-11/baseline-audit.json).
+Earlier testing checked fixture hooks without auditing all Android crashes. The new audit found **eight native crashes across five of 12 pre-fix cold boots**, despite all 78 fixture spawns succeeding. Hook success alone did not establish Android stability. [Baseline audit](regression-evidence/frida-api32-coldspawn-2026-12-11/baseline-audit.json).
 
-Crash điển hình là SIGSEGV ở `art::FaultManager::HandleFault+68`, fault address `0xd`, trong lúc tạo tiến trình/khởi tạo thread ART. Có lượt lỗi ngay trước khi client nhận sự kiện Java. Tombstone có thể còn cmdline Gboard hoặc `<pre-initialized>`; `/proc` và UID của lượt được đo xác nhận đây có thể là tên kế thừa trước specialize. Sau resume, driver yêu cầu `pidof app.mandroide.fridaprobe` khớp PID Frida. Không suy từ cmdline sớm rằng Frida đã chọn nhầm ứng dụng.
+A typical signature was SIGSEGV in `art::FaultManager::HandleFault+68`, fault address `0xd`, during spawning/ART thread initialization, sometimes before the first Java event. Tombstones could retain Gboard or `<pre-initialized>` cmdlines inherited before specialization. `/proc` and UID observations supported that interpretation. After resume, the driver requires `pidof app.mandroide.fridaprobe` to match the Frida PID; an early cmdline alone does not establish a wrong-app spawn.
 
-Các đối chứng dùng cùng AVD và userdata thử, boot ID mới, không snapshot:
+Controls used the same test AVD/userdata, fresh boot IDs, and no snapshots:
 
-| Cấu hình | Kết quả |
+| Configuration | Observation |
 |---|---|
-| Magisk 26.4, không chạy Frida | 1/3 lượt có cùng crash ART; Frida và shim không phải điều kiện cần để tái hiện |
-| Ramdisk gốc, không Magisk/Frida | 9 lượt, mỗi lượt 12 lần mở fixture bình thường, không thấy native crash |
-| Magisk 30.6 | Fixture qua nhưng vẫn có native crash ART; không đưa nâng cấp này vào app |
-| Một vCPU | Fixture thất bại; có crash ART và các EGL abort; không áp dụng thay đổi CPU |
-| Emulator 36.2.12 chính thức | Fixture qua nhưng vẫn có hai native crash; không hạ phiên bản backend |
+| Magisk 26.4, no Frida | Same ART crash in one of three runs; Frida/shim were not required to reproduce |
+| Stock ramdisk, no Magisk/Frida | Nine runs × 12 normal fixture launches, no observed native crashes |
+| Magisk 30.6 | Fixture succeeded but ART crashes remained; not adopted |
+| One vCPU | Fixture failed with ART crashes and EGL aborts; CPU change rejected |
+| Official emulator 36.2.12 | Fixture succeeded but two native crashes remained; backend downgrade rejected |
 
-Bằng chứng: [không Frida](regression-evidence/frida-api32-coldspawn-2026-12-11/control-no-frida.json), [crash](regression-evidence/frida-api32-coldspawn-2026-12-11/control-no-frida-02-crash.txt), [stock](regression-evidence/frida-api32-coldspawn-2026-12-11/control-stock.json), [stock bổ sung](regression-evidence/frida-api32-coldspawn-2026-12-11/control-stock-extended.json), [Magisk 30.6](regression-evidence/frida-api32-coldspawn-2026-12-11/magisk30-batch-01.json), [CPU](regression-evidence/frida-api32-coldspawn-2026-12-11/cpu1-batch-01.json), [emulator cũ](regression-evidence/frida-api32-coldspawn-2026-12-11/emulator36-batch-01.json).
+Evidence: [no Frida](regression-evidence/frida-api32-coldspawn-2026-12-11/control-no-frida.json), [crash](regression-evidence/frida-api32-coldspawn-2026-12-11/control-no-frida-02-crash.txt), [stock](regression-evidence/frida-api32-coldspawn-2026-12-11/control-stock.json), [extended stock](regression-evidence/frida-api32-coldspawn-2026-12-11/control-stock-extended.json), [Magisk 30.6](regression-evidence/frida-api32-coldspawn-2026-12-11/magisk30-batch-01.json), [one CPU](regression-evidence/frida-api32-coldspawn-2026-12-11/cpu1-batch-01.json), [older emulator](regression-evidence/frida-api32-coldspawn-2026-12-11/emulator36-batch-01.json).
 
-## Zygisk mặc định và bản sửa
+## Zygisk default and mitigation
 
-Trong [mã Magisk 26.4 chính thức](https://raw.githubusercontent.com/topjohnwu/Magisk/v26.4/native/src/core/db.cpp), constructor `db_settings` lấy mặc định Zygisk từ `is_emulator()`. Khi database chưa có khóa `zygisk`, daemon trên emulator có thể bật Zygisk. Do đó, database không có khóa này **không có nghĩa Zygisk đã tắt**. Không thấy tên Zygisk trong `/proc/maps` cũng không đủ để kết luận trạng thái.
+In [Magisk 26.4 db.cpp](https://raw.githubusercontent.com/topjohnwu/Magisk/v26.4/native/src/core/db.cpp), `db_settings` derives the Zygisk default from `is_emulator()`. With no `zygisk` database key, the daemon can enable Zygisk on an emulator. **An absent key does not mean disabled.** Absence of a Zygisk name in `/proc/maps` is also insufficient.
 
-Thử nghiệm đặt rõ `zygisk=0`, giữ ramdisk Magisk 26.4, emulator 37.3.10 và userdata cũ của máy thử, sau đó cold boot lại. [Cấu hình thử](regression-evidence/frida-api32-coldspawn-2026-12-11/disable-zygisk-trial.txt). Dữ liệu đối chứng khoanh vùng xung đột Zygisk/ART của cấu hình này; chưa xác định instruction upstream gây race để đưa ra bản vá Magisk.
+The experiment explicitly set `zygisk=0`, retaining Magisk ramdisk 26.4, emulator 37.3.10, and existing test userdata, then cold-booted. [Trial](regression-evidence/frida-api32-coldspawn-2026-12-11/disable-zygisk-trial.txt). Controls narrowed this to a configuration-specific Zygisk/ART conflict; they did not identify an upstream instruction-level race for a Magisk patch.
 
-Trong **Công cụ → Frida**, Google Play API 32 ARM64 có nút **Tắt Zygisk và khởi động lại**. Thao tác xác minh root, dừng Frida của phiên hiện tại, chỉ đặt khóa `zygisk=0`, dừng màn hình và VM đang chọn, rồi khởi động nguội lại cùng hồ sơ. App xác minh lại root và cấu hình trước khi báo sẵn sàng. Hồ sơ, userdata, APK, grants và module được giữ lại. **Module cần Zygisk sẽ ngừng hoạt động**; có thể bật lại Zygisk trong Magisk rồi khởi động lại khi cần dùng chúng.
+In **Tools → Frida**, the action verifies root, stops the session's Frida server, changes only `zygisk=0`, stops the selected display/VM, and cold-boots the same profile. It rechecks root/configuration before reporting readiness. Profiles, userdata, APKs, grants, and modules are preserved. **Zygisk-dependent modules stop working** until Zygisk is reenabled in Magisk and the guest rebooted.
 
-App không tự đổi thiết lập này khi mở thư viện hoặc khi chọn phiên bản Frida. Trước khi chạy server trên cấu hình bị ảnh hưởng, app từ chối trạng thái mặc định, bật, kết quả database không nhận diện hoặc thay đổi đang chờ restart. Nếu đổi Zygisk trực tiếp ngoài app, cần khởi động nguội lại trước khi chạy Frida. Các ảnh AOSP, API khác và Intel không áp dụng quy tắc mới.
+Opening the app or selecting a Frida version never changes Zygisk automatically. Before starting the server on affected guests, the app rejects absent/enabled/unrecognized settings and pending-restart state. External Zygisk changes require a cold restart. This rule does not apply to AOSP, other APIs, or Intel.
 
-Source: [cấu hình và parser](../Sources/MandroidCore/Root/FridaAPI32Compatibility.swift), [vòng đời VM](../Sources/MandroidCore/Sessions/EmulatorSession.swift), [thao tác giao diện](../Sources/MandroidE/Features/Tools/AppModel+Tools.swift). Không thay ART shim, USAP, SELinux, CPU mặc định hoặc nguồn SDK.
+Source: [parser/configuration](../Sources/MandroidCore/Root/FridaAPI32Compatibility.swift), [VM lifecycle](../Sources/MandroidCore/Sessions/EmulatorSession.swift), [UI action](../Sources/MandroidE/Features/Tools/AppModel+Tools.swift). ART shim, USAP, SELinux, default CPU, and SDK source were unchanged.
 
-## Crash deoptimization riêng của Frida 17
+## Separate Frida 17 deoptimization crash
 
-Với Zygisk tắt và Frida 17.31.1 / bridge 7.1.0, sáu cold boot qua nhưng lượt thứ bảy thất bại ở spawn thứ năm. ART báo `cur_depth_ != num_frames_` trong `Instrumentation::DeoptimizeEverything`. Đây là chữ ký khác với lỗi `FaultManager + 0xd` ban đầu. Thử chuyển deoptimization sang thread Frida, kể cả sau một lượt đồng bộ main loop, vẫn abort ngay trong cold boot đầu. Các thử nghiệm thread này không được đưa vào app. [Frida 17 trên main](regression-evidence/frida-api32-coldspawn-2026-12-11/frida17-main/summary.json), [crash deoptimization](regression-evidence/frida-api32-coldspawn-2026-12-11/frida17-main/crash.txt), [worker trực tiếp](regression-evidence/frida-api32-coldspawn-2026-12-11/zygisk-off-worker-stock/summary.json), [worker sau main-loop barrier](regression-evidence/frida-api32-coldspawn-2026-12-11/zygisk-off-barrier-stock/summary.json).
+With Zygisk off and Frida 17.31.1/bridge 7.1.0, six cold boots passed; the seventh failed on its fifth spawn with `cur_depth_ != num_frames_` in `Instrumentation::DeoptimizeEverything`. This differs from `FaultManager + 0xd`. Moving deoptimization to a Frida worker, directly or after a main-loop barrier, still aborted on the first cold boot. Neither experiment entered the app. [Main-thread summary](regression-evidence/frida-api32-coldspawn-2026-12-11/frida17-main/summary.json), [crash](regression-evidence/frida-api32-coldspawn-2026-12-11/frida17-main/crash.txt), [worker](regression-evidence/frida-api32-coldspawn-2026-12-11/zygisk-off-worker-stock/summary.json), [barrier](regression-evidence/frida-api32-coldspawn-2026-12-11/zygisk-off-barrier-stock/summary.json).
 
-Cấu hình Google Play được kiểm tra tiếp với Frida 16.7.19, Java bridge đi kèm, cùng shim offset 336 và deoptimization trên main thread. App chỉ thay phiên bản khi người dùng chọn nút tương ứng; không cài hoặc thay client Python/Frida toàn cục. AOSP giữ hướng dẫn 17.31.1 trước đó.
+The historical Google Play configuration then used Frida 16.7.19, its bundled bridge, offset 336, and main-thread deoptimization. The app changes versions only when explicitly selected and does not install global clients. AOSP retained its previous 17.31.1 guidance. The subsequent 0.10.4 fix addresses Frida 17 separately.
 
-## Kiểm thử khởi động nguội
+## Cold-boot matrix
 
-Ma trận và số lượt thực tế nằm trong [summary JSON](regression-evidence/frida-api32-coldspawn-2026-12-11/summary.json). Mỗi lượt phải có boot ID mới, SELinux Enforcing, marker userdata còn nguyên, năm spawn mới với PID khác nhau, hai attach lại cùng PID, hook Java nhận ba callback, Activity nhận giá trị thay thế và hàm gốc được phục hồi sau detach. Bất kỳ native Fatal signal nào trong log crash Android, kể cả tiến trình nền, đều làm lượt thất bại.
+Each iteration required a fresh boot ID, SELinux Enforcing, preserved userdata marker, five fresh spawns with distinct PIDs, two reattachments to the same PID, three Java callbacks per hook, Activity-visible replacement results, and restored original behavior after detach. Any native Fatal signal across Android failed the iteration.
 
-| Ma trận cuối | Cold boot | Spawn | Attach lại | Callback Java | Native crash |
+| Final matrix | Cold boots | Spawns | Reattachments | Java callbacks | Native crashes |
 |---|---:|---:|---:|---:|---:|
-| Hệ thống gốc | 12 | 60 | 24 | 252 | 0 |
-| Bật ghi `/system` | 6 | 30 | 12 | 126 | 0 |
-| Tổng | 18 | 90 | 36 | 378 | 0 |
+| Stock system | 12 | 60 | 24 | 252 | 0 |
+| Writable `/system` | 6 | 30 | 12 | 126 | 0 |
+| **Total** | **18** | **90** | **36** | **378** | **0** |
 
-Hai chế độ được kiểm tra riêng: [hệ thống gốc](regression-evidence/frida-api32-coldspawn-2026-12-11/stock/summary.json) và [bật ghi /system](regression-evidence/frida-api32-coldspawn-2026-12-11/writable/summary.json). Không xóa log crash để làm sạch kết quả. Mỗi lượt dừng đúng probe và kiểm tra forward của serial thử đã được dọn.
+[Overall summary](regression-evidence/frida-api32-coldspawn-2026-12-11/summary.json), [stock](regression-evidence/frida-api32-coldspawn-2026-12-11/stock/summary.json), [writable](regression-evidence/frida-api32-coldspawn-2026-12-11/writable/summary.json). Crash logs were not cleared. Each iteration stopped its owned probe and checked forward cleanup.
 
-Môi trường: emulator 37.3.10, platform-tools 37.0.3, Magisk core 26.4, Google Play API 32 ARM64 r4, fingerprint `SE1B.240122.005/11418786`, ART build ID `2b417e2566f5eb686666666b6ee952ea`, Frida client/server 16.7.19 với Java đi kèm. APK manager Magisk trong máy thử là 30.6, còn lại từ đối chứng nâng cấp; ramdisk/core đã trả về 26.4 trước ma trận cuối. App giữ quy tắc chọn Magisk 26.4 cho API 32. [Metadata runtime](regression-evidence/frida-api32-coldspawn-2026-12-11/runtime-packages.json), [metadata UI/Magisk](regression-evidence/frida-api32-coldspawn-2026-12-11/ui-verification.json). Kết quả chỉ áp dụng cho fixture và cấu hình này, không bảo đảm cho mọi APK, ROM hoặc bản/module Magisk.
+Environment: emulator 37.3.10, platform-tools 37.0.3, Magisk core 26.4, Google Play API 32 ARM64 r4, fingerprint `SE1B.240122.005/11418786`, ART build ID `2b417e2566f5eb686666666b6ee952ea`, client/server 16.7.19 with bundled Java. Manager APK 30.6 remained from an upgrade control, while ramdisk/core had returned to 26.4. The app retained Magisk 26.4 selection for API 32. [Runtime metadata](regression-evidence/frida-api32-coldspawn-2026-12-11/runtime-packages.json), [UI/Magisk metadata](regression-evidence/frida-api32-coldspawn-2026-12-11/ui-verification.json). Results apply only to this fixture/configuration.
 
-## Khởi động với cache đã xác minh
+## Verified cache startup
 
-Trong chuỗi bật ghi `/system`, lượt thứ năm dừng trước spawn vì truy vấn GitHub hết thời gian dù server đã có trong cache. Lượt này vẫn là thất bại, không tính là đạt hoặc native crash của fixture. Bản sửa cho phiên bản được chọn rõ ràng kiểm tra receipt, phiên bản, ABI, SHA-256 và header ELF rồi dùng cache hợp lệ trước khi truy vấn mạng. Cache thiếu hoặc hỏng vẫn đi qua tải/xác minh từ release chính thức; yêu cầu bản mới nhất vẫn cần mạng. Bộ test mới kiểm tra các trường hợp cache bị sửa, sai ABI/phiên bản/ELF và checksum không hợp lệ. [Lượt timeout được giữ nguyên](regression-evidence/frida-api32-coldspawn-2026-12-11/writable-network-failure/summary.json), [log](regression-evidence/frida-api32-coldspawn-2026-12-11/writable-network-failure/server.log).
+The fifth writable-system attempt stopped before spawn because GitHub lookup timed out despite a cached server. It remains a failure, not a passing iteration or fixture native crash. Explicit-version startup now validates receipt, version, ABI, SHA-256, and ELF header and reuses valid cache before a network lookup. Missing/corrupt cache still downloads/verifies an official release; latest-version requests still require the network. Tests cover tampering and invalid ABI/version/ELF/checksum. [Retained timeout](regression-evidence/frida-api32-coldspawn-2026-12-11/writable-network-failure/summary.json), [server log](regression-evidence/frida-api32-coldspawn-2026-12-11/writable-network-failure/server.log).
 
-## Bộ kiểm thử và chạy lại
+## Tests and reproduction
 
-Toàn bộ 141 Core + 14 feature test Swift qua. Test mới phân biệt khóa vắng mặt với giá trị 0, từ chối phản hồi database không hợp lệ, giới hạn nền tảng và chạy SQL trên database thử để kiểm tra tính idempotent, giữ thiết lập khác và root grants. Ba test Python bảo đảm crash tiến trình nền không bị kết quả hook thành công che khuất. [Log Swift](regression-evidence/frida-api32-coldspawn-2026-12-11/swift-tests.log).
+All 141 Core + 14 feature Swift tests passed. New tests distinguish an absent key from zero, reject malformed database responses, scope the platform, and run SQL against a fixture database to check idempotence and preservation of other settings/root grants. Three Python tests ensure background crashes cannot be hidden by successful hooks. [Swift log](regression-evidence/frida-api32-coldspawn-2026-12-11/swift-tests.log).
 
-Driver [test-frida-cold-start.py](../scripts/test-frida-cold-start.py) chỉ nhận thư viện có marker disposable và đúng một hồ sơ Regression Google Play API 32. Nó từ chối thư viện MandroidE gốc, giữ data lock và kiểm tra Python venv/phiên bản trước khi boot. Driver cấp thấp có timeline thụ động, `--spawn-cycles`, `--diagnostics` và tùy chọn đọc `/proc` gây thay đổi timing. Hướng dẫn và lệnh chạy lại nằm trong [FridaSmoke](../Tests/FridaSmoke/README.md#khởi-động-nguội-google-play-api-32).
+[test-frida-cold-start.py](../scripts/test-frida-cold-start.py) accepts only a marked disposable library with one Regression Google Play API 32 profile. It rejects the original library, holds its data lock, and checks venv/version before booting. The lower-level driver offers a passive timeline, `--spawn-cycles`, `--diagnostics`, and optional timing-affecting `/proc` reads. See [FridaSmoke reproduction](../Tests/FridaSmoke/README.md#google-play-api-32-cold-starts).
 
-## Giao diện và bảo toàn cấu hình
+## UI, build, and preservation
 
-Thao tác tương thích chỉ cập nhật khóa Zygisk khi người dùng chọn nút, rồi khởi động nguội lại máy đang chọn. Cờ yêu cầu restart được đặt trước khi gửi SQL: nếu ADB mất phản hồi sau khi cập nhật đã commit, app vẫn chặn Frida cho đến khi khởi động lại. Không đổi phiên bản client/server hoặc thiết lập Zygisk toàn bộ thư viện khi mở app.
+The restart-required flag is set before SQL. If ADB loses the response after commit, Frida remains blocked until reboot. Startup never changes all profiles' settings or client/server versions.
 
-Đã thao tác trên bản app ứng viên có bundle ID và data root riêng. Đặt cấu hình Zygisk chờ bằng 1 trên máy đang boot với Zygisk tắt để kiểm tra guard; app chặn chạy Frida và hiển thị hướng dẫn đúng. Sau khi chọn nút sửa, boot ID thay đổi, key trở về 0, các settings khác và toàn bộ root grants khớp snapshot trước thử. Marker userdata, root UID 0, SELinux Enforcing và OverlayFS được giữ nguyên. Đây là kiểm tra cấu hình chờ; không tính là một lượt ổn định với Zygisk đang bật.
+A candidate app with separate bundle ID/root checked the guard by setting pending Zygisk configuration to 1 while the current boot had Zygisk off. The app blocked Frida and showed the correct instructions. The action then produced a new boot ID and key zero while other settings and all root grants matched the pre-test snapshot. Userdata marker, UID 0, SELinux Enforcing, and OverlayFS remained intact. This tested pending configuration, not a stability run with active Zygisk.
 
-Sau restart, chọn cặp 16.7.19 và sao chép mẫu Java API 32 từ UI có notice thành công; resource đóng gói khớp source. Server do UI khởi động qua thêm ba spawn và hai attach/hook/detach, 15 callback, không có native crash. Dừng Frida xóa đúng cổng/server, giữ forward scrcpy và hình ảnh hoạt động; dừng VM sau đó dọn hết forward. [Kiểm chứng UI](regression-evidence/frida-api32-coldspawn-2026-12-11/ui-verification.json), [fixture](regression-evidence/frida-api32-coldspawn-2026-12-11/ui-client.json), [log crash sau cùng](regression-evidence/frida-api32-coldspawn-2026-12-11/ui-final-crash.txt).
+UI version/template selection showed success, and bundled resources matched source. The UI-started server passed three spawns, two reattachments, and 15 callbacks without native crashes. Stopping Frida removed only its server/forward while scrcpy and video continued. Stopping the VM removed all remaining forwards. [UI verification](regression-evidence/frida-api32-coldspawn-2026-12-11/ui-verification.json), [client result](regression-evidence/frida-api32-coldspawn-2026-12-11/ui-client.json), [final crash log](regression-evidence/frida-api32-coldspawn-2026-12-11/ui-final-crash.txt).
 
-## Build và dữ liệu
+At this milestone, 0.10.3 (build 15) replaced `dist/MandroidE.app` by rename after matrix/UI validation. The previous app remained at `dist/MandroidE-before-coldspawn-20261211.app`. Strict ad-hoc verification and resource hashes passed. [Build](regression-evidence/frida-api32-coldspawn-2026-12-11/build.json), [log](regression-evidence/frida-api32-coldspawn-2026-12-11/release-build.log).
 
-App local **0.10.3 (build 15)** ở `dist/MandroidE.app`, bản trước ở `dist/MandroidE-before-coldspawn-20261211.app`. Bundle được thay bằng rename sau khi các ma trận và UI đạt; không ghi đè executable đang chạy. Chữ ký ad-hoc qua `codesign --verify --strict` sau rename; hash resource khớp source. [Build](regression-evidence/frida-api32-coldspawn-2026-12-11/build.json), [log](regression-evidence/frida-api32-coldspawn-2026-12-11/release-build.log).
-
-Đối chiếu cuối xác nhận **542/542 tệp thư viện thật giữ nguyên SHA-256, kích thước và mtime**, không thêm/mất tệp. Không khởi động hoặc thay thiết lập thư viện thật. Đã dừng VM và app kiểm thử riêng, dọn forward; giữ AVD, userdata, SDK và bằng chứng của máy thử để có thể xem lại. [Preservation](regression-evidence/frida-api32-coldspawn-2026-12-11/preservation.json), [cleanup](regression-evidence/frida-api32-coldspawn-2026-12-11/cleanup.json). Manifest chứa đường dẫn/hash dữ liệu gốc chỉ nằm trong `.research/`, không đưa vào bằng chứng công khai.
+All **542/542 original library files** remained unchanged in hash, size, and mtime, with none added/lost. The original library was neither booted nor reconfigured. The test app/VM stopped and forwards were removed. Test AVD, userdata, SDK, and evidence were retained at that time. [Preservation](regression-evidence/frida-api32-coldspawn-2026-12-11/preservation.json), [cleanup](regression-evidence/frida-api32-coldspawn-2026-12-11/cleanup.json). Private paths/hashes stayed in `.research`.

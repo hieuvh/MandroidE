@@ -1,84 +1,88 @@
 # MandroidE
 
-**Android Emulator native trên macOS, cùng Play Store, Magisk và công cụ phát triển.**
+**A native macOS workspace for Android Emulator, Google Play, Magisk, and development tools.**
 
-[English](README.en.md) · [Hướng dẫn sử dụng](docs/user-guide.md) · [Tài liệu](docs/README.md) · [Changelog](CHANGELOG.md) · [Đóng góp](CONTRIBUTING.md)
+[User Guide](docs/user-guide.md) · [Documentation](docs/README.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
-MandroidE dùng SwiftUI/AppKit để quản lý máy Android riêng, hiển thị Android ngay trong app hoặc cửa sổ tách. Runtime được tải từ nguồn upstream khi cần; không cần Android Studio để dùng app.
+MandroidE uses SwiftUI and AppKit to manage Android devices with separate data. Run Android inside the app, detach its display, or use the emulator's native window. Runtime components are downloaded from official upstream sources when needed. Android Studio is not required.
 
-## Bắt đầu
+## Quick start
 
-Cần **macOS 14+**, Xcode hoặc Command Line Tools có **Swift 6** để build. Người dùng app đã build không cần JDK, Android SDK Manager hay Homebrew. Chuẩn bị tối thiểu 12 GB trống cho máy Google Play.
+Build on **macOS 14 or later** with Xcode or compatible Command Line Tools providing **Swift 6**. Running a built app does not require a JDK, Android SDK Manager, or Homebrew. Allow at least 12 GB of free space for a Google Play device.
 
 ```bash
+git clone https://github.com/hieuvh/MandroidE.git
+cd MandroidE
 bash scripts/build-app.sh
 open dist/MandroidE.app
 ```
 
-1. Chọn **Thêm máy ảo**, Android 12/12L/13/14/15 và ảnh Google Play hoặc AOSP.
-2. Chọn phần cứng và tùy chọn root. Đọc/chấp nhận điều khoản Google khi được hỏi; app tải runtime còn thiếu.
-3. Khởi động, cài APK hoặc mở Play Store. Dữ liệu được giữ riêng theo từng máy.
+1. Select **Add Device**, choose Android 12, 12L, 13, 14, or 15, and select Google Play or AOSP.
+2. Choose hardware and root settings. Review and accept Google's SDK terms when prompted to download a missing runtime.
+3. Start the device, install an APK, or open the Play Store. Each device keeps its own apps and data.
 
-## Có gì trong app?
+## Features
 
-| Nhóm | Khả năng |
+| Area | Capabilities |
 |---|---|
-| Máy ảo | Nhiều hồ sơ, preset RAM/CPU/màn hình/DPI/dung lượng; một máy chạy tại một thời điểm |
-| Màn hình | H.264 nhúng, cửa sổ tách hoặc cửa sổ Emulator gốc; chuột, bàn phím, clipboard |
-| Android | Google Play + Magisk su hoặc AOSP + adb root; công cụ ADB và lớp ghi `/system` riêng |
-| Kiểm thử | frida-server, mẫu Java API 31/32, chụp màn hình và kiểm chứng root |
-| Điều khiển | WASD/đa điểm, camera FPS, bắn/ngắm và nhả input khi mất focus |
-| Dữ liệu | Backup, restore, clone và xóa có xác nhận; runtime dùng chung |
+| Devices | Multiple profiles; RAM, CPU, display, DPI, and storage presets; one running device at a time |
+| Display | Embedded H.264 player, detachable display, or native emulator window; mouse, keyboard, and clipboard |
+| Android | Google Play with Magisk su, or AOSP with adb root; ADB tools and a private writable `/system` layer |
+| Instrumentation | frida-server management, API 31/32 Java templates, screenshots, and root verification |
+| Game controls | WASD, multitouch, FPS camera, fire/aim mapping, and input release on focus loss |
+| Data | Backup, restore, clone, and confirmed deletion; shared runtimes |
 
-## Bố cục workspace
+## Workspace
 
 ```mermaid
 flowchart LR
-    Library[Danh sách máy] --> Workspace[Máy đang chọn]
-    Workspace --> Overview[Tổng quan]
-    Workspace --> Configuration[Cấu hình]
-    Workspace --> Controls[Điều khiển]
-    Workspace --> Tools[Công cụ]
-    Overview --> Player[Màn hình Android]
-    Configuration --> Inspector[Bảng bên cạnh khi máy chạy]
+    Library[Device Library] --> Workspace[Selected Device]
+    Workspace --> Overview[Overview]
+    Workspace --> Configuration[Configuration]
+    Workspace --> Controls[Controls]
+    Workspace --> Tools[Tools]
+    Overview --> Player[Android Display]
+    Configuration --> Inspector[Inspector While Running]
     Controls --> Inspector
     Tools --> Inspector
 ```
 
-Sơ đồ mô tả điều hướng. Khi đổi tab trong lúc Android đang chạy, player được giữ nguyên; công cụ mở trong inspector. Xem [design system](docs/design-system.md) và [kiến trúc](docs/architecture.md).
+Changing sections while Android runs keeps the player mounted and opens tools in an inspector. See the [design system](docs/design-system.md) and [architecture](docs/architecture.md).
 
-## Phạm vi hiện tại
+## Support and limitations
 
-- **0.10.4**, giao diện tiếng Việt. Apple Silicon đã kiểm thử runtime; Intel có nhánh ABI và cấu hình CI build/test nhưng chưa được xác minh runtime Android.
-- Android API 31–35, Google Play/AOSP. Khả năng chạy APK phụ thuộc ABI, Android và yêu cầu của ứng dụng; không cam kết Play Integrity hoặc mọi game/ứng dụng ngân hàng.
-- CI macOS kiểm tra source, test và build; không thay thế journey Android hoặc kiểm thử chuột/trackpad thật.
-- Build script ký **ad-hoc**. Binary từ CI là artifact phát triển, chưa phải bản Developer ID/notarized.
-- Frida API 32 ARM64 dùng cặp đã xác minh **17.31.1 + bridge 7.1.0**, hoặc lựa chọn **16.7.19**. Google Play + Magisk cần tắt Zygisk và cold restart. [Hướng dẫn và giới hạn](docs/frida-api32-deoptimization.md).
+- **0.11.0** provides an English interface, accessibility labels, app messages, and first-party documentation. Existing device names and data are preserved. Historical raw evidence and Unicode test inputs remain verbatim.
+- Android runtime behavior has been tested on Apple Silicon. CI is configured for Apple Silicon and Intel builds and tests; Android runtime behavior on Intel remains unverified.
+- Android API 31–35, Google Play and AOSP, are supported by the configuration. APK compatibility depends on ABI, Android version, and app requirements. Play Integrity and compatibility with every game or banking app are not guaranteed.
+- macOS CI checks source, tests, and packaging. It does not replace Android journeys or physical mouse/trackpad testing. See [Actions](https://github.com/hieuvh/MandroidE/actions) for actual hosted results.
+- The build script produces **ad-hoc signed development bundles**. CI artifacts are not Developer ID signed or notarized releases.
+- Frida API 32 ARM64 uses the verified **17.31.1 + bridge 7.1.0** pair, with **16.7.19** retained as an alternative. Google Play with Magisk requires disabling Zygisk and performing a cold restart. See the [guide and limits](docs/frida-api32-deoptimization.md).
 
-Bản sửa Frida 17 qua **20 cold boot, 100 spawn, 40 attach lại, 420 callback** không native crash trên cấu hình thử Google Play API 32. Phạm vi UI và các đối chứng thất bại được ghi riêng; không suy rộng kết quả cho mọi APK/ROM.
+The Frida 17 fix passed **20 cold boots, 100 spawns, 40 reattachments, and 420 callbacks** without native crashes on the documented Google Play API 32 fixture. UI coverage and failed controls are recorded separately. These results do not establish compatibility with every APK or ROM.
 
-## Dữ liệu và bảo mật
+## Data and security
 
-Mặc định, hồ sơ/runtime/AVD nằm trong `~/Library/Application Support/MandroidE`. App không quản lý AVD Android Studio. Tùy chọn root, Frida và tắt `FLAG_SECURE` có tác động bên trong máy Android; gói backup giữ dữ liệu tài khoản và không tự mã hóa. Đọc [hướng dẫn dữ liệu](docs/user-guide.md#dữ-liệu-và-cài-đặt-runtime) và [SECURITY.md](SECURITY.md) trước khi chia sẻ log/backup.
+Profiles, runtimes, and AVDs default to `~/Library/Application Support/MandroidE`. MandroidE does not manage Android Studio AVDs. Root, Frida, and disabling `FLAG_SECURE` affect security inside the Android guest. Backups contain account data and are not automatically encrypted. Read the [data guide](docs/user-guide.md#data-and-runtime-storage) and [security policy](SECURITY.md) before sharing logs or backups.
 
-Để thử riêng, mở binary với `--data-root` là một đường dẫn tuyệt đối. Không dùng thư viện có dữ liệu cần giữ để chạy journey phá hủy dữ liệu. [Hướng dẫn đóng góp và môi trường disposable](CONTRIBUTING.md).
+For isolated testing, launch the binary with an absolute `--data-root` path. Use disposable devices for destructive journeys. See [contributing](CONTRIBUTING.md).
 
-## Phát triển và kiểm thử
+## Development and testing
 
 ```bash
 python3 scripts/check-publication.py
+python3 scripts/check-english.py
 python3 -m unittest discover -s Tests/Publication -p 'test_*.py' -v
 python3 -m unittest discover -s Tests/FridaSmoke -p 'test_*.py' -v
 bash scripts/test.sh --no-parallel
 ```
 
-Workflow [macOS CI](.github/workflows/macos.yml) cấu hình cho Apple Silicon và Intel, action được pin bằng SHA, không cần tài khoản Google hoặc signing secret. Journey Android cần toolchain riêng và máy thử; xem [chỉ mục kiểm thử](docs/README.md#kiểm-thử-và-bằng-chứng).
+[macOS CI](.github/workflows/macos.yml) uses SHA-pinned actions and requires no Google account or signing secrets. Android journeys require separate tooling and disposable devices; see the [testing index](docs/README.md#testing-and-evidence).
 
-## Đóng góp, giấy phép và phát hành
+## Community and license
 
-- [CONTRIBUTING.md](CONTRIBUTING.md): build, kiểm thử, phạm vi dữ liệu và pull request.
-- [SECURITY.md](SECURITY.md): báo lỗi riêng tư; [quy tắc cộng đồng](CODE_OF_CONDUCT.md).
-- [RELEASING.md](RELEASING.md): phạm vi Git, artifact, ký app và checklist phát hành.
-- [MIT](LICENSE) cho mã MandroidE; [THIRD_PARTY.md](THIRD_PARTY.md) ghi giấy phép của các thành phần khác.
+- [Contributing](CONTRIBUTING.md): builds, tests, data boundaries, and pull requests.
+- [Security](SECURITY.md): private reporting; [Code of Conduct](CODE_OF_CONDUCT.md): community expectations.
+- [Releasing](RELEASING.md): repository scope, artifacts, signing, and release checks.
+- [MIT License](LICENSE) for MandroidE's own code; [third-party licenses](THIRD_PARTY.md) for external components.
 
-`google-one-scanner-macos/` là dự án cục bộ khác và không thuộc repo/source archive MandroidE. `.research/`, runtime, AVD, APK, cache và khóa ký cũng được loại khỏi phạm vi Git; các tệp trên máy được giữ nguyên.
+The unrelated local `google-one-scanner-macos/` project is excluded from this repository and source archives. `.research/`, runtimes, AVDs, APKs, caches, and signing keys are also excluded. Exclusion preserves files on disk.

@@ -104,14 +104,14 @@ public struct RuntimePaths: Sendable {
 public enum EmulatorDisplayMode: String, Codable, CaseIterable, Identifiable, Sendable {
     case embedded, nativeWindow
     public var id: String { rawValue }
-    public var title: String { self == .embedded ? "Trong MandroidE" : "Cửa sổ Android Emulator" }
+    public var title: String { self == .embedded ? "Embedded in MandroidE" : "Android Emulator Window" }
 }
 
 public enum DisplayQuality: String, Codable, CaseIterable, Identifiable, Sendable {
     case efficient, balanced, sharp
     public var id: String { rawValue }
     public var title: String {
-        switch self { case .efficient: "Tiết kiệm · 30 FPS"; case .balanced: "Cân bằng · 60 FPS"; case .sharp: "Sắc nét · 60 FPS" }
+        switch self { case .efficient: "Efficient · 30 FPS"; case .balanced: "Balanced · 60 FPS"; case .sharp: "Sharp · 60 FPS" }
     }
     public var maxSize: Int { switch self { case .efficient: 1024; case .balanced: 1280; case .sharp: 1920 } }
     public var maxFPS: Int { self == .efficient ? 30 : 60 }
@@ -182,16 +182,16 @@ public struct DeviceProfile: Identifiable, Codable, Equatable, Sendable {
         guard (1024...16384).contains(memoryMB), (1...16).contains(cpuCount),
               !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               !name.contains(where: \.isNewline), name.count <= 80 else {
-            throw MandroidError.message("Tên hoặc cấu hình máy ảo không hợp lệ.")
+            throw MandroidError.message("Invalid device name or configuration.")
         }
         guard imageFlavor.supportsRoot || !rootEnabled else {
-            throw MandroidError.message("Ảnh Google Play dùng Magisk su, không hỗ trợ adb root trực tiếp.")
+            throw MandroidError.message("Google Play images use Magisk su and do not support direct adb root.")
         }
         guard !writableSystem || imageFlavor.supportsRoot || magiskEnabled || automaticRoot else {
-            throw MandroidError.message("Ghi /system trên máy Google Play cần bật Magisk hoặc tạo root tự động.")
+            throw MandroidError.message("Writable /system on Google Play requires Magisk or automatic root setup.")
         }
         guard !magiskEnabled || imageFlavor == .googlePlay else {
-            throw MandroidError.message("Chế độ Magisk hiện dành cho máy Google Play.")
+            throw MandroidError.message("Magisk mode is currently available for Google Play devices.")
         }
         return self
     }
@@ -204,7 +204,7 @@ public struct ProfileStore: Sendable {
         guard FileManager.default.fileExists(atPath: paths.profiles.path) else { return [DeviceProfile()] }
         let profiles = try JSONDecoder().decode([DeviceProfile].self, from: Data(contentsOf: paths.profiles))
         guard Set(profiles.map(\.id)).count == profiles.count else {
-            throw MandroidError.message("Danh sách máy ảo không hợp lệ. Kiểm tra devices.json trong thư mục dữ liệu.")
+            throw MandroidError.message("Invalid device library. Check devices.json in the data folder.")
         }
         return try profiles.map { try $0.validated() }
     }
@@ -227,7 +227,7 @@ public enum AVDConfiguration {
             let oldSize = oldConfig.split(whereSeparator: \.isNewline).first(where: { $0.hasPrefix("disk.dataPartition.size=") })
                 .map { String($0.dropFirst("disk.dataPartition.size=".count)) } ?? "6G"
             guard DeviceStorage.partitionBytes(oldSize) == Int64(profile.hardware.dataDiskGB) * 1_073_741_824 else {
-                throw MandroidError.message("Dung lượng dữ liệu chỉ đổi trước lần khởi động đầu. Tạo máy mới để chọn dung lượng khác.")
+                throw MandroidError.message("Data capacity can only be changed before the first boot. Create a new device to choose a different capacity.")
             }
         }
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)

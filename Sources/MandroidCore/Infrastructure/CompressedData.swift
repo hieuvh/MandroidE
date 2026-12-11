@@ -25,5 +25,5 @@ public enum CompressedData {
             return output
         }
     }
-    private static func invalid() -> MandroidError { .message("Dữ liệu nén bị lỗi hoặc vượt giới hạn dung lượng.") }
+    private static func invalid() -> MandroidError { .message("Compressed data is invalid or exceeds the size limit.") }
 }

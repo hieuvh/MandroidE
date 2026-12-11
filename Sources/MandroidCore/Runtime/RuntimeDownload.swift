@@ -34,7 +34,7 @@ struct RuntimeDownload: Sendable {
     }
 
     func fetch(_ archive: SDKArchive, onProgress: @escaping @Sendable (RuntimeDownloadProgress) -> Void) async throws -> URL {
-        guard archive.size > 0 else { throw MandroidError.message("Kích thước runtime không hợp lệ.") }
+        guard archive.size > 0 else { throw MandroidError.message("Invalid runtime size.") }
         let files = files(for: archive)
         try FileTransaction.validate(files.partial, inside: root)
         try FileTransaction.validate(files.metadata, inside: root)
@@ -51,7 +51,7 @@ struct RuntimeDownload: Sendable {
             }
             if !FileTransaction.exists(files.partial) {
                 guard FileManager.default.createFile(atPath: files.partial.path, contents: nil) else {
-                    throw MandroidError.message("Không tạo được tệp tải runtime.")
+                    throw MandroidError.message("Unable to create the runtime download file.")
                 }
             }
             let offset = try cachedByteCount(for: archive)
@@ -88,7 +88,7 @@ struct RuntimeDownload: Sendable {
                 try await Task.sleep(for: retryDelay * (1 << attempt))
             }
         }
-        throw MandroidError.message("Tải runtime bị gián đoạn: \(lastError?.localizedDescription ?? "Mất kết nối"). Phần đã tải được giữ lại; chọn thiết lập lại để tiếp tục.")
+        throw MandroidError.message("Runtime download interrupted: \(lastError?.localizedDescription ?? "Disconnected"). Downloaded data is kept. Run setup again to resume.")
     }
 
     func discard(_ archive: SDKArchive) throws {
@@ -113,10 +113,10 @@ private enum DownloadFailure: LocalizedError {
     case http(Int), invalidResponse, restart, incomplete
     var errorDescription: String? {
         switch self {
-        case .http(let status): "Máy chủ tải runtime trả HTTP \(status)"
-        case .invalidResponse: "Phản hồi tải tiếp không hợp lệ; phần tải cũ được giữ nguyên."
-        case .restart: "Tệp trên máy chủ đã thay đổi; đang tải lại từ đầu."
-        case .incomplete: "Kết nối kết thúc trước khi tải đủ runtime"
+        case .http(let status): "Runtime download server returned HTTP \(status)"
+        case .invalidResponse: "Invalid resume response. Previously downloaded data is kept."
+        case .restart: "The file on the server has changed. Restarting the download."
+        case .incomplete: "The connection ended before the runtime download completed"
         }
     }
 }

@@ -30,12 +30,12 @@ struct DeviceWorkspaceView: View {
                 }
             } else {
                 ContentUnavailableView {
-                    Label("Chưa có máy ảo", systemImage: "iphone.gen3")
+                    Label("No Devices Yet", systemImage: "iphone.gen3")
                 } description: {
-                    Text("Tạo thiết bị Android đầu tiên hoặc khôi phục từ bản sao lưu.")
+                    Text("Create your first Android device or restore a backup.")
                 } actions: {
-                    Button("Thêm máy ảo") { model.showNewDevice = true }.buttonStyle(PrimaryActionStyle()).disabled(model.isWorking)
-                    Button("Khôi phục bản sao lưu…") { model.chooseRestore() }.disabled(!model.canManageArchives)
+                    Button("Add Device") { model.showNewDevice = true }.buttonStyle(PrimaryActionStyle()).disabled(model.isWorking)
+                    Button("Restore Backup…") { model.chooseRestore() }.disabled(!model.canManageArchives)
                 }.frame(maxWidth: .infinity, maxHeight: .infinity)
             }
         }
@@ -47,7 +47,7 @@ struct DeviceWorkspaceView: View {
                         Text(model.navigation.section.title).font(.headline)
                         Spacer()
                         Button { model.navigation.closeInspector() } label: { Image(systemName: "xmark") }
-                            .buttonStyle(.borderless).help("Đóng bảng công cụ").accessibilityLabel("Đóng bảng công cụ")
+                            .buttonStyle(.borderless).help("Close Inspector").accessibilityLabel("Close Inspector")
                     }.padding(20)
                     Divider()
                     ScrollView {
@@ -75,13 +75,13 @@ private struct WorkspaceHeader: View {
         }
     }
     private var status: some View {
-        StatusBadge(title: model.session.profileID == profile.id ? model.session.state.label : "Đã tắt",
+        StatusBadge(title: model.session.profileID == profile.id ? model.session.state.label : "Stopped",
                     symbol: model.selectedIsRunning ? "checkmark.circle" : "circle",
                     tone: model.selectedIsRunning ? .success : .neutral).fixedSize()
     }
     private var management: some View {
         Menu { DeviceManagementMenu(model: model, profile: profile) } label: { Image(systemName: "ellipsis") }
-            .menuStyle(.borderlessButton).fixedSize().help("Quản lý thiết bị").accessibilityLabel("Quản lý thiết bị")
+            .menuStyle(.borderlessButton).fixedSize().help("Manage Device").accessibilityLabel("Manage Device")
     }
     var body: some View {
         ViewThatFits(in: .horizontal) {
@@ -115,7 +115,7 @@ private struct WorkspaceTabs: View {
                 } label: {
                     Text(model.navigation.section.title).font(.body.weight(.semibold)).padding(.vertical, 12)
                         .overlay(alignment: .bottom) { Rectangle().fill(AppTheme.accent).frame(height: 2) }
-                }.menuStyle(.borderlessButton).fixedSize().accessibilityLabel("Khu vực làm việc")
+                }.menuStyle(.borderlessButton).fixedSize().accessibilityLabel("Workspace")
                     .accessibilityValue(model.navigation.section.title)
                 Spacer(minLength: 0)
             }
@@ -133,7 +133,7 @@ private struct WorkspaceTabs: View {
                             if model.navigation.section == section { Rectangle().fill(AppTheme.accent).frame(height: 2) }
                         }
                         .contentShape(Rectangle())
-                }.buttonStyle(.plain).accessibilityValue(model.navigation.section == section ? "Đã chọn" : "")
+                }.buttonStyle(.plain).accessibilityValue(model.navigation.section == section ? "Selected" : "")
             }
             Spacer(minLength: 0)
         }
@@ -173,7 +173,7 @@ private struct WorkspaceFeedback: View {
                 HStack(alignment: .top) {
                     InlineNotice(message: notice)
                     Button { model.notice = nil } label: { Image(systemName: "xmark") }.buttonStyle(.borderless)
-                        .help("Ẩn thông báo").accessibilityLabel("Ẩn thông báo").padding(.top, 12)
+                        .help("Dismiss Notice").accessibilityLabel("Dismiss Notice").padding(.top, 12)
                 }
             }
         }

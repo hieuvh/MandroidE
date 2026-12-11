@@ -26,7 +26,7 @@ extension AppModel {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [UTType(filenameExtension: "apk") ?? .data]
         panel.allowsMultipleSelection = false
-        panel.message = "Chọn APK để cài vào máy ảo đang chạy."
+        panel.message = "Select an APK to install on the running device."
         guard panel.runModal() == .OK, let file = panel.url else { return }
         installAPK(file)
     }
@@ -35,7 +35,7 @@ extension AppModel {
         guard selectedIsRunning, !isWorking else { return }
         perform(kind: .tools) {
             try await self.session.installAPK(file)
-            self.notice = "Đã cài \(file.lastPathComponent)."
+            self.notice = "Installed \(file.lastPathComponent)."
         }
     }
 
@@ -58,7 +58,7 @@ extension AppModel {
         guard var selected, selectedIsRunning, selected.imageFlavor == .googlePlay, !selected.magiskEnabled else { return }
         perform(kind: .tools) {
             self.showLog = true
-            self.workStatus = "Đang cài Magisk. Máy sẽ khởi động lại sau khi vá xong."
+            self.workStatus = "Installing Magisk. The device will reboot after patching."
             try await self.session.installMagisk(for: selected)
             self.magiskProfiles.insert(selected.id)
             try? await self.frida.stop()
@@ -66,18 +66,18 @@ extension AppModel {
             await self.display.stop()
             await self.session.stop()
             selected.magiskEnabled = true
-            guard self.update(selected) else { throw MandroidError.message("Không lưu được chế độ Magisk cho máy ảo.") }
+            guard self.update(selected) else { throw MandroidError.message("Unable to save the device's Magisk mode.") }
             self.activeDisplayMode = selected.displayMode
             try await self.session.start(selected, headless: selected.displayMode == .embedded)
             try await self.startDisplay()
-            self.notice = "Magisk đã hoạt động. Chọn Xác minh root và cấp quyền cho Shell trong Android."
+            self.notice = "Magisk is ready. Select Verify Root and grant Shell root access in Android."
         }
     }
 
     func toggleMagisk(_ enabled: Bool) {
         guard var selected, !configurationLocked, selected.imageFlavor == .googlePlay else { return }
         guard !enabled || selectedHasMagisk else {
-            errorMessage = "Khởi động máy Google Play với Magisk tắt, rồi chọn Cài Magisk trước."; return
+            errorMessage = "Start the Google Play device with Magisk disabled, then select Install Magisk first."; return
         }
         selected.magiskEnabled = enabled; selected.automaticRoot = enabled
         if !enabled { selected.writableSystem = false }
@@ -87,7 +87,7 @@ extension AppModel {
     func detectFridaVersion() {
         perform(kind: .tools) {
             self.fridaVersion = await FridaArtifact.hostVersion() ?? ""
-            self.notice = self.fridaVersion.isEmpty ? "Không tìm thấy Frida CLI trên Mac. Để trống để dùng bản server mới nhất, hoặc nhập phiên bản client của bạn." : "Đã chọn Frida \(self.fridaVersion) giống client trên Mac."
+            self.notice = self.fridaVersion.isEmpty ? "Frida CLI was not found on this Mac. Leave the version blank to use the latest server, or enter your client's version." : "Selected Frida \(self.fridaVersion) to match the Mac client."
         }
     }
 
@@ -109,7 +109,7 @@ extension AppModel {
             if self.session.rootActive != true { try await self.session.verifyMagiskRoot() }
             try await self.frida.stop()
             try await self.session.disableZygiskForFridaAPI32()
-            self.workStatus = "Đang khởi động lại để áp dụng cấu hình Frida API 32…"
+            self.workStatus = "Rebooting to apply Frida API 32 settings…"
             await self.capturePolicy.stop()
             await self.display.stop()
             await self.session.stop()
@@ -117,7 +117,7 @@ extension AppModel {
             if self.session.rootActive != true { try await self.session.verifyMagiskRoot() }
             try await self.session.verifyFridaCompatibility()
             await self.applyCapturePolicy(selected)
-            self.notice = "Đã tắt Zygisk và khởi động nguội lại máy ảo. Có thể chạy Frida API 32."
+            self.notice = "Zygisk is disabled and the device has completed a cold boot. Frida API 32 is ready."
         }
     }
 
@@ -132,7 +132,7 @@ extension AppModel {
         Java.perform(() => {
           Java.scheduleOnMainThread(() => {
             Java.deoptimizeEverything();
-            // Đặt các hook Java của bạn tại đây.
+            // Add your Java hooks here.
           });
         });
         """
@@ -143,8 +143,8 @@ extension AppModel {
         do {
             let script = try FridaJavaTemplate.android12L(legacy: fridaVersion.trimmingCharacters(in: .whitespacesAndNewlines) == "16.7.19")
             NSPasteboard.general.clearContents(); NSPasteboard.general.setString(script, forType: .string)
-            notice = "Đã sao chép mẫu Java API 32. Giữ shim và hook trong cùng một agent."
-        } catch { errorMessage = "Không thể đọc mẫu Java API 32: \(error.localizedDescription)" }
+            notice = "Copied the API 32 Java template. Keep the shim and hooks in the same agent."
+        } catch { errorMessage = "Unable to read the API 32 Java template: \(error.localizedDescription)" }
     }
 
     func verifyMagiskRoot() { perform(kind: .tools) {

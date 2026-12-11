@@ -19,12 +19,12 @@ extension AppModel {
         do {
             let previous = profiles[index]
             guard previous.gameControls == profile.gameControls || !isWorking else {
-                throw MandroidError.message("Chờ thao tác hiện tại hoàn tất trước khi đổi phím game.")
+                throw MandroidError.message("Wait for the current operation to finish before changing game controls.")
             }
             let hardwareChanged = previous.hardware != profile.hardware || previous.memoryMB != profile.memoryMB || previous.cpuCount != profile.cpuCount
-            guard !hardwareChanged || (!isWorking && session.profileID != profile.id) else { throw MandroidError.message("Tắt máy và chờ thao tác hiện tại hoàn tất trước khi đổi cấu hình phần cứng.") }
+            guard !hardwareChanged || (!isWorking && session.profileID != profile.id) else { throw MandroidError.message("Stop the device and wait for the current operation to finish before changing hardware settings.") }
             guard previous.hardware.dataDiskGB == profile.hardware.dataDiskGB || !storageLocked(previous) else {
-                throw MandroidError.message("Dung lượng dữ liệu chỉ đổi trước lần khởi động đầu. Tạo máy mới để chọn dung lượng khác.")
+                throw MandroidError.message("Data capacity can only be changed before the first boot. Create a new device to choose a different capacity.")
             }
             _ = try profile.validated()
             try ProfileStore(paths: paths).save(updated)
@@ -70,7 +70,7 @@ extension AppModel {
             if self.selectedID == profile.id { self.selectedID = self.profiles.first?.id }
             self.magiskProfiles.remove(profile.id)
             self.showInspector = false
-            self.notice = "Đã xóa \(profile.name), dữ liệu Android, bản vá root và nhật ký của máy."
+            self.notice = "Deleted \(profile.name), including its Android data, root patches, and logs."
         }
     }
 }

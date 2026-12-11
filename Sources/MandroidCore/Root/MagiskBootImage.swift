@@ -21,7 +21,7 @@ public enum MagiskBootImage {
         if input.starts(with: Data("070701".utf8)) || input.starts(with: Data("070702".utf8)) { return input }
         if input.starts(with: [0x1f, 0x8b]) { return try CompressedData.decompress(input, format: .gzip) }
         guard bytes.count >= 8, littleEndian(bytes, at: 0) == 0x184c2102 else {
-            throw MandroidError.message("Định dạng ramdisk chưa hỗ trợ. Cần CPIO, gzip hoặc LZ4 legacy.")
+            throw MandroidError.message("Unsupported ramdisk format. Expected CPIO, gzip, or legacy LZ4.")
         }
         var offset = 0
         var result = Data()
@@ -73,7 +73,7 @@ public enum MagiskBootImage {
             if let index = indices[normalized] { entries[index] = entry }
             else { indices[normalized] = entries.count; entries.append(entry) }
         }
-        guard hasInit else { throw MandroidError.message("Ramdisk không chứa init; từ chối tạo ảnh Magisk.") }
+        guard hasInit else { throw MandroidError.message("The ramdisk does not contain init. Refusing to create a Magisk image.") }
         var merged = entries.reduce(into: Data()) { $0.append($1) }
         let fields: [UInt32] = [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 11, 0]
         merged.append(Data(("070701" + fields.map { String(format: "%08x", $0) }.joined()).utf8))
@@ -92,5 +92,5 @@ public enum MagiskBootImage {
     private static func put(_ value: UInt32, at offset: Int, into data: inout Data) {
         data.replaceSubrange(offset..<(offset + 4), with: (0..<4).map { UInt8(truncatingIfNeeded: value >> ($0 * 8)) })
     }
-    private static func invalidArchive() -> MandroidError { .message("Ramdisk Android không hợp lệ hoặc vượt giới hạn dung lượng.") }
+    private static func invalidArchive() -> MandroidError { .message("The Android ramdisk is invalid or exceeds the size limit.") }
 }

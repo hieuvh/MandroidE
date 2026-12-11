@@ -79,7 +79,7 @@ extension MandroidEProbe {
                 try assertProof(normalUID, expected: "2000", message: "Google Play adbd unexpectedly privileged")
                 do { try await session.setRoot(true); throw MandroidError.message("Google Play accepted adb root") }
                 catch let error as MandroidError {
-                    guard error.localizedDescription.contains("không hỗ trợ") else { throw error }
+                    guard error.localizedDescription.contains("do not support") else { throw error }
                 }
                 try record("google-play-root-boundary", "adbd UID 2000; Magisk su UID 0; adb-root request rejected")
             } else {

@@ -59,7 +59,7 @@ public struct GameControls: Codable, Equatable, Sendable {
         try fps.validate()
         guard joystick.isValid, radius.isFinite, (0.02...0.25).contains(radius), actions.count <= 5,
               Set(actions.map(\.key)).count == actions.count, actions.allSatisfy({ $0.position.isValid }) else {
-            throw MandroidError.message("Cấu hình phím game không hợp lệ. Vị trí phải từ 0–100%, bán kính cần điều khiển 2–25%.")
+            throw MandroidError.message("Invalid game control configuration. Positions must be from 0 to 100% and the joystick radius from 2 to 25%.")
         }
     }
 }

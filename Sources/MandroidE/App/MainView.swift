@@ -13,11 +13,11 @@ struct MainView: View {
         .tint(AppTheme.accent)
         .toolbar {
             ToolbarItem(placement: .navigation) {
-                Text("Thư viện thiết bị").font(.callout).foregroundStyle(.secondary)
+                Text("Device Library").font(.callout).foregroundStyle(.secondary)
             }
             ToolbarItem(placement: .automatic) {
-                Button { model.revealData() } label: { Label("Thư mục dữ liệu", systemImage: "folder") }
-                    .help("Mở thư mục dữ liệu MandroidE")
+                Button { model.revealData() } label: { Label("Data Folder", systemImage: "folder") }
+                    .help("Open the MandroidE data folder")
             }
         }
         .modifier(AppPresentations(model: model))
@@ -43,21 +43,21 @@ private struct AppPresentations: ViewModifier {
             .sheet(isPresented: $model.showNewDevice) { NewDeviceView(model: model) }
             .sheet(item: $model.deviceToClone) { CloneDeviceView(model: model, profile: $0) }
             .sheet(item: $model.pendingRestore) { RestoreDeviceView(model: model, pending: $0) }
-            .confirmationDialog("Xóa \(model.deviceToDelete?.name ?? "máy ảo")?", isPresented: Binding(
+            .confirmationDialog("Delete \(model.deviceToDelete?.name ?? "device")?", isPresented: Binding(
                 get: { model.deviceToDelete != nil }, set: { if !$0 { model.deviceToDelete = nil } }
             ), titleVisibility: .visible) {
                 if let profile = model.deviceToDelete {
-                    Button("Xóa máy và toàn bộ dữ liệu riêng", role: .destructive) { model.deleteDevice(profile) }
+                    Button("Delete Device and All Its Data", role: .destructive) { model.deleteDevice(profile) }
                 }
-                Button("Hủy", role: .cancel) { model.deviceToDelete = nil }
+                Button("Cancel", role: .cancel) { model.deviceToDelete = nil }
             } message: {
-                Text("Máy đang chạy sẽ được tắt. APK, tài khoản Google trong máy, dữ liệu Android, bản vá Magisk và nhật ký của máy sẽ bị xóa vĩnh viễn. Runtime và cache dùng chung được giữ cho các máy khác.")
+                Text("The running device will be stopped. Its installed apps, Google accounts, Android data, Magisk patches, and logs will be permanently deleted. Shared runtimes and caches are kept for other devices.")
             }
-            .alert("Không thể hoàn tất thao tác", isPresented: Binding(
+            .alert("Unable to Complete Operation", isPresented: Binding(
                 get: { model.errorMessage != nil }, set: { if !$0 { model.errorMessage = nil } }
             )) {
-                Button("Đóng", role: .cancel) { model.errorMessage = nil }
-                if model.session.logURL != nil { Button("Xem nhật ký emulator") { model.revealEmulatorLog() } }
+                Button("Close", role: .cancel) { model.errorMessage = nil }
+                if model.session.logURL != nil { Button("View Emulator Log") { model.revealEmulatorLog() } }
             } message: { Text(model.errorMessage ?? "") }
     }
 }

@@ -55,7 +55,7 @@ public final class AndroidDisplaySession {
             let forwarded = try await adb(serial, ["forward", "tcp:0", "localabstract:scrcpy_\(scid)"])
             let portText = forwarded.output.trimmingCharacters(in: .whitespacesAndNewlines)
             guard let portNumber = UInt16(portText), portNumber > 0 else {
-                throw MandroidError.message("Không tạo được kết nối màn hình Android.")
+                throw MandroidError.message("Unable to create the Android display connection.")
             }
             port = "tcp:\(portNumber)"
             let prefix = deviceID.map { "mandroide_" + $0.uuidString.lowercased().replacingOccurrences(of: "-", with: "") + "-" } ?? ""
@@ -85,7 +85,7 @@ public final class AndroidDisplaySession {
                 do {
                     try await candidate.connect()
                     let dummy = try await candidate.readExactly(1, timeout: 4)
-                    guard dummy == Data([0]) else { throw MandroidError.message("Sai phiên kết nối video.") }
+                    guard dummy == Data([0]) else { throw MandroidError.message("Invalid video connection session.") }
                     connectedVideo = candidate; break
                 } catch {
                     candidate.cancel()
@@ -95,13 +95,13 @@ public final class AndroidDisplaySession {
             }
             guard let connectedVideo else {
                 let details = (try? String(contentsOf: log, encoding: .utf8)) ?? ""
-                throw MandroidError.message("Không khởi tạo được màn hình Android. \(details.suffix(1800))")
+                throw MandroidError.message("Unable to initialize the Android display. \(details.suffix(1800))")
             }
             let controller = DisplaySocket(port: portNumber)
             control = controller
             try await controller.connect()
             let codec = try await connectedVideo.readExactly(4, timeout: 10)
-            guard codec == Data("h264".utf8) else { throw MandroidError.message("Android không cung cấp luồng H.264 hợp lệ.") }
+            guard codec == Data("h264".utf8) else { throw MandroidError.message("Android did not provide a valid H.264 stream.") }
             try Task.checkCancellation()
             guard generation == token else { throw CancellationError() }
             videoTask = Task { [weak self] in
@@ -124,7 +124,7 @@ public final class AndroidDisplaySession {
                     }
                 } catch {
                     guard let self, self.generation == token, !Task.isCancelled else { return }
-                    await self.fail("Mất kết nối màn hình Android. \(error.localizedDescription)", token: token)
+                    await self.fail("Android display disconnected. \(error.localizedDescription)", token: token)
                 }
             }
             controlTask = Task { [weak self] in
@@ -135,7 +135,7 @@ public final class AndroidDisplaySession {
                         case 0:
                             let lengthData = try await controller.readExactly(4)
                             let length = Int(lengthData.bigEndianInteger(at: 0, count: 4))
-                            guard length <= 262_144 else { throw MandroidError.message("Clipboard vượt giới hạn dung lượng.") }
+                            guard length <= 262_144 else { throw MandroidError.message("The clipboard exceeds the size limit.") }
                             let data = try await controller.readExactly(length)
                             guard let self, self.generation == token else { return }
                             if self.awaitingClipboard {
@@ -143,12 +143,12 @@ public final class AndroidDisplaySession {
                                 self.onClipboard?(String(decoding: data, as: UTF8.self))
                             }
                         case 1: _ = try await controller.readExactly(8) // clipboard sequence acknowledgement
-                        default: throw MandroidError.message("Phản hồi điều khiển không hợp lệ.")
+                        default: throw MandroidError.message("Invalid control response.")
                         }
                     }
                 } catch {
                     guard let self, self.generation == token, !Task.isCancelled else { return }
-                    await self.fail("Mất kết nối điều khiển Android.", token: token)
+                    await self.fail("Android control connection lost.", token: token)
                 }
             }
         } catch {
@@ -171,7 +171,7 @@ public final class AndroidDisplaySession {
             catch {
                 if self.generation == token, !self.stopping {
                     // Do not await stop from the send queue: stop drains it.
-                    Task { [weak self] in await self?.fail("Không gửi được thao tác tới Android.", token: token) }
+                    Task { [weak self] in await self?.fail("Unable to send input to Android.", token: token) }
                 }
             }
         }
@@ -242,7 +242,7 @@ public final class AndroidDisplaySession {
         if (try? RuntimeInstaller.verify(file, archive: archive)) == nil {
             let (temporary, response) = try await URLSession.shared.download(from: Self.serverURL)
             defer { try? FileManager.default.removeItem(at: temporary) }
-            guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw MandroidError.message("Không tải được bộ truyền màn hình Android.") }
+            guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw MandroidError.message("Unable to download the Android display server.") }
             try RuntimeInstaller.verify(temporary, archive: archive)
             try Data(contentsOf: temporary).write(to: file, options: .atomic)
         }
@@ -271,7 +271,7 @@ private final class DisplaySocket: @unchecked Sendable {
                 }
                 connection.start(queue: queue)
                 queue.asyncAfter(deadline: .now() + 4) { [connection] in
-                    if once.finish(MandroidError.message("Kết nối màn hình quá thời gian chờ.")) { connection.cancel() }
+                    if once.finish(MandroidError.message("The display connection timed out.")) { connection.cancel() }
                 }
             }
         } onCancel: { self.connection.cancel() }
@@ -293,7 +293,7 @@ private final class DisplaySocket: @unchecked Sendable {
                         if let data, !data.isEmpty { continuation.resume(returning: data) }
                         else {
                             self.stateLock.withLock { self.readEnded = true }
-                            continuation.resume(throwing: error ?? MandroidError.message(complete ? "Luồng màn hình đã đóng." : "Không đọc được luồng màn hình."))
+                            continuation.resume(throwing: error ?? MandroidError.message(complete ? "The display stream has closed." : "Unable to read the display stream."))
                         }
                     }
                 }

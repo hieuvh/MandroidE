@@ -34,7 +34,7 @@ public struct RuntimeInstaller: Sendable {
         let requiredSpace = max(0, Int64(flavor.minimumFreeGB) * 1024 * 1024 * 1024 - cachedBytes)
         let capacity = try paths.root.resourceValues(forKeys: [.volumeAvailableCapacityForImportantUsageKey])
         if let available = capacity.volumeAvailableCapacityForImportantUsage, available < requiredSpace {
-            throw MandroidError.message("Cần ít nhất \(flavor.minimumFreeGB) GB dung lượng trống để cài \(flavor.title) và tạo máy ảo.")
+            throw MandroidError.message("At least \(flavor.minimumFreeGB) GB of free space is required to install \(flavor.title) and create a device.")
         }
         let staging = paths.root.appendingPathComponent(".staging/runtime-\(UUID().uuidString)")
         try FileTransaction.validate(staging.appendingPathComponent("entry"), inside: paths.root)
@@ -59,7 +59,7 @@ public struct RuntimeInstaller: Sendable {
                installed.revision == package.revision, installed.archive == package.archive,
                FileManager.default.isExecutableFile(atPath: (package.id == "emulator" ? paths.emulator : paths.adb).path) {
                 reusedTools.insert(package.id)
-                onProgress(InstallProgress(message: "Dùng lại \(package.name) đã cài…", fraction: base + step))
+                onProgress(InstallProgress(message: "Reusing installed \(package.name)…", fraction: base + step))
                 completedBytes += package.archive.size
                 continue
             }
@@ -67,12 +67,12 @@ public struct RuntimeInstaller: Sendable {
                 let received = ByteCountFormatter.string(fromByteCount: progress.receivedBytes, countStyle: .file)
                 let total = ByteCountFormatter.string(fromByteCount: progress.totalBytes, countStyle: .file)
                 let label: String
-                if let attempt = progress.retryAttempt { label = "Tải bị gián đoạn. Đang thử lại \(package.name) (\(attempt)/3)…" }
-                else { label = "Đang tải \(package.name) \(package.revision) · \(received) / \(total)" }
+                if let attempt = progress.retryAttempt { label = "Download interrupted. Retrying \(package.name) (\(attempt)/3)…" }
+                else { label = "Downloading \(package.name) \(package.revision) · \(received) / \(total)" }
                 let fraction = Double(progress.receivedBytes) / Double(progress.totalBytes)
                 onProgress(InstallProgress(message: label, fraction: base + fraction * step * 0.85))
             }
-            onProgress(InstallProgress(message: "Đang kiểm tra và giải nén \(package.name)…", fraction: base + step * 0.85))
+            onProgress(InstallProgress(message: "Verifying and extracting \(package.name)…", fraction: base + step * 0.85))
             let extracted = staging.appendingPathComponent("unpacked-\(index)")
             try await Self.extractArchive(zip, to: extracted)
             let source: URL; let destination: URL
@@ -84,7 +84,7 @@ public struct RuntimeInstaller: Sendable {
             default:
                 let abi = HostArchitecture.current.androidABI
                 guard package.id == flavor.packageID(version: version) else {
-                    throw MandroidError.message("Gói runtime không được hỗ trợ.")
+                    throw MandroidError.message("Unsupported runtime package.")
                 }
                 source = extracted.appendingPathComponent(abi)
                 let relative = "system-images/android-\(version.rawValue)/\(flavor.rawValue)/\(abi)"
@@ -100,13 +100,13 @@ public struct RuntimeInstaller: Sendable {
         guard fm.isExecutableFile(atPath: (reusedTools.contains("emulator") ? paths.emulator : newSDK.appendingPathComponent("emulator/emulator")).path),
               fm.isExecutableFile(atPath: (reusedTools.contains("platform-tools") ? paths.adb : newSDK.appendingPathComponent("platform-tools/adb")).path),
               fm.fileExists(atPath: newSDK.appendingPathComponent("system-images/android-\(version.rawValue)/\(flavor.rawValue)/\(HostArchitecture.current.androidABI)/system.img").path) else {
-            throw MandroidError.message("Runtime tải về thiếu tệp cần thiết.")
+            throw MandroidError.message("The downloaded runtime is missing required files.")
         }
         let licensesDirectory = newSDK.appendingPathComponent("licenses")
         try fm.createDirectory(at: licensesDirectory, withIntermediateDirectories: true)
         for license in plan.licenses {
             guard !license.id.isEmpty, license.id.allSatisfy({ $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-" || $0 == "_") }) else {
-                throw MandroidError.message("Tên điều khoản SDK không hợp lệ.")
+                throw MandroidError.message("Invalid SDK license name.")
             }
             // This receipt is written only after the user accepts the displayed terms.
             let hash = Insecure.SHA1.hash(data: Data(license.text.utf8)).map { String(format: "%02x", $0) }.joined()
@@ -125,14 +125,14 @@ public struct RuntimeInstaller: Sendable {
             keepRecoveryFiles = true; throw error
         }
         for package in plan.packages { try? downloader.discard(package.archive) }
-        onProgress(InstallProgress(message: "Runtime \(flavor.title) đã sẵn sàng.", fraction: 1))
+        onProgress(InstallProgress(message: "The \(flavor.title) runtime is ready.", fraction: 1))
     }
 
     static func extractArchive(_ archive: URL, to destination: URL) async throws {
         let listing = try await CommandRunner.run(URL(fileURLWithPath: "/usr/bin/unzip"), ["-Z1", archive.path], timeout: 60)
         guard listing.output.split(whereSeparator: \.isNewline).allSatisfy({ name in
             !name.hasPrefix("/") && !name.split(separator: "/").contains("..")
-        }) else { throw MandroidError.message("Archive Android chứa đường dẫn không hợp lệ.") }
+        }) else { throw MandroidError.message("The Android archive contains an invalid path.") }
         try FileManager.default.createDirectory(at: destination, withIntermediateDirectories: true)
         // Some official SDK archives contain streaming ZIP64 entries >4 GiB
         // that ditto rejects. Use the same ZIP reader as the validated listing.
@@ -142,7 +142,7 @@ public struct RuntimeInstaller: Sendable {
 
     public static func verify(_ file: URL, archive: SDKArchive) throws {
         let size = try FileManager.default.attributesOfItem(atPath: file.path)[.size] as? NSNumber
-        guard size?.int64Value == archive.size else { throw MandroidError.message("Tệp tải về chưa đầy đủ. Hãy thử lại.") }
+        guard size?.int64Value == archive.size else { throw MandroidError.message("The download is incomplete. Please try again.") }
         let handle = try FileHandle(forReadingFrom: file); defer { try? handle.close() }
         var sha1 = Insecure.SHA1(); var sha256 = SHA256()
         while let chunk = try handle.read(upToCount: 1_048_576), !chunk.isEmpty {
@@ -153,8 +153,8 @@ public struct RuntimeInstaller: Sendable {
         switch archive.checksumType {
         case "sha1": hash = sha1.finalize().map { String(format: "%02x", $0) }.joined()
         case "sha256": hash = sha256.finalize().map { String(format: "%02x", $0) }.joined()
-        default: throw MandroidError.message("Loại checksum không được hỗ trợ.")
+        default: throw MandroidError.message("Unsupported checksum type.")
         }
-        guard hash == archive.checksum else { throw MandroidError.message("Checksum tải về không khớp. Hãy tải lại runtime.") }
+        guard hash == archive.checksum else { throw MandroidError.message("The download checksum does not match. Download the runtime again.") }
     }
 }

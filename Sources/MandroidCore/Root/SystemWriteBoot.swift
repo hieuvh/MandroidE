@@ -44,10 +44,10 @@ public struct SystemWriteBootPlan: Sendable {
         script=\(q(Self.scriptPath))
         fresh=\(q(staging))
         for item in /data/adb /data/adb/post-fs-data.d "$base" "$base/owner" "$base/enabled" "$script"; do
-          [ ! -L "$item" ] || { echo "MandroidE: Từ chối symlink $item" >&2; exit 1; }
+          [ ! -L "$item" ] || { echo "MandroidE: Refusing symlink $item" >&2; exit 1; }
         done
         if [ -d "$base" ]; then
-          [ "$(cat "$base/owner")" = MandroidE-system-rw-v1 ] || { echo 'MandroidE: Backing không thuộc MandroidE.' >&2; exit 1; }
+          [ "$(cat "$base/owner")" = MandroidE-system-rw-v1 ] || { echo 'MandroidE: Backing storage is not owned by MandroidE.' >&2; exit 1; }
         else
           mkdir -p /data/adb
           mkdir "$base"
@@ -55,7 +55,7 @@ public struct SystemWriteBootPlan: Sendable {
         fi
         mkdir -p /data/adb/post-fs-data.d
         if [ -e "$script" ]; then
-          grep -q '^# MandroidE-system-rw-boot-v1$' "$script" || { echo 'MandroidE: Không ghi đè boot script khác.' >&2; exit 1; }
+          grep -q '^# MandroidE-system-rw-boot-v1$' "$script" || { echo 'MandroidE: Refusing to overwrite another boot script.' >&2; exit 1; }
         fi
         set -C
         exec 3> "$fresh"

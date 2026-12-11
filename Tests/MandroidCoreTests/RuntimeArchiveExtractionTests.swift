@@ -20,7 +20,7 @@ struct RuntimeArchiveExtractionTests {
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         let destination = root.appendingPathComponent("unpacked")
         do { try await RuntimeInstaller.extractArchive(archive, to: destination); Issue.record("Unsafe archive must be rejected") }
-        catch { #expect(error.localizedDescription.contains("đường dẫn")) }
+        catch { #expect(error.localizedDescription.contains("path")) }
         #expect(try FileManager.default.contentsOfDirectory(atPath: root.path).isEmpty)
     }
 }

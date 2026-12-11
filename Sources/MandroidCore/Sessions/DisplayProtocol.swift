@@ -29,18 +29,18 @@ public enum DisplayProtocol {
         case frame(size: Int, timestamp: UInt64, configuration: Bool, keyFrame: Bool)
     }
     public static func parseHeader(_ data: Data) throws -> Header {
-        guard data.count == 12 else { throw MandroidError.message("Header video không hợp lệ.") }
+        guard data.count == 12 else { throw MandroidError.message("Invalid video header.") }
         if data[data.startIndex] & 0x80 != 0 {
             let width = Int(data.bigEndianInteger(at: 4, count: 4))
             let height = Int(data.bigEndianInteger(at: 8, count: 4))
             guard (1...8192).contains(width), (1...8192).contains(height) else {
-                throw MandroidError.message("Kích thước màn hình Android không hợp lệ.")
+                throw MandroidError.message("Invalid Android display dimensions.")
             }
             return .session(VideoDimensions(width: width, height: height))
         }
         let flags = data.bigEndianInteger(at: 0, count: 8)
         let size = Int(data.bigEndianInteger(at: 8, count: 4))
-        guard (1...16_777_216).contains(size) else { throw MandroidError.message("Gói video vượt giới hạn dung lượng.") }
+        guard (1...16_777_216).contains(size) else { throw MandroidError.message("The video packet exceeds the size limit.") }
         return .frame(size: size, timestamp: flags & ((1 << 61) - 1),
                       configuration: flags & (1 << 62) != 0, keyFrame: flags & (1 << 61) != 0)
     }

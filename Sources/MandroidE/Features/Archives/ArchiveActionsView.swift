@@ -6,15 +6,15 @@ struct ArchiveActionsView: View {
     let profile: DeviceProfile
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Label("Sao lưu và nhân bản", systemImage: "externaldrive.badge.timemachine").font(.headline)
-            Text("Giữ ứng dụng, tài khoản, dữ liệu Android và bản vá Magisk. Chỉ thực hiện khi máy đã tắt; runtime được dùng chung.")
+            Label("Backup and Clone", systemImage: "externaldrive.badge.timemachine").font(.headline)
+            Text("Preserve apps, accounts, Android data, and Magisk patches. The device must be stopped. Runtimes are shared.")
                 .font(.caption).foregroundStyle(.secondary)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 130), alignment: .leading)], alignment: .leading, spacing: 12) {
-                Button("Sao lưu máy…", systemImage: "externaldrive.badge.plus") { model.chooseBackup(profile) }
+                Button("Back Up Device…", systemImage: "externaldrive.badge.plus") { model.chooseBackup(profile) }
                     .disabled(!model.canArchive(profile))
-                Button("Nhân bản máy…", systemImage: "doc.on.doc") { model.deviceToClone = profile }
+                Button("Clone Device…", systemImage: "doc.on.doc") { model.deviceToClone = profile }
                     .disabled(!model.canArchive(profile))
-                Button("Khôi phục…", systemImage: "arrow.counterclockwise") { model.chooseRestore() }
+                Button("Restore…", systemImage: "arrow.counterclockwise") { model.chooseRestore() }
                     .disabled(!model.canManageArchives)
             }
             if let progress = model.archiveProgress {
@@ -23,12 +23,12 @@ struct ArchiveActionsView: View {
                     if progress.fraction == nil { ProgressView().controlSize(.small) }
                     Text(progress.message).font(.caption).foregroundStyle(.secondary).lineLimit(2)
                     Spacer()
-                    Button("Hủy") { model.cancel() }.controlSize(.small)
+                    Button("Cancel") { model.cancel() }.controlSize(.small)
                 }
             } else if !model.canArchive(profile), !model.isWorking {
                 Text(model.session.state != .stopped
-                     ? "Tắt máy trước khi sao lưu hoặc nhân bản."
-                     : "Máy chưa có dữ liệu để sao lưu. Khởi động rồi tắt máy trước.").font(.caption).foregroundStyle(.secondary)
+                     ? "Stop the device before backing up or cloning."
+                     : "This device has no data to back up. Start it once, then stop it first.").font(.caption).foregroundStyle(.secondary)
             }
         }.sectionSurface()
     }

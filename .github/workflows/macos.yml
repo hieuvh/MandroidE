@@ -34,6 +34,7 @@ jobs:
       - name: Publication checks
         run: |
           python3 scripts/check-publication.py
+          python3 scripts/check-english.py
           python3 -m unittest discover -s Tests/Publication -p 'test_*.py' -v
           python3 -m unittest discover -s Tests/FridaSmoke -p 'test_*.py' -v
       - name: Swift tests

@@ -13,22 +13,22 @@ import MandroidCore
         guard !isActive else { return }
         guard NSApp.isActive, let window = view.window, window.isKeyWindow, window.attachedSheet == nil,
               !view.isHiddenOrHasHiddenAncestor, view.bounds.width > 1, view.bounds.height > 1 else {
-            throw MandroidError.message("Chọn cửa sổ Android đang hiển thị để khóa chuột.")
+            throw MandroidError.message("Select a visible Android window to capture the mouse.")
         }
         let height = CGDisplayBounds(CGMainDisplayID()).height
         let old = NSEvent.mouseLocation
         savedPosition = CGPoint(x: old.x, y: height - old.y)
         let center = window.convertPoint(toScreen: view.convert(CGPoint(x: view.bounds.midX, y: view.bounds.midY), to: nil))
         guard CGAssociateMouseAndMouseCursorPosition(0) == .success else {
-            throw MandroidError.message("macOS không khóa được chuột. Chọn lại cửa sổ Android rồi thử F9.")
+            throw MandroidError.message("macOS could not capture the mouse. Select the Android window again and press F9.")
         }
         guard CGWarpMouseCursorPosition(CGPoint(x: center.x, y: height - center.y)) == .success else {
             CGAssociateMouseAndMouseCursorPosition(1)
-            throw MandroidError.message("Không đặt được con trỏ vào vùng Android.")
+            throw MandroidError.message("Unable to move the pointer into the Android display.")
         }
         guard CGDisplayHideCursor(CGMainDisplayID()) == .success else {
             CGAssociateMouseAndMouseCursorPosition(1); CGWarpMouseCursorPosition(savedPosition)
-            throw MandroidError.message("macOS không ẩn được con trỏ.")
+            throw MandroidError.message("macOS could not hide the pointer.")
         }
         self.window = window; previousMouseMoved = window.acceptsMouseMovedEvents
         window.acceptsMouseMovedEvents = true

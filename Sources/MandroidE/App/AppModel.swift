@@ -172,12 +172,12 @@ final class AppModel {
         operation = Task {
             defer { self.activeOperation = nil; self.operation = nil }
             do { try await work() }
-            catch is CancellationError { self.session.appendLog("Đã hủy thao tác.") }
+            catch is CancellationError { self.session.appendLog("Operation cancelled.") }
             catch {
                 if !Task.isCancelled {
                     if error is RuntimeRecoveryError { self.startupFailure = error.localizedDescription }
                     self.errorMessage = error.localizedDescription
-                    self.session.appendLog("Lỗi: \(error.localizedDescription)")
+                    self.session.appendLog("Error: \(error.localizedDescription)")
                 }
             }
         }

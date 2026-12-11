@@ -1,52 +1,52 @@
-# Điều khiển game và cấu hình phần cứng — 0.9.0
+# Game Controls and Hardware Configuration
 
-## Sử dụng
+Introduced in 0.9.0.
 
-Chọn màn hình **Trong MandroidE**, khởi động máy rồi bật biểu tượng tay cầm. **F8 / Fn-F8** hoặc **⌘⇧G** bật/tắt ánh xạ. Nhấp vùng Android để nhận bàn phím; tắt chế độ game khi muốn gõ văn bản. Cửa sổ tách dùng cùng bộ điều khiển.
+## Usage
 
-WASD giữ một ngón trên cần điều khiển ảo. Hướng chéo được chuẩn hóa theo đường tròn; hai phím đối nhau đưa ngón về tâm. Space, E, Q mặc định là ba nút chạm độc lập; R, F có thể bật trong cấu hình. Nhấn/giữ/nhả phím tương ứng DOWN/MOVE/UP, không tạo thêm ngón khi macOS lặp phím. Vị trí dùng tỷ lệ màn hình nên theo đúng vùng video sau khi đổi kích thước hoặc xoay.
+Select **Embedded in MandroidE**, start the device, and enable the gamepad button. **F8 / Fn-F8** or **⌘⇧G** toggles mapping. Click Android to send keyboard input; turn mapping off before typing text. Detached displays use the same controller.
 
-Chọn **Sắp xếp**, kéo WASD và các nút đến điều khiển trong game rồi chọn **Xong**. Trong lúc sắp xếp, thao tác chuột không truyền vào Android. Cấu hình còn có X/Y theo phần trăm, bán kính 2–25% cạnh ngắn, bật/tắt từng nút và ẩn lớp hiển thị.
+WASD holds one finger on a virtual joystick. Diagonal movement is normalized to a circle; opposite keys return the finger to center. Space, E, and Q default to independent touch buttons; R and F can be enabled. Press/hold/release maps to DOWN/MOVE/UP. macOS key repeats do not create extra fingers. Relative screen positions follow video resizing and rotation.
 
-Chuột là một ngón độc lập với bàn phím. Giữ **Option khi bắt đầu kéo chuột** tạo thêm ngón đối xứng qua tâm màn hình. Bật **Trackpad đa điểm** trong Công cụ và cấu hình, bắt đầu bằng hai ngón và nhấc hết ngón để kết thúc. Vị trí trackpad được ánh xạ tuyệt đối vào màn hình Android; ngón còn lại tiếp tục giữ sau khi nhấc một ngón. Cử chỉ macOS có thể chiếm sự kiện. Trackpad vật lý chưa được kiểm thử.
+Select **Arrange**, drag WASD/buttons onto the game's controls, then select **Done**. Arrangement input is not forwarded to Android. Configuration also provides X/Y percentages, a 2–25% joystick radius relative to the shorter edge, per-button enablement, and overlay visibility.
 
-Bộ điều khiển giới hạn 10 điểm chạm; mỗi ngón có ID riêng và không gửi MOVE/UP khi chưa có DOWN. Mất focus ứng dụng/cửa sổ, đổi cấu hình hoặc chuyển cửa sổ sẽ nhả toàn bộ ngón. Khi dừng luồng, UP được xếp sau các thao tác đã gửi; TCP đóng phía ghi và chờ máy nhận xử lý, tối đa 500 ms trước khi buộc đóng. Khi kết nối đã hỏng, không thể bảo đảm Android nhận được UP.
+The mouse is independent of keyboard touches. Hold **Option when starting a drag** for a second finger mirrored around the screen center. Enable **Trackpad Multitouch**, start with two fingers, and lift all fingers to finish. Trackpad positions map absolutely to Android; lifting one finger leaves the others held. macOS gestures may intercept events. Physical trackpad behavior remains unverified.
 
-## Phần cứng
+There are at most ten touch points with distinct IDs. MOVE/UP is never sent before DOWN. App/window focus loss, configuration changes, and window changes release all fingers. On stream shutdown, UP is queued after prior input, the TCP write side closes, and the receiver gets up to 500 ms before forced closure. A broken connection cannot guarantee Android receives UP.
 
-Mẫu Điện thoại HD, Full HD, Máy tính bảng và Chơi game ngang đặt đồng thời màn hình, DPI, RAM, CPU và lưu trữ. Có thể chỉnh từng giá trị và đổi rộng/cao. Tùy chỉnh RAM 1024–16384 MB, CPU 1–16, mỗi cạnh 320–3840 pixel chẵn, DPI 120–640, lưu trữ 6–128 GB; giao diện cung cấp mức lưu trữ 6/8/16/32/64/128 GB.
+## Hardware
 
-Phần cứng chỉ đổi khi máy đã tắt và không có thao tác đang chạy. Lưu trữ chỉ đổi trước lần boot đầu. Khi đã có userdata, thay mẫu vẫn giữ dung lượng cũ; AVD writer kiểm tra thêm cấu hình đĩa thực để từ chối thay đổi. Không resize hoặc format userdata hiện có. Ảnh đĩa thưa có thể chiếm ít dung lượng thực hơn mức tối đa; Android dành một phần cho metadata/filesystem.
+HD Phone, Full HD Phone, Tablet, and Landscape Gaming presets set display, DPI, RAM, CPU, and storage together. Values remain individually editable, including width/height swapping. Ranges: RAM 1024–16384 MB, CPU 1–16, even display edges 320–3840 pixels, DPI 120–640, storage 6–128 GB. UI storage choices are 6/8/16/32/64/128 GB.
 
-Hồ sơ cũ thiếu các trường mới giữ 1080 × 1920, DPI 420, 6 GB và tắt ánh xạ game. Sao lưu format 2 giữ phần cứng và phím; restore/clone sinh AVD mới từ các giá trị đó. Ứng dụng vẫn đọc sao lưu format 1; ứng dụng 0.8 từ chối format 2.
+Hardware changes require a stopped device and no active operation. Storage changes are allowed only before first boot. Once userdata exists, presets retain its capacity; the AVD writer also checks actual disk configuration. Existing userdata is neither resized nor formatted. Sparse images may occupy less physical space than their capacity. Android reserves space for metadata/filesystems.
 
-## Kiểm tra
+Older profiles default to 1080 × 1920, DPI 420, 6 GB, and game mapping off. Archive format 2 retains hardware and mappings, while format 1 remains readable. Version 0.8 rejects format 2. Later FPS format changes are documented in the [archive guide](device-archives.md).
 
-`GamingHardwareTests` kiểm tra hướng chéo/phím đối nhau/lặp phím, con trỏ chuột và phím độc lập, giới hạn 10 ngón, nhả khi xoay, gói scrcpy chứa ID riêng, áp suất UP, cấu hình cũ, validation, cấu hình AVD và chặn đổi dung lượng đã có dữ liệu. `DeviceArchiveTests` kiểm tra cấu hình mới qua backup/restore/clone, restore đè toàn bộ máy và đọc format 1.
+## Verification
 
-Kiểm tra Android thực dùng máy AOSP API 35 ARM64 riêng trên Apple Silicon, ngày 09/12/2026. APK `app.mandroide.gamingprobe` ghi MotionEvent nhận được. Không dùng tài khoản, dữ liệu hoặc AVD hiện có của người dùng.
+`GamingHardwareTests` covers diagonals/opposites/repeats, independent mouse/keyboard pointers, the ten-finger limit, rotation release, distinct scrcpy IDs, UP pressure, old profiles, validation, AVD settings, and storage locking. `DeviceArchiveTests` covers backup/restore/clone, replacement restore, and format 1.
 
-| Kiểm tra | Kết quả |
-| --- | --- |
-| Màn hình dọc 720 × 1280, DPI 320 | Đúng trong Android và luồng video |
-| Cùng userdata, đổi sang 1280 × 720, DPI 240 | Boot được và nhận tọa độ đúng |
-| Đĩa dữ liệu cấu hình 8 GB | Android báo filesystem tổng khoảng 7,7 GiB sau định dạng |
-| WASD + Space + hai con trỏ riêng | Android nhận 4 điểm đồng thời, sai số tọa độ ≤ 2 px |
-| Nhả bàn phím khi hai ngón chuột vẫn giữ | Còn đúng 2 điểm |
-| Nhả ngón cuối | Có POINTER_DOWN, POINTER_UP và UP cuối, active = 0 |
-| Dừng luồng khi đang giữ 3 điểm | Android nhận đủ UP, active = 0 |
+A real Android journey on 2026-12-09 used a separate AOSP API 35 ARM64 AVD on Apple Silicon. `app.mandroide.gamingprobe` recorded MotionEvents without user accounts or existing AVD data.
 
-Bằng chứng: [kết quả](gaming-evidence/result.json), [nhật ký](gaming-evidence/probe.log), [sự kiện dọc](gaming-evidence/portrait-touch.json), [sự kiện ngang](gaming-evidence/landscape-touch.json). Đây là kiểm tra đường truyền từ bộ xử lý phím/con trỏ đến MotionEvent trong Android. Chưa kiểm thử trackpad vật lý, game thương mại, FPS hoặc độ trễ; không bảo đảm tương thích mọi game.
+| Check | Result |
+|---|---|
+| Portrait 720 × 1280, DPI 320 | Android and video dimensions matched |
+| Same userdata, landscape 1280 × 720, DPI 240 | Booted with correct coordinates |
+| 8 GB configured data disk | Android reported roughly 7.7 GiB after formatting |
+| WASD + Space + two independent pointers | Four simultaneous points, coordinate error ≤ 2 px |
+| Release keyboard while two mouse fingers remain | Exactly two points remained |
+| Release final finger | POINTER_DOWN, POINTER_UP, final UP; active = 0 |
+| Stop stream with three held points | All UP events received; active = 0 |
 
-Toàn bộ 103 Swift test trong 14 suite đã qua, bao gồm chuyển đổi QCOW thực bằng qemu-img trong runtime. Xem [nhật ký hồi quy](gaming-evidence/full-tests.log).
+Evidence: [result](gaming-evidence/result.json), [log](gaming-evidence/probe.log), [portrait](gaming-evidence/portrait-touch.json), [landscape](gaming-evidence/landscape-touch.json). This verifies the input-handler-to-MotionEvent path, not physical trackpads, commercial games, FPS performance, or latency.
 
-Trên giao diện release 0.9.0, đã kiểm tra mẫu Chơi game ngang điền đúng 1280 × 720, DPI 240, 4 CPU, 32 GB; nhập chiều rộng lẻ 721 hiện lỗi và khóa Tạo máy ảo. Đã hủy bản nháp, giữ máy hiện có. [Bằng chứng triển khai](gaming-evidence/deployment.json) ghi hash ứng dụng, tiến trình đã mở và bản cũ để phục hồi.
+At this milestone, 103 Swift tests in 14 suites passed, including real qemu-img conversion: [test log](gaming-evidence/full-tests.log). Release 0.9.0 UI checks confirmed the gaming preset filled 1280 × 720, DPI 240, four CPUs, and 32 GB. Odd width 721 showed an error and disabled Create Device. The draft was cancelled and existing devices preserved. [Deployment evidence](gaming-evidence/deployment.json) records app hashes, the launched process, and a rollback copy.
 
-Chạy lại khi đã cài Android 15 AOSP và bộ công cụ Java/APK dùng cho smoke test:
+With Android 15 AOSP and the Java/APK smoke toolchain installed:
 
 ```bash
 bash scripts/build-gaming-smoke.sh
 python3 scripts/test-gaming.py --probe .build/out/Products/Debug/MandroidEProbe --apk .research/gaming-smoke/apk/probe.apk
 ```
 
-Script sao chép probe vào thư mục thử, dùng SDK chung ở chế độ đọc và tạo AVD/receipt riêng. Thành công sẽ dọn dữ liệu thử, giữ log và JSON; thất bại giữ dữ liệu để chẩn đoán.
+The script copies the probe into a test directory, reads the shared SDK, and creates private AVD/receipt data. Success clears test data while retaining logs/JSON. Failure retains diagnostic data.

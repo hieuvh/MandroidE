@@ -36,7 +36,7 @@ struct WritableSystemTests {
         try FileManager.default.createDirectory(at: fixture.base, withIntermediateDirectories: true)
         try "valuable".write(to: fixture.image, atomically: true, encoding: .utf8)
         do { _ = try await fixture.run(SystemWritePlan()); Issue.record("Must reject unowned backing") }
-        catch { #expect(error.localizedDescription.contains("không thuộc MandroidE")) }
+        catch { #expect(error.localizedDescription.contains("not owned by MandroidE")) }
         #expect(try String(contentsOf: fixture.image, encoding: .utf8) == "valuable")
         #expect(try fixture.calls().isEmpty)
     }
@@ -59,7 +59,7 @@ struct WritableSystemTests {
         try "user-owned".write(to: fixture.probe(plan), atomically: true, encoding: .utf8)
         try "another-overlay \(fixture.system.path) overlay rw 0 0\n".write(to: fixture.mounts, atomically: true, encoding: .utf8)
         do { _ = try await fixture.run(plan); Issue.record("Must reject another overlay") }
-        catch { #expect(error.localizedDescription.contains("overlay khác")) }
+        catch { #expect(error.localizedDescription.contains("another overlay")) }
         #expect(try String(contentsOf: fixture.probe(plan), encoding: .utf8) == "user-owned")
         #expect(try !fixture.calls().contains(where: { $0.hasPrefix("mount") }))
     }
@@ -151,7 +151,7 @@ struct WritableSystemTests {
         let script = directory.appendingPathComponent("mandroide-system-rw.sh")
         try "unrelated".write(to: script, atomically: true, encoding: .utf8)
         do { _ = try await fixture.runScript(SystemWriteBootPlan().installScript); Issue.record("Unowned script must be preserved") }
-        catch { #expect(error.localizedDescription.contains("boot script khác")) }
+        catch { #expect(error.localizedDescription.contains("another boot script")) }
         #expect(try String(contentsOf: script, encoding: .utf8) == "unrelated")
     }
     @Test func disablingBootFlagDoesNotDeleteBacking() async throws {

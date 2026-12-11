@@ -43,7 +43,7 @@ public actor DeviceArchiveService {
         let dataRoot = paths.root.resolvingSymlinksInPath().standardizedFileURL.path
         guard final.path != dataRoot, !final.path.hasPrefix(dataRoot + "/"),
               final.pathExtension.lowercased() == "mandroidebackup", !FileTransaction.exists(final) else {
-            throw MandroidError.message("Chọn tên bản sao lưu mới với đuôi .mandroidebackup, bên ngoài thư mục dữ liệu MandroidE.")
+            throw MandroidError.message("Choose a new backup name ending in .mandroidebackup outside the MandroidE data folder.")
         }
         let temporary = parent.appendingPathComponent(".\(UUID().uuidString).mandroidebackup.partial")
         try FileManager.default.createDirectory(at: temporary, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
@@ -55,7 +55,7 @@ public actor DeviceArchiveService {
         guard renameatx_np(AT_FDCWD, temporary.path, AT_FDCWD, final.path, UInt32(RENAME_EXCL)) == 0 else {
             throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno))
         }
-        onProgress(DeviceArchiveProgress("Đã sao lưu \(profile.name).", fraction: 1))
+        onProgress(DeviceArchiveProgress("Backed up \(profile.name).", fraction: 1))
         return manifest
     }
 
@@ -77,13 +77,13 @@ public actor DeviceArchiveService {
                 try Task.checkCancellation()
                 let file = source.appendingPathComponent(entry.path)
                 try FileTransaction.validate(file, inside: source)
-                onProgress(DeviceArchiveProgress("Đang khôi phục và xác minh \(entry.path)…", fraction: Double(done) / Double(max(1, manifest.totalBytes))))
+                onProgress(DeviceArchiveProgress("Restoring and verifying \(entry.path)…", fraction: Double(done) / Double(max(1, manifest.totalBytes))))
                 let copied = try Self.copy(file, to: payload.appendingPathComponent(entry.path), relative: entry.path)
                 guard copied.size == entry.size, copied.sha256 == entry.sha256 else {
-                    throw MandroidError.message("Bản sao lưu hỏng hoặc đã thay đổi: \(entry.path). Chưa thay dữ liệu máy ảo.")
+                    throw MandroidError.message("The backup is corrupt or has changed: \(entry.path). Device data has not been replaced.")
                 }
                 if entry.path.hasPrefix("avd/"), Self.diskNames.contains(String(entry.path.dropFirst(4))) {
-                    guard try !Self.isQCOW(payload.appendingPathComponent(entry.path)) else { throw MandroidError.message("Ảnh đĩa sao lưu phải độc lập ở định dạng raw.") }
+                    guard try !Self.isQCOW(payload.appendingPathComponent(entry.path)) else { throw MandroidError.message("Backup disk images must be standalone raw images.") }
                 }
                 done += entry.size
             }
@@ -113,48 +113,48 @@ public actor DeviceArchiveService {
         let file = directory.appendingPathComponent("manifest.json")
         try FileTransaction.validate(file, inside: directory)
         let size = try regularSize(file)
-        guard size <= 4_194_304 else { throw MandroidError.message("Manifest sao lưu quá lớn.") }
+        guard size <= 4_194_304 else { throw MandroidError.message("The backup manifest is too large.") }
         let manifest = try JSONDecoder().decode(DeviceBackupManifest.self, from: Data(contentsOf: file))
         _ = try manifest.profile.validated()
         let architecture: HostArchitecture
         switch manifest.architecture {
         case HostArchitecture.arm64.androidABI: architecture = .arm64
         case HostArchitecture.intel.androidABI: architecture = .intel
-        default: throw MandroidError.message("Kiến trúc bản sao lưu không được hỗ trợ.")
+        default: throw MandroidError.message("Unsupported backup architecture.")
         }
         guard [1, 2, 3].contains(manifest.formatVersion), manifest.files.count <= 10_000,
               manifest.files.contains(where: { $0.path == "avd/userdata-qemu.img" }),
               Set(manifest.files.map(\.path)).count == manifest.files.count,
               manifest.systemImage.id == manifest.profile.imageFlavor.packageID(architecture: architecture, version: manifest.profile.androidVersion) else {
-            throw MandroidError.message("Định dạng hoặc cấu hình bản sao lưu không hợp lệ.")
+            throw MandroidError.message("Invalid backup format or configuration.")
         }
         var total: Int64 = 0
         for entry in manifest.files {
             guard validPayloadPath(entry.path), (0...137_438_953_472).contains(entry.size),
                   entry.path != "magisk/ramdisk.img" || entry.size <= 67_108_864,
                   entry.sha256.count == 64, entry.sha256.allSatisfy({ $0.isASCII && $0.isHexDigit }) else {
-                throw MandroidError.message("Đường dẫn, dung lượng hoặc checksum sao lưu không hợp lệ.")
+                throw MandroidError.message("Invalid backup path, size, or checksum.")
             }
             total += entry.size
-            guard total <= 549_755_813_888 else { throw MandroidError.message("Bản sao lưu vượt giới hạn 512 GB.") }
+            guard total <= 549_755_813_888 else { throw MandroidError.message("The backup exceeds the 512 GB limit.") }
             let source = directory.appendingPathComponent(entry.path)
             try FileTransaction.validate(source, inside: directory)
-            guard try regularSize(source) == entry.size else { throw MandroidError.message("Bản sao lưu thiếu hoặc sai kích thước: \(entry.path)") }
+            guard try regularSize(source) == entry.size else { throw MandroidError.message("A backup file is missing or has the wrong size: \(entry.path)") }
         }
         let hasPatch = manifest.files.contains { $0.path == "magisk/ramdisk.img" }
         guard hasPatch == (manifest.magisk != nil), !manifest.profile.magiskEnabled || hasPatch,
               !hasPatch || manifest.profile.imageFlavor == .googlePlay else {
-            throw MandroidError.message("Bản sao lưu thiếu ramdisk hoặc receipt Magisk.")
+            throw MandroidError.message("The backup is missing a Magisk ramdisk or receipt.")
         }
         return manifest
     }
 
     private func begin(_ active: UUID?) throws {
-        guard !busy, active == nil else { throw MandroidError.message("Tắt máy ảo và chờ thao tác hiện tại hoàn tất trước khi sao lưu, khôi phục hoặc nhân bản.") }
+        guard !busy, active == nil else { throw MandroidError.message("Stop the device and wait for the current operation to finish before backing up, restoring, or cloning.") }
         busy = true
     }
     private func sourceProfile(_ id: UUID) throws -> DeviceProfile {
-        guard let profile = try ProfileStore(paths: paths).load().first(where: { $0.id == id }) else { throw MandroidError.message("Máy ảo không còn trong danh sách.") }
+        guard let profile = try ProfileStore(paths: paths).load().first(where: { $0.id == id }) else { throw MandroidError.message("The device is no longer in the library.") }
         return profile
     }
     private func assertStopped(_ profile: DeviceProfile) async throws {
@@ -162,7 +162,7 @@ public actor DeviceArchiveService {
         // app session's state before copying or replacing that AVD's files.
         for attempt in 0..<4 {
             let list = try await CommandRunner.run(paths.adb, ["devices"], environment: paths.environment, timeout: 10)
-            guard list.output.contains("List of devices attached") else { throw MandroidError.message("Không xác minh được trạng thái máy ảo trước khi xử lý dữ liệu.") }
+            guard list.output.contains("List of devices attached") else { throw MandroidError.message("Unable to verify the device state before processing its data.") }
             var unknownEmulator = false
             for line in list.output.split(whereSeparator: \.isNewline) {
                 let fields = line.split(whereSeparator: \.isWhitespace)
@@ -170,12 +170,12 @@ public actor DeviceArchiveService {
                 guard fields[1] == "device" else { unknownEmulator = true; continue }
                 let identity = try await CommandRunner.run(paths.adb, ["-s", String(fields[0]), "emu", "avd", "name"], environment: paths.environment, timeout: 5, check: false)
                 guard identity.status == 0, let name = identity.output.split(whereSeparator: \.isNewline).first else { unknownEmulator = true; continue }
-                if name == profile.avdName { throw MandroidError.message("Máy \(profile.name) vẫn đang chạy. Tắt máy trước khi sao lưu, nhân bản hoặc thay dữ liệu.") }
+                if name == profile.avdName { throw MandroidError.message("\(profile.name) is still running. Stop it before backing up, cloning, or replacing data.") }
             }
             if !unknownEmulator { return }
             if attempt < 3 { try await Task.sleep(for: .milliseconds(500)) }
         }
-        throw MandroidError.message("Có emulator chưa xác minh được trạng thái. Tắt emulator đang khởi động hoặc mất kết nối rồi thử lại.")
+        throw MandroidError.message("An emulator's state could not be verified. Stop any emulator that is starting or disconnected, then try again.")
     }
     private func stagingDirectory() throws -> URL {
         let directory = paths.root.appendingPathComponent(".staging/archive-\(UUID())")
@@ -188,15 +188,15 @@ public actor DeviceArchiveService {
         guard try receipt.plan.imageFlavor() == profile.imageFlavor, try receipt.plan.androidVersion() == profile.androidVersion,
               let image = receipt.plan.packages.first(where: { $0.id == profile.imageFlavor.packageID(version: profile.androidVersion) }),
               paths.isInstalled(for: profile.imageFlavor, version: profile.androidVersion) else {
-            throw MandroidError.message("Cần runtime phù hợp đã cài để xử lý dữ liệu máy ảo.")
+            throw MandroidError.message("A matching installed runtime is required to process device data.")
         }
         return image
     }
     private func validateRuntime(_ manifest: DeviceBackupManifest) throws {
-        guard manifest.architecture == HostArchitecture.current.androidABI else { throw MandroidError.message("Kiến trúc bản sao lưu không phù hợp máy Mac này.") }
+        guard manifest.architecture == HostArchitecture.current.androidABI else { throw MandroidError.message("The backup architecture does not match this Mac.") }
         let installed = try imagePackage(manifest.profile)
         guard installed.revision == manifest.systemImage.revision, installed.archive == manifest.systemImage.archive else {
-            throw MandroidError.message("Cần đúng runtime \(manifest.profile.androidVersion.title) \(manifest.profile.imageFlavor.title) revision \(manifest.systemImage.revision) đã dùng khi sao lưu. Chưa thay dữ liệu máy ảo.")
+            throw MandroidError.message("The exact \(manifest.profile.androidVersion.title) \(manifest.profile.imageFlavor.title) runtime revision \(manifest.systemImage.revision) used for this backup is required. Device data has not been replaced.")
         }
     }
 
@@ -214,21 +214,21 @@ public actor DeviceArchiveService {
             try FileTransaction.validate(source, inside: avd)
             try Self.checkCapacity(directory, bytes: try Self.virtualSize(source))
             let destination = output.appendingPathComponent(name)
-            onProgress(DeviceArchiveProgress("Đang sao lưu ảnh đĩa \(name)…"))
+            onProgress(DeviceArchiveProgress("Backing up disk image \(name)…"))
             if try Self.isQCOW(source) {
                 try Self.validateBackingChain(source, inside: avd)
                 let tool = paths.sdk.appendingPathComponent("emulator/qemu-img")
-                guard FileManager.default.isExecutableFile(atPath: tool.path) else { throw MandroidError.message("Runtime thiếu qemu-img để hợp nhất ảnh đĩa sao lưu.") }
+                guard FileManager.default.isExecutableFile(atPath: tool.path) else { throw MandroidError.message("The runtime is missing qemu-img to consolidate backup disk images.") }
                 _ = try await CommandRunner.run(tool, ["convert", "-f", "qcow2", "-O", "raw", "-S", "4096", source.path, destination.path], timeout: 3600)
                 try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: destination.path)
                 let entry = try Self.hash(destination, relative: "avd/" + name)
                 guard entry.size == (try Self.virtualSize(source)), try !Self.isQCOW(destination) else {
-                    throw MandroidError.message("Không hợp nhất đầy đủ ảnh đĩa \(name).")
+                    throw MandroidError.message("Unable to fully consolidate disk image \(name).")
                 }
                 files.append(entry)
             } else { files.append(try Self.copy(source, to: destination, relative: "avd/" + name)) }
         }
-        guard files.contains(where: { $0.path == "avd/userdata-qemu.img" }) else { throw MandroidError.message("Máy chưa có dữ liệu Android để sao lưu. Khởi động rồi tắt máy trước.") }
+        guard files.contains(where: { $0.path == "avd/userdata-qemu.img" }) else { throw MandroidError.message("This device has no Android data to back up. Start it once, then stop it first.") }
         for name in ["data", "modem_simulator"] {
             let tree = avd.appendingPathComponent(name)
             if FileTransaction.exists(tree) {
@@ -243,13 +243,13 @@ public actor DeviceArchiveService {
         if FileTransaction.exists(patchDirectory) {
             try FileTransaction.validate(patchDirectory.appendingPathComponent("receipt.json"), inside: paths.root)
             guard try Self.regularSize(MagiskInstallation.ramdisk(paths: paths, profile: profile)) <= 67_108_864 else {
-                throw MandroidError.message("Ramdisk Magisk vượt giới hạn sao lưu 64 MB.")
+                throw MandroidError.message("The Magisk ramdisk exceeds the 64 MB backup limit.")
             }
             magisk = try MagiskInstallation.validate(paths: paths, profile: profile)
             files.append(try Self.copy(MagiskInstallation.ramdisk(paths: paths, profile: profile), to: directory.appendingPathComponent("magisk/ramdisk.img"), relative: "magisk/ramdisk.img"))
         }
-        guard !profile.magiskEnabled || magisk != nil else { throw MandroidError.message("Thiếu bản vá Magisk của máy cần sao lưu.") }
-        guard files.count <= 10_000 else { throw MandroidError.message("Máy có quá nhiều tệp host để sao lưu.") }
+        guard !profile.magiskEnabled || magisk != nil else { throw MandroidError.message("The device's Magisk patch is missing from the backup source.") }
+        guard files.count <= 10_000 else { throw MandroidError.message("The device has too many host files to back up.") }
         try Task.checkCancellation()
         return DeviceBackupManifest(formatVersion: 3, createdAt: Date(), profile: profile, architecture: HostArchitecture.current.androidABI,
                                     systemImage: image, magisk: magisk, files: files.sorted { $0.path < $1.path })
@@ -260,7 +260,7 @@ public actor DeviceArchiveService {
         var profiles = try ProfileStore(paths: paths).load()
         if let replacingID {
             guard let target = profiles.first(where: { $0.id == replacingID }), target.imageFlavor == manifest.profile.imageFlavor,
-                  target.androidVersion == manifest.profile.androidVersion else { throw MandroidError.message("Chỉ thay dữ liệu máy có cùng phiên bản Android và loại ảnh.") }
+                  target.androidVersion == manifest.profile.androidVersion else { throw MandroidError.message("Data can only be replaced on a device with the same Android version and image type.") }
         }
         var restored = manifest.profile
         restored.id = replacingID ?? UUID(); restored.name = name.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -270,7 +270,7 @@ public actor DeviceArchiveService {
         let finalPatch = MagiskInstallation.directory(paths: paths, profile: restored)
         if replacingID == nil {
             guard !FileTransaction.exists(finalAVD), !FileTransaction.exists(finalDescriptor), !FileTransaction.exists(finalPatch), !profiles.contains(where: { $0.id == restored.id }) else {
-                throw MandroidError.message("Định danh máy mới đã tồn tại.")
+                throw MandroidError.message("The new device identifier already exists.")
             }
         }
         let stagedAVDs = stage.appendingPathComponent("avd")
@@ -286,7 +286,7 @@ public actor DeviceArchiveService {
             guard receipt.deviceID == manifest.profile.id, receipt.architecture == manifest.architecture,
                   receipt.version == MagiskRelease.compatible(with: restored.androidVersion).version,
                   receipt.patchedSHA256 == digest, receipt.sourceSHA256 == stock, stock.count == 64, stock != digest else {
-                throw MandroidError.message("Bản vá Magisk không khớp với bản sao lưu hoặc runtime.")
+                throw MandroidError.message("The Magisk patch does not match the backup or runtime.")
             }
             let remapped = MagiskReceipt(deviceID: restored.id, version: receipt.version, architecture: receipt.architecture,
                                         sourceSHA256: receipt.sourceSHA256, patchedSHA256: receipt.patchedSHA256, installedAt: receipt.installedAt)
@@ -304,10 +304,10 @@ public actor DeviceArchiveService {
         profiles.append(restored)
         let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         try Task.checkCancellation()
-        var transaction = try FileTransaction(root: paths.root, changes: changes, metadata: encoder.encode(profiles), metadataURL: paths.profiles, label: "Khôi phục / nhân bản \(restored.name)")
-        onProgress(DeviceArchiveProgress("Đang lưu máy \(restored.name)…"))
+        var transaction = try FileTransaction(root: paths.root, changes: changes, metadata: encoder.encode(profiles), metadataURL: paths.profiles, label: "Restore / clone \(restored.name)")
+        onProgress(DeviceArchiveProgress("Saving device \(restored.name)…"))
         try transaction.commit()
-        onProgress(DeviceArchiveProgress("Đã tạo / khôi phục \(restored.name).", fraction: 1))
+        onProgress(DeviceArchiveProgress("Created / restored \(restored.name).", fraction: 1))
         return restored
     }
 
@@ -322,7 +322,7 @@ public actor DeviceArchiveService {
     private nonisolated static func regularSize(_ file: URL) throws -> Int64 {
         let attributes = try FileManager.default.attributesOfItem(atPath: file.path)
         guard attributes[.type] as? FileAttributeType == .typeRegular, let size = attributes[.size] as? NSNumber else {
-            throw MandroidError.message("Chỉ chấp nhận tệp thường trong bản sao lưu: \(file.lastPathComponent)")
+            throw MandroidError.message("Only regular files are accepted in a backup: \(file.lastPathComponent)")
         }
         return size.int64Value
     }
@@ -332,7 +332,7 @@ public actor DeviceArchiveService {
         var volume = statfs()
         guard statfs(directory.path, &volume) == 0 else { throw NSError(domain: NSPOSIXErrorDomain, code: Int(errno)) }
         let available = UInt64(volume.f_bavail) * UInt64(volume.f_bsize)
-        if available < UInt64(bytes + 268_435_456) { throw MandroidError.message("Không đủ dung lượng trống cho bản sao lưu / máy được khôi phục.") }
+        if available < UInt64(bytes + 268_435_456) { throw MandroidError.message("Not enough free space for the backup or restored device.") }
     }
     private nonisolated static func regularFiles(in directory: URL, confinedTo root: URL) throws -> [URL] {
         try FileTransaction.validate(directory, inside: root)
@@ -366,14 +366,14 @@ public actor DeviceArchiveService {
         while let chunk = try input.read(upToCount: 1_048_576), !chunk.isEmpty {
             try Task.checkCancellation()
             count += Int64(chunk.count)
-            guard count <= size else { throw MandroidError.message("Tệp thay đổi trong lúc sao lưu: \(relative)") }
+            guard count <= size else { throw MandroidError.message("A file changed during backup: \(relative)") }
             hash.update(data: chunk)
             if let output {
                 if chunk == zero.prefix(chunk.count) { try output.seek(toOffset: UInt64(count)) }
                 else { try output.write(contentsOf: chunk) }
             }
         }
-        guard count == size else { throw MandroidError.message("Tệp chưa được sao chép đầy đủ: \(relative)") }
+        guard count == size else { throw MandroidError.message("A file was not fully copied: \(relative)") }
         try output?.truncate(atOffset: UInt64(count)); try output?.synchronize()
         return .init(path: relative, size: size, sha256: hash.finalize().map { String(format: "%02x", $0) }.joined())
     }
@@ -390,31 +390,31 @@ public actor DeviceArchiveService {
     private nonisolated static func virtualSize(_ file: URL) throws -> Int64 {
         let data = try header(file)
         guard data.starts(with: [0x51, 0x46, 0x49, 0xfb]) else { return try regularSize(file) }
-        guard data.count >= 72, integer(data, 24, 8) <= 137_438_953_472 else { throw MandroidError.message("Ảnh QCOW2 không hợp lệ hoặc quá lớn.") }
+        guard data.count >= 72, integer(data, 24, 8) <= 137_438_953_472 else { throw MandroidError.message("The QCOW2 image is invalid or too large.") }
         return Int64(integer(data, 24, 8))
     }
     private nonisolated static func validateBackingChain(_ first: URL, inside avd: URL) throws {
         var file = first, visited: Set<String> = []
         for _ in 0..<16 {
             try FileTransaction.validate(file, inside: avd)
-            guard visited.insert(file.standardizedFileURL.path).inserted else { throw MandroidError.message("Chuỗi ảnh đĩa bị lặp.") }
+            guard visited.insert(file.standardizedFileURL.path).inserted else { throw MandroidError.message("The disk image chain contains a cycle.") }
             let data = try header(file)
             guard data.starts(with: [0x51, 0x46, 0x49, 0xfb]) else { return }
             guard data.count >= 72, [2, 3].contains(integer(data, 4, 4)), integer(data, 32, 4) == 0,
                   integer(data, 4, 4) != 3 || data.count >= 104 && integer(data, 72, 8) & 4 == 0 else {
-                throw MandroidError.message("Định dạng QCOW2 không được hỗ trợ để sao lưu.")
+                throw MandroidError.message("This QCOW2 format is not supported for backup.")
             }
             let offset = integer(data, 8, 8), length = integer(data, 16, 4)
             if offset == 0, length == 0 { return }
             guard offset >= 72, length > 0, length <= 4096, offset <= UInt64(try regularSize(file)),
-                  offset + length <= UInt64(try regularSize(file)) else { throw MandroidError.message("Đường dẫn ảnh nền QCOW2 không hợp lệ.") }
+                  offset + length <= UInt64(try regularSize(file)) else { throw MandroidError.message("Invalid QCOW2 backing image path.") }
             let handle = try FileHandle(forReadingFrom: file)
             let backing: Data
             do { try handle.seek(toOffset: offset); backing = try handle.read(upToCount: Int(length)) ?? Data(); try handle.close() }
             catch { try? handle.close(); throw error }
-            guard let name = String(data: backing, encoding: .utf8), !name.contains("\0"), !name.isEmpty else { throw MandroidError.message("Ảnh nền QCOW2 không hợp lệ.") }
+            guard let name = String(data: backing, encoding: .utf8), !name.contains("\0"), !name.isEmpty else { throw MandroidError.message("Invalid QCOW2 backing image.") }
             file = name.hasPrefix("/") ? URL(fileURLWithPath: name) : file.deletingLastPathComponent().appendingPathComponent(name).standardizedFileURL
         }
-        throw MandroidError.message("Chuỗi ảnh nền QCOW2 quá dài.")
+        throw MandroidError.message("The QCOW2 backing image chain is too long.")
     }
 }

@@ -7,8 +7,8 @@ struct LicenseView: View {
     @State private var accepted = false
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text("Thiết lập \((try? plan.androidVersion())?.title ?? "Android") · \((try? plan.imageFlavor())?.title ?? "")").font(.title2.bold())
-            Text("Tải khoảng \(ByteCountFormatter.string(fromByteCount: plan.downloadSize, countStyle: .file)) từ Google. Runtime được lưu riêng trong thư mục dữ liệu MandroidE.")
+            Text("Set Up \((try? plan.androidVersion())?.title ?? "Android") · \((try? plan.imageFlavor())?.title ?? "")").font(.title2.bold())
+            Text("Download approximately \(ByteCountFormatter.string(fromByteCount: plan.downloadSize, countStyle: .file)) from Google. Runtimes are stored in the MandroidE data folder.")
                 .foregroundStyle(.secondary)
             ForEach(plan.packages) { package in
                 HStack {
@@ -25,12 +25,12 @@ struct LicenseView: View {
                     }
                 }.frame(maxWidth: .infinity, alignment: .leading).padding(12)
             }.frame(height: 250).background(.black.opacity(0.2), in: RoundedRectangle(cornerRadius: 8))
-            Toggle("Tôi đã đọc và đồng ý với các điều khoản SDK ở trên.", isOn: $accepted)
+            Toggle("I have read and agree to the SDK terms above.", isOn: $accepted)
             HStack {
-                Link("Trang Android SDK", destination: URL(string: "https://developer.android.com/studio#terms-and-conditions")!)
+                Link("Android SDK Website", destination: URL(string: "https://developer.android.com/studio#terms-and-conditions")!)
                 Spacer()
-                Button("Để sau") { model.showLicenses = false; model.pendingPlan = nil; model.pendingProvisionID = nil }
-                Button("Đồng ý và cài đặt") { model.acceptAndInstall() }
+                Button("Not Now") { model.showLicenses = false; model.pendingPlan = nil; model.pendingProvisionID = nil }
+                Button("Agree and Install") { model.acceptAndInstall() }
                     .buttonStyle(.borderedProminent).disabled(!accepted)
             }
         }.padding(28).frame(width: 660).tint(AppTheme.accent)

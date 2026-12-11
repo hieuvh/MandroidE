@@ -7,9 +7,9 @@ public struct DeviceRemoval: Sendable {
     // Call only after stopping the owned emulator, display and Frida sessions.
     // Stage every device-owned path before committing the profile list.
     public func remove(id: UUID, activeDeviceID: UUID? = nil) throws -> [DeviceProfile] {
-        guard activeDeviceID != id else { throw MandroidError.message("Tắt máy ảo trước khi xóa dữ liệu.") }
+        guard activeDeviceID != id else { throw MandroidError.message("Stop the device before deleting its data.") }
         let store = ProfileStore(paths: paths), profiles = try store.load()
-        guard let profile = profiles.first(where: { $0.id == id }) else { throw MandroidError.message("Máy ảo không còn trong danh sách.") }
+        guard let profile = profiles.first(where: { $0.id == id }) else { throw MandroidError.message("The device is no longer in the library.") }
         let fm = FileManager.default
         let root = paths.root.resolvingSymlinksInPath().standardizedFileURL.path + "/"
         var targets = [paths.avds.appendingPathComponent(profile.avdName + ".avd"),
@@ -23,14 +23,14 @@ public struct DeviceRemoval: Sendable {
         }
         for target in targets {
             guard target.deletingLastPathComponent().resolvingSymlinksInPath().standardizedFileURL.path.hasPrefix(root) else {
-                throw MandroidError.message("Từ chối xóa dữ liệu ngoài thư mục MandroidE.")
+                throw MandroidError.message("Refusing to delete data outside the MandroidE folder.")
             }
         }
         let remaining = profiles.filter { $0.id != id }
         let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         let changes = targets.filter { FileTransaction.exists($0) }.map { FileTransaction.Change(source: nil, destination: $0) }
         var transaction = try FileTransaction(root: paths.root, changes: changes, metadata: encoder.encode(remaining),
-                                              metadataURL: paths.profiles, label: "Xóa máy \(profile.name)")
+                                              metadataURL: paths.profiles, label: "Delete device \(profile.name)")
         try transaction.commit()
         return remaining
     }

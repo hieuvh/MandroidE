@@ -1,19 +1,20 @@
-# Phát hành và đưa repo lên GitHub
+# Releasing MandroidE
 
-## Phạm vi source
+## Source scope
 
-Repo gồm mã MandroidE, tài liệu, script và fixture kiểm thử do dự án quản lý. `google-one-scanner-macos/` là dữ liệu của dự án khác, được giữ trên máy nhưng nằm ngoài Git/source archive. Runtime, AVD, tài khoản, backup máy, APK, cache, khóa ký và `.research/` cũng không được phát hành.
+The repository contains MandroidE source, documentation, scripts, and project-owned test fixtures. The unrelated local `google-one-scanner-macos/` project stays on disk and outside Git/source archives. Runtimes, AVDs, accounts, device backups, APKs, caches, signing keys, and `.research/` are also excluded.
 
 ```bash
 python3 scripts/check-publication.py
+python3 scripts/check-english.py
 python3 -m unittest discover -s Tests/Publication -p 'test_*.py' -v
 python3 -m unittest discover -s Tests/FridaSmoke -p 'test_*.py' -v
 bash scripts/test.sh --no-parallel
 ```
 
-`check-publication.py` kiểm tra tệp được track và tệp chưa track không bị ignore. Khi chưa có Git repo, nó dùng metadata Git tạm để áp dụng đúng `.gitignore`, không tạo `.git` trong workspace. Nó phát hiện payload ngoài phạm vi, một số mẫu credential phổ biến, đường dẫn người dùng chưa ẩn, tệp lớn và liên kết Markdown cục bộ bị thiếu. Đây là bộ kiểm tra có giới hạn, không phải chứng nhận đã kiểm toán mọi nội dung binary hoặc mọi loại secret.
+`check-publication.py` checks tracked files and untracked files that are not ignored. Without an existing repository, it uses temporary Git metadata to apply `.gitignore` without creating `.git` in the workspace. It detects excluded payloads, common credential patterns, unredacted user paths, large files, and missing local Markdown links. These checks cannot certify every binary or detect every secret.
 
-Nếu khởi tạo repo lần đầu, thêm đúng phạm vi sau và kiểm tra index trước khi tạo commit:
+When initializing a repository, stage only the intended scope and inspect the index before committing:
 
 ```bash
 git init -b main
@@ -22,23 +23,24 @@ git add .gitignore .gitattributes .github LICENSE README.md README.en.md \
   THIRD_PARTY.md Package.swift Resources Sources Tests docs scripts
 git diff --cached --stat
 python3 scripts/check-publication.py
+python3 scripts/check-english.py
 ```
 
-Nếu trước đó đã track thư mục bị loại, `.gitignore` không tự gỡ nó khỏi index. Chỉ gỡ khỏi index bằng `git rm -r --cached -- google-one-scanner-macos`, giữ nguyên thư mục trên đĩa; kiểm tra riêng lịch sử trước khi public nếu có dữ liệu nhạy cảm đã commit. Không dùng lệnh xóa thư mục dữ liệu.
+`.gitignore` does not remove previously tracked files. If necessary, remove an excluded directory from the index only with `git rm -r --cached -- google-one-scanner-macos`, preserving its on-disk contents. Review history separately before making a repository public if sensitive data was ever committed. Never delete data folders as part of publication cleanup.
 
-Chọn owner/repo và thêm remote khi đã sẵn sàng công bố. Trên GitHub, bật private vulnerability reporting, kiểm tra tab Actions và cấu hình bảo vệ nhánh theo nhu cầu maintainer. Không điền email, URL repo hoặc trạng thái CI giả vào tài liệu trước khi chúng tồn tại.
+The public repository is [hieuvh/MandroidE](https://github.com/hieuvh/MandroidE). Maintainers should enable private vulnerability reporting, inspect Actions results, and configure branch protection as appropriate. Document actual repository and CI status without inventing successful runs.
 
-## CI macOS
+## macOS CI
 
-[Workflow](.github/workflows/macos.yml) chạy trên push, pull request và khi gọi thủ công, với runner `macos-15` và `macos-15-intel`. Action chính thức được pin bằng commit SHA; token chỉ có quyền đọc nội dung và credential checkout không được lưu lại.
+The [workflow](.github/workflows/macos.yml) runs on pushes, pull requests, and manual dispatch using `macos-15` and `macos-15-intel`. Official actions are pinned by commit SHA. The token has read-only contents access, and checkout credentials are not persisted.
 
-CI kiểm tra phạm vi xuất bản, test Python/Swift, build app release, chữ ký ad-hoc và resource/license đóng gói. Artifact ZIP giữ bundle app cùng checksum, tồn tại bảy ngày. CI không boot AVD, không tải system image và không dùng tài khoản Google hoặc khóa Developer ID. Build/test Intel không phải bằng chứng đã kiểm thử runtime Android trên Intel.
+CI checks publication scope, Python and Swift tests, release builds, ad-hoc signatures, and bundled resources/licenses. The ZIP artifact includes the app and a checksum and is retained for seven days. CI does not boot AVDs, download system images, or use Google accounts or Developer ID keys. Intel build/test results do not establish Android runtime compatibility on Intel.
 
-Workflow chỉ được xác nhận chạy trên GitHub sau khi repo được đẩy lên và có run thành công. Kiểm chứng checkout sạch cục bộ được ghi riêng trong [báo cáo chuẩn bị open source](docs/open-source-readiness.md).
+Only a successful hosted run verifies GitHub execution. See [Actions](https://github.com/hieuvh/MandroidE/actions) for actual status and the [open-source preparation report](docs/open-source-readiness.md) for separate local checks.
 
-## Tạo app và gói phân phối
+## Build and package
 
-Build vào đường dẫn riêng, tránh ghi đè bundle đang chạy:
+Build to a separate path to avoid overwriting a running app:
 
 ```bash
 MANDROIDE_BUILD_APP_PATH="$PWD/dist/MandroidE-release.app" bash scripts/build-app.sh
@@ -51,14 +53,14 @@ ditto -c -k --sequesterRsrc --keepParent \
 shasum -a256 dist/MandroidE-macos.zip
 ```
 
-App build bằng script được ký ad-hoc để phát triển/thử cục bộ. Artifact CI không được mô tả là Developer ID signed hoặc notarized. Nếu phát hành binary cho người dùng rộng rãi, hoàn tất quy trình Developer ID/notarization theo [hướng dẫn Apple](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution), kiểm tra bundle sau đóng gói và ghi rõ trạng thái ký trong release notes. Khóa ký/chứng chỉ không đưa vào repo; quản lý riêng qua cơ chế secret của môi trường phát hành.
+Build-script bundles are ad-hoc signed for local development. Do not describe CI artifacts as Developer ID signed or notarized. For wider binary distribution, complete [Apple's Developer ID/notarization process](https://developer.apple.com/documentation/security/notarizing-macos-software-before-distribution), verify the packaged bundle, and state signing status in release notes. Manage signing credentials separately from the repository.
 
-MIT, third-party notices và giấy phép scrcpy phải đi cùng app. Không thêm runtime Google, APK Magisk/Play Store, frida-server hay userdata vào ZIP app. Xem [THIRD_PARTY.md](THIRD_PARTY.md).
+Include the MIT license, third-party notices, and scrcpy license with the app. Keep Google runtimes, Magisk/Play Store APKs, frida-server, and userdata out of the app ZIP. See [THIRD_PARTY.md](THIRD_PARTY.md).
 
-## Kiểm chứng và version
+## Version and verification
 
-- Cập nhật `CFBundleShortVersionString`/`CFBundleVersion` trong `Resources/Info.plist` khi có bản phát hành mới, đồng bộ changelog và release notes.
-- Kiểm tra phần thay đổi bằng máy disposable có data root riêng; ghi đúng API/flavor/ABI/revision và phiên bản công cụ. Không tạo lại AVD người dùng đã xóa.
-- Với thay đổi Frida/ART, chạy cold boot, spawn, hook và attach/detach theo hướng dẫn fixture. Giữ các thất bại đối chứng và kiểm tra crash của toàn Android.
-- Nêu rõ phần chưa chạy: Intel runtime, phần cứng input, UI end-to-end hoặc notarization nếu chưa có bằng chứng. Không gắn nhãn toàn bộ CI/hồi quy là đạt từ một lượt build.
-- Chỉ tạo tag và đăng release sau khi kiểm tra commit/source archive, checksum, giấy phép và kết quả CI thực tế. Tạo source archive từ Git bằng `git archive` sau khi kiểm tra phạm vi.
+- Update `CFBundleShortVersionString` and `CFBundleVersion` in `Resources/Info.plist`, together with the changelog and release notes.
+- Verify changes using a disposable data root. Record API/flavor/ABI/revision and tool versions. Do not recreate user-deleted AVDs.
+- Frida/ART changes require cold-boot, spawn, hook, and attach/detach journeys. Keep failed controls and check crashes across the Android guest.
+- State unverified areas, including Intel runtime, physical input, UI end-to-end testing, and notarization. A build alone does not establish full CI or regression success.
+- Create a tag and publish a release only after reviewing the commit, source archive, checksums, licenses, and actual CI results. Generate source archives with `git archive` after checking scope.

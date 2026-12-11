@@ -1,17 +1,17 @@
-name: Đề xuất cải tiến
-description: Mô tả nhu cầu và hành vi mong muốn.
+name: Feature request
+description: Describe your use case and the behavior you need.
 title: "[Feature] "
 body:
   - type: textarea
     id: problem
     attributes:
-      label: Vấn đề cần giải quyết
+      label: Problem to solve
     validations:
       required: true
   - type: textarea
     id: proposal
     attributes:
-      label: Hành vi đề xuất
-      description: Mô tả luồng sử dụng, tác động đến dữ liệu và lựa chọn thay thế nếu có.
+      label: Proposed behavior
+      description: Describe the workflow, effect on data, and alternatives you have considered.
     validations:
       required: true

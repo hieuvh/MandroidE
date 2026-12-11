@@ -4,23 +4,23 @@ struct ComponentCatalog: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                SectionHeading(title: "MandroidE · Design system", subtitle: "Màu semantic, control native và trạng thái dùng chung.")
+                SectionHeading(title: "MandroidE · Design system", subtitle: "Semantic colors, native controls, and shared states.")
                 HStack {
-                    StatusBadge(title: "Đã tắt")
-                    StatusBadge(title: "Đang chạy", symbol: "checkmark.circle", tone: .success)
-                    StatusBadge(title: "Chưa xác minh", symbol: "exclamationmark.circle", tone: .warning)
-                    StatusBadge(title: "Mất kết nối", symbol: "xmark.circle", tone: .error)
+                    StatusBadge(title: "Stopped")
+                    StatusBadge(title: "Running", symbol: "checkmark.circle", tone: .success)
+                    StatusBadge(title: "Unverified", symbol: "exclamationmark.circle", tone: .warning)
+                    StatusBadge(title: "Disconnected", symbol: "xmark.circle", tone: .error)
                 }
-                InlineNotice(message: "Cấu hình phần cứng được áp dụng ở lần khởi động tiếp theo.")
-                OperationProgressView(title: "Đang tải Android · 1,2 GB / 2,3 GB", fraction: 0.52, cancel: {})
+                InlineNotice(message: "Hardware changes apply on the next boot.")
+                OperationProgressView(title: "Downloading Android · 1.2 GB / 2.3 GB", fraction: 0.52, cancel: {})
                 HStack {
-                    Button("Khởi động") {}.buttonStyle(PrimaryActionStyle())
-                    Button("Khởi động") {}.buttonStyle(PrimaryActionStyle()).disabled(true)
-                    Button("Thứ cấp") {}
-                    Button("Xóa máy…", role: .destructive) {}
+                    Button("Start") {}.buttonStyle(PrimaryActionStyle())
+                    Button("Start") {}.buttonStyle(PrimaryActionStyle()).disabled(true)
+                    Button("Secondary") {}
+                    Button("Delete Device…", role: .destructive) {}
                 }
-                ShortcutCard(title: "Điều khiển game", subtitle: "Ánh xạ phím và chuột theo từng trò chơi.", symbol: "gamecontroller", action: {})
-                ContentUnavailableView("Chưa có máy ảo", systemImage: "iphone.gen3", description: Text("Tạo máy Android đầu tiên để bắt đầu."))
+                ShortcutCard(title: "Game Controls", subtitle: "Map keyboard and mouse controls for each game.", symbol: "gamecontroller", action: {})
+                ContentUnavailableView("No Devices Yet", systemImage: "iphone.gen3", description: Text("Create your first Android device to get started."))
             }.padding(32)
         }.frame(width: 760, height: 600).tint(AppTheme.accent)
     }

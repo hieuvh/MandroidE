@@ -1,9 +1,9 @@
-# Quy tắc cộng đồng
+# Code of Conduct
 
-Tôn trọng người dùng và người đóng góp ở mọi trình độ. Trao đổi bằng thông tin cụ thể, tập trung vào hành vi và mã nguồn; tiếp nhận góp ý và khác biệt về kinh nghiệm, ngôn ngữ hoặc quan điểm.
+Treat users and contributors of all experience levels with respect. Base discussions on specific behavior and source code. Welcome feedback and differences in experience, language, and perspective.
 
-Không chấp nhận quấy rối, đe dọa, phân biệt đối xử, công kích cá nhân, spam, công bố thông tin riêng tư hoặc chia sẻ dữ liệu/tài khoản của người khác. Không gây áp lực buộc maintainer cung cấp hỗ trợ ngoài khả năng của dự án.
+Harassment, threats, discrimination, personal attacks, spam, disclosure of private information, and sharing other people's accounts or data are unacceptable. Do not pressure maintainers to provide support beyond the project's capacity.
 
-Quy tắc áp dụng cho issue, pull request, review và các không gian do dự án quản lý. Maintainer có thể yêu cầu chỉnh sửa, ẩn/xóa nội dung, khóa thảo luận hoặc hạn chế tham gia tùy mức độ và tính lặp lại của hành vi.
+This policy applies to issues, pull requests, reviews, and project-managed spaces. Depending on severity and repeated behavior, maintainers may request edits, hide or remove content, lock discussions, or restrict participation.
 
-Để báo vi phạm có thông tin nhạy cảm, dùng kênh báo riêng tư mô tả trong [SECURITY.md](SECURITY.md). Nếu kênh đó chưa được thiết lập, chỉ yêu cầu liên hệ riêng trong issue công khai; không đăng lại nội dung nhạy cảm. Maintainer không được tiết lộ danh tính người báo khi chưa có sự đồng ý, trừ trường hợp có nghĩa vụ pháp lý.
+Report violations involving sensitive information through the private channel described in [SECURITY.md](SECURITY.md). If no private channel is available, request private contact in a public issue without reposting sensitive content. Maintainers must not disclose a reporter's identity without consent unless legally required.

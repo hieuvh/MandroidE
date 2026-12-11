@@ -1,47 +1,51 @@
-# Sao lưu, khôi phục và nhân bản — 0.8.0
+# Backup, Restore, and Clone
 
-## Sử dụng
+Introduced in 0.8.0; archive format evolved in 0.9 and 0.10.
 
-Tắt máy rồi dùng thẻ **Sao lưu và nhân bản**, menu chuột phải hoặc menu Android. Thanh bên có **Khôi phục bản sao lưu…** kể cả khi không còn máy nào. Gói `.mandroidebackup` được Finder coi là package; mở gói sẽ hiện màn hình xem trước khôi phục.
+## Usage
 
-Sao lưu gồm profile, các đĩa userdata/encryption key/SD card, thư mục `data`, `modem_simulator` và ramdisk Magisk nếu đã cài. Lớp OverlayFS `/system` nằm trong userdata. Không sao lưu SDK, cache, snapshot, lock, nhật ký hoặc tiến trình Frida. Bản sao lưu không mã hóa; vẫn chứa tài khoản và dữ liệu Android. Package xuất mới có quyền truy cập riêng cho chủ sở hữu trên filesystem hỗ trợ quyền POSIX.
+Stop the device, then use **Backup and Clone**, the context menu, or the Device menu. **Restore Backup…** is available even with an empty library. Finder treats `.mandroidebackup` as a package; opening one shows a restore preview.
 
-Nhân bản và khôi phục thành máy mới tạo UUID mới và cấu hình AVD mới. Các định danh và tài khoản bên trong Android được sao chép; không hứa tạo danh tính Android mới. Khôi phục đè chỉ cho máy có cùng API và loại ảnh, yêu cầu xác nhận riêng trong UI, giữ UUID máy đích và thay cấu hình/dữ liệu/Magisk của máy đó. Các máy khác và bản sao lưu không bị thay đổi.
+Backups include the profile, userdata/encryption-key/SD-card disks, `data`, `modem_simulator`, and any installed Magisk ramdisk. The `/system` OverlayFS layer lives inside userdata. SDKs, caches, snapshots, locks, logs, and Frida processes are excluded. Backups are unencrypted and contain Android accounts/data. New packages have owner-only permissions on filesystems supporting POSIX permissions.
 
-## Tính độc lập và tương thích
+Clone and restore-as-new generate a new UUID and AVD configuration. Android identities and accounts are copied; a new Android identity is not promised. Replacement restore requires the same API and image type plus separate UI confirmation. It keeps the target UUID and replaces that device's configuration, data, and Magisk state. Other devices and the backup are preserved.
 
-Các đĩa `.qcow2` của Android Emulator thường tham chiếu ảnh raw nền trong AVD gốc. Sao chép riêng overlay sẽ không tạo được bản sao lưu độc lập. Export kiểm tra chuỗi backing file nằm trong đúng AVD, từ chối symlink, chuỗi lặp, external data file và QCOW encryption, rồi gọi `qemu-img convert -f qcow2 -O raw -S 4096`. Output raw không còn backing file. Khi boot, Emulator có thể tạo overlay mới trên raw được khôi phục.
+## Independence and compatibility
 
-Tệp raw thưa được sao chép theo khối, bỏ qua khối toàn số 0 và truncate đúng kích thước cuối; không tạo hard link với máy gốc. SD card và khóa mã hóa dùng cùng quy trình. Cấu hình và descriptor AVD được sinh lại cho vị trí cuối; không giữ đường dẫn AVD cũ hoặc staging. Receipt Magisk được kiểm tra với ramdisk và stock runtime, sau đó gắn đúng UUID máy đích.
+Emulator `.qcow2` disks often reference raw backing images in the original AVD. Copying the overlay alone is insufficient. Export validates the backing chain stays within the AVD, rejects symlinks, cycles, external data files, and QCOW encryption, then runs `qemu-img convert -f qcow2 -O raw -S 4096`. The resulting raw image has no backing dependency. The emulator may create a fresh overlay when booting restored data.
 
-Khôi phục yêu cầu cùng ABI và cùng revision/archive checksum của system image đã cài. Runtime không nằm trong package và bản này không tự cài runtime lịch sử. Các giới hạn hiện tại: tối đa 10.000 tệp host, 128 GiB mỗi tệp, tổng 512 GiB; ramdisk Magisk tối đa 64 MiB.
+Sparse raw files are copied in blocks, skipping all-zero blocks and truncating to the final size. No hard links to the source device are created. SD cards and encryption keys use the same process. AVD configuration/descriptors are regenerated for the final path, without old AVD or staging paths. Magisk receipts are verified against the ramdisk and stock runtime, then associated with the target UUID.
 
-Từ bản 0.9, gói xuất dùng format **2**, chứa kích thước màn hình, DPI, dung lượng dữ liệu và ánh xạ phím game trong profile. Khôi phục/nhân bản giữ các giá trị này. Ứng dụng 0.9 đọc format 1 và 2; gói format 1 thiếu các trường mới dùng cấu hình cũ 1080 × 1920, DPI 420, 6 GB và tắt ánh xạ game. Ứng dụng 0.8 từ chối format 2 để tránh làm mất cấu hình mới.
+Restore requires the same ABI and installed system-image revision/archive checksum. Runtimes are excluded, and historical runtimes are not installed automatically. Limits are 10,000 host files, 128 GiB per file, 512 GiB total, and 64 MiB for a Magisk ramdisk.
 
-Từ bản 0.10, gói xuất dùng format **3** để giữ cấu hình camera FPS, bắn/ngắm, độ nhạy và đảo trục. Ứng dụng 0.10 đọc format 1/2/3; format 2 thiếu FPS dùng giá trị mặc định và giữ nguyên phím/vùng chạm trước đó. Trạng thái đang khóa con trỏ chỉ thuộc phiên macOS, không sao lưu hay tự kích hoạt khi khôi phục. Ứng dụng 0.9 từ chối format 3.
+| Export version | Format | Compatibility |
+|---|---|---|
+| 0.8 | 1 | Base profile and device data |
+| 0.9 | 2 | Adds display dimensions, DPI, data capacity, and game mapping. Reads formats 1/2; format 1 defaults to 1080 × 1920, DPI 420, 6 GB, mapping off. Version 0.8 rejects format 2. |
+| 0.10 onward | 3 | Adds FPS camera/fire/aim, sensitivity, and axis inversion. Reads formats 1/2/3; older formats get default FPS values while retaining existing mappings. Version 0.9 rejects format 3. |
 
-## Toàn vẹn, hủy và crash
+Pointer capture is macOS session state. It is neither backed up nor activated automatically after restore. The English edition keeps these format and schema values unchanged.
 
-Manifest ghi format version, thời điểm, profile, ABI, metadata system image, receipt Magisk và danh sách kích thước/SHA-256 từng tệp. Preview chỉ đọc manifest giới hạn 4 MiB và kiểm tra cấu trúc. Restore kiểm tra hash trong khi sao chép vào staging, từ chối đường dẫn ngoài allowlist, traversal, symlink, tệp đặc biệt, đường dẫn lặp hoặc QCOW được giả làm raw. Chỉ sau khi xác minh đầy đủ mới đổi AVD, descriptor, Magisk và devices.json bằng `FileTransaction` có phục hồi sau crash.
+## Integrity, cancellation, and crashes
 
-Actor quản lý một thao tác tại một thời điểm; UI khóa khởi động/đổi cấu hình và có nút Hủy. Trạng thái phiên phải đã tắt. Trước khi sao lưu/nhân bản hoặc khôi phục đè, service còn dò ADB và xác minh tên AVD để từ chối emulator sống sót sau khi app crash. Không dừng emulator khác hoặc gọi `adb kill-server`. Hủy trước commit dọn staging và giữ máy cũ. Sau khi commit, kết quả mới đã có hiệu lực.
+The manifest records format, timestamp, profile, ABI, system-image metadata, Magisk receipt, and each file's size/SHA-256. Preview reads a manifest limited to 4 MiB and validates structure. Restore hashes files while staging and rejects non-allowlisted paths, traversal, symlinks, special files, duplicates, and QCOW images disguised as raw. Only after full verification does a recoverable `FileTransaction` replace the AVD, descriptor, Magisk data, and `devices.json`.
 
-Gói xuất được ghi vào thư mục ẩn cùng volume, rồi publish bằng rename không cho ghi đè. Gói cũ không bị thay; người dùng chọn tên khác. Crash trước publish có thể để lại `.UUID.mandroidebackup.partial`, có thể xóa thủ công. Restore/clone dùng `.staging` riêng; journal bảo vệ dữ liệu cũ trong giai đoạn commit.
+An actor permits one archive operation at a time. The UI blocks launch/configuration and offers Cancel. The session must be stopped. Before backup, clone, or replacement restore, the service checks ADB and the AVD name to reject surviving emulators after an app crash. It does not stop unrelated emulators or call `adb kill-server`. Cancellation before commit clears staging and keeps the original device; after commit, the new result is effective.
 
-## Kiểm tra
+Export writes to a hidden directory on the same volume and publishes by a no-overwrite rename. Existing packages remain intact; choose another name. A crash before publication can leave `.UUID.mandroidebackup.partial` for manual cleanup. Restore/clone uses private `.staging` data and journals to protect old data during commit.
 
-`DeviceArchiveTests` bao phủ round trip, encryption key/SD card/dữ liệu host, Magisk receipt đổi UUID, clone độc lập sau khi xóa máy gốc, restore đè giữ máy khác, checksum lỗi, traversal, symlink, version/runtime sai, hủy giữa thao tác và emulator còn sống ngoài phiên app. Kiểm tra QCOW thực có thể bật bằng `MANDROIDE_TEST_QEMU_IMG` trỏ tới qemu-img trong runtime đã cài.
+## Verification
 
-Chạy toàn bộ Swift test bằng `bash scripts/test.sh`; các kiểm tra localhost cần được phép mở socket. Để chạy kiểm tra boot thực trên Apple Silicon khi đã cài Android 15 AOSP:
+`DeviceArchiveTests` covers round trips, encryption keys/SD cards/host data, Magisk receipt UUID changes, clone independence after source deletion, replacement restore preserving other devices, corrupt checksums, traversal, symlinks, version/runtime mismatch, cancellation, and surviving emulators. Set `MANDROIDE_TEST_QEMU_IMG` to an installed runtime's qemu-img for real QCOW conversion coverage.
+
+Run `bash scripts/test.sh --no-parallel` with localhost sockets allowed. With Android 15 AOSP installed on Apple Silicon:
 
 ```bash
 python3 scripts/test-device-archives.py --probe .build/out/Products/Debug/MandroidEProbe
 ```
 
-Script tạo root riêng, chỉ đọc SDK dùng chung, khởi động máy AOSP mới, ghi marker ngẫu nhiên vào userdata, sao lưu và nhân bản. Sau khi xóa máy nguồn, clone vẫn boot và đọc đúng marker. Script còn boot máy khôi phục mới, đổi dữ liệu của clone rồi khôi phục đè và boot lại để xác nhận marker ban đầu. Dữ liệu thử được dọn khi thành công, giữ log và JSON kết quả. Không dùng tài khoản hoặc dữ liệu máy có sẵn của người dùng.
+The script uses a separate root, reads the shared SDK, boots a new AOSP device, writes a random userdata marker, backs up, and clones. It deletes the source, then verifies the clone boots and reads the marker. It also boots a new restore, changes clone data, restores over it, and verifies the original marker after boot. Successful runs clear test data and retain logs/results; user accounts and existing AVDs are not used.
 
-Ngày 09/12/2026, kiểm tra boot thực đã qua trên API 35 AOSP ARM64 với Hypervisor.Framework và root UID 0. Unit test có fixture Google Play/Magisk; kiểm tra boot này không chứng minh mọi API/ABI hoặc Google Play/Magisk đều đã được boot lại sau restore.
+On 2026-12-09 this journey passed on API 35 AOSP ARM64 with Hypervisor.Framework and UID 0. Google Play/Magisk is covered by unit fixtures, not by this boot journey. Other APIs/ABIs are not established by that result.
 
-Bằng chứng: [kết quả JSON](device-archive-evidence/result.json), [nhật ký các máy thử riêng](device-archive-evidence/probe.log).
-
-Tham khảo: [QEMU qemu-img convert](https://www.qemu.org/docs/master/tools/qemu-img.html#convert), [Android Emulator files](https://developer.android.com/studio/run/emulator-commandline#understand-default).
+Evidence: [JSON](device-archive-evidence/result.json), [probe log](device-archive-evidence/probe.log). References: [qemu-img convert](https://www.qemu.org/docs/master/tools/qemu-img.html#convert), [emulator files](https://developer.android.com/studio/run/emulator-commandline#understand-default).

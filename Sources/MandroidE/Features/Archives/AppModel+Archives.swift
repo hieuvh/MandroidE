@@ -8,12 +8,12 @@ extension AppModel {
         let panel = NSSavePanel()
         panel.allowedContentTypes = [.mandroideBackup]
         panel.nameFieldStringValue = profile.name.replacingOccurrences(of: "/", with: "-") + ".mandroidebackup"
-        panel.message = "Lưu ứng dụng, tài khoản và dữ liệu Android của máy đã tắt. Chọn một tên sao lưu mới."
+        panel.message = "Save apps, accounts, and Android data from the stopped device. Choose a new backup name."
         guard panel.runModal() == .OK, let destination = panel.url else { return }
         perform(kind: .archive) {
             defer { self.archiveProgress = nil }
             _ = try await self.deviceArchives.backup(id: profile.id, to: destination, activeDeviceID: self.session.profileID, onProgress: self.archiveProgressHandler())
-            self.notice = "Đã sao lưu \(profile.name) tại \(destination.path)."
+            self.notice = "Backed up \(profile.name) to \(destination.path)."
             NSWorkspace.shared.activateFileViewerSelecting([destination])
         }
     }
@@ -24,13 +24,13 @@ extension AppModel {
         panel.allowedContentTypes = [.mandroideBackup]
         panel.canChooseDirectories = true; panel.canChooseFiles = true
         panel.allowsMultipleSelection = false; panel.treatsFilePackagesAsDirectories = false
-        panel.message = "Chọn gói .mandroidebackup để xem và khôi phục."
+        panel.message = "Select a .mandroidebackup package to inspect and restore."
         guard panel.runModal() == .OK, let file = panel.url else { return }
         prepareRestore(file)
     }
 
     func prepareRestore(_ file: URL) {
-        guard canManageArchives else { errorMessage = "Tắt máy ảo và chờ thao tác hiện tại hoàn tất trước khi khôi phục."; return }
+        guard canManageArchives else { errorMessage = "Stop the device and wait for the current operation to finish before restoring."; return }
         do { pendingRestore = PendingDeviceRestore(url: file, manifest: try DeviceArchiveService.inspect(file)) }
         catch { errorMessage = error.localizedDescription }
     }
@@ -42,7 +42,7 @@ extension AppModel {
             defer { self.archiveProgress = nil }
             let created = try await self.deviceArchives.clone(id: profile.id, name: name, activeDeviceID: self.session.profileID, onProgress: self.archiveProgressHandler())
             try self.reloadProfiles(selecting: created.id)
-            self.notice = "Đã nhân bản \(profile.name) thành \(created.name)."
+            self.notice = "Cloned \(profile.name) as \(created.name)."
         }
     }
 
@@ -54,7 +54,7 @@ extension AppModel {
             let restored = try await self.deviceArchives.restore(from: pending.url, name: name, replacingID: replacingID,
                                                                  activeDeviceID: self.session.profileID, onProgress: self.archiveProgressHandler())
             try self.reloadProfiles(selecting: restored.id)
-            self.notice = "Đã khôi phục \(restored.name)."
+            self.notice = "Restored \(restored.name)."
         }
     }
 

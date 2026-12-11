@@ -149,7 +149,7 @@ struct ProcessTests {
             _ = try await CommandRunner.run(URL(fileURLWithPath: "/bin/sleep"), ["5"], timeout: 0.2)
             Issue.record("Expected a timeout")
         } catch {
-            #expect(error.localizedDescription.contains("quá thời gian"))
+            #expect(error.localizedDescription.contains("timed out"))
         }
         #expect(Date().timeIntervalSince(start) < 3)
     }
@@ -305,7 +305,7 @@ struct ProcessTests {
                 try await session.start(profile)
                 Issue.record("Unverified manager APK must not be installed")
                 await session.stop()
-            } catch { #expect(error.localizedDescription.contains("chưa đầy đủ")) }
+            } catch { #expect(error.localizedDescription.contains("incomplete")) }
             #expect(session.state == .stopped)
             #expect(!session.magiskAvailable)
             return
@@ -327,7 +327,7 @@ struct ProcessTests {
                 Issue.record("Expected a device identity mismatch")
                 await session.stop()
             } catch {
-                #expect(error.localizedDescription.contains("không khớp"))
+                #expect(error.localizedDescription.contains("does not match"))
             }
             #expect(session.state == .stopped)
             #expect(!FileManager.default.fileExists(atPath: uid))
@@ -347,7 +347,7 @@ struct ProcessTests {
                         do {
                             try await session.verifyMagiskRoot()
                             Issue.record("Denied root must not report UID 0")
-                        } catch { #expect(error.localizedDescription.contains("Chưa được cấp quyền su")) }
+                        } catch { #expect(error.localizedDescription.contains("has not been granted su access")) }
                         #expect(session.rootActive == nil)
                         #expect(throws: (any Error).self) { try session.shellScript(root: true) }
                     } else {
@@ -361,7 +361,7 @@ struct ProcessTests {
                 do {
                     try await session.setRoot(true)
                     Issue.record("Play images must refuse root before invoking ADB")
-                } catch { #expect(error.localizedDescription.contains("không hỗ trợ root")) }
+                } catch { #expect(error.localizedDescription.contains("do not support ADB root")) }
                 #expect(!FileManager.default.fileExists(atPath: rootCalls.path))
             } else {
                 try await session.setRoot(true)
@@ -396,7 +396,7 @@ struct ProcessTests {
                 #expect(calls.contains("cleanup"))
             } else if session.rootActive == true {
                 do { _ = try await session.remountSystem(); Issue.record("System writes need opt-in") }
-                catch { #expect(error.localizedDescription.contains("Cho phép ghi /system")) }
+                catch { #expect(error.localizedDescription.contains("Enable Writable /system")) }
                 #expect(!FileManager.default.fileExists(atPath: systemCalls.path))
             }
             await session.stop()

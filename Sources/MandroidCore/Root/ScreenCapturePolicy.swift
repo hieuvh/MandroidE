@@ -5,7 +5,7 @@ import Observation
 @MainActor @Observable
 public final class ScreenCapturePolicy {
     public private(set) var isActive = false
-    public private(set) var status = "FLAG_SECURE chưa áp dụng"
+    public private(set) var status = "FLAG_SECURE Not Applied"
     private let paths: RuntimePaths
     private weak var emulator: EmulatorSession?
     private var directory: String?
@@ -18,18 +18,18 @@ public final class ScreenCapturePolicy {
         guard emulator.state == .running, emulator.profileID != nil, let serial = emulator.serial else { return }
         if isActive, self.emulator === emulator { return }
         guard emulator.rootActive == true else {
-            status = "FLAG_SECURE vẫn bật · Cần bật / xác minh root UID 0"
+            status = "FLAG_SECURE Enabled · Enable and Verify Root (UID 0)"
             return
         }
         await stop()
         self.emulator = emulator
-        status = "Đang áp dụng tùy chọn FLAG_SECURE…"
+        status = "Applying FLAG_SECURE settings…"
         do {
             let binary = try await Self.injector(paths: paths)
             try Task.checkCancellation()
             let abi = try await adb(serial, ["shell", "getprop", "ro.product.cpu.abi"])
             guard abi.output.trimmingCharacters(in: .whitespacesAndNewlines) == HostArchitecture.current.androidABI else {
-                throw MandroidError.message("Kiến trúc bộ hỗ trợ màn hình không khớp Android.")
+                throw MandroidError.message("The display helper architecture does not match Android.")
             }
             let remote = "/data/local/tmp/mandroide-capture-" + UUID().uuidString.lowercased()
             directory = remote
@@ -42,12 +42,12 @@ public final class ScreenCapturePolicy {
             let q = ShellQuoting.quote
             let launched = try await emulator.runAsRoot("\(q(remote + "/capture-inject")) -n system_server -s \(q(remote + "/agent.js")) >\(q(remote + "/agent.log")) 2>&1 </dev/null & echo $!", timeout: 15)
             guard let processID = Int(launched.output.trimmingCharacters(in: .whitespacesAndNewlines)), processID > 1 else {
-                throw MandroidError.message("Không xác định được bộ hỗ trợ FLAG_SECURE.")
+                throw MandroidError.message("Unable to identify the FLAG_SECURE helper.")
             }
             pid = processID
             let stat = try await adb(serial, ["shell", "cat", "/proc/\(processID)/stat"])
             startTicks = FridaSession.processStartTicks(stat.output, pid: processID)
-            guard startTicks != nil else { throw MandroidError.message("Bộ hỗ trợ FLAG_SECURE đã dừng.") }
+            guard startTicks != nil else { throw MandroidError.message("The FLAG_SECURE helper has stopped.") }
             var ready = false
             var output = ""
             for _ in 0..<40 {
@@ -57,8 +57,8 @@ public final class ScreenCapturePolicy {
                 if output.contains("MANDROIDE_CAPTURE_ERROR") { break }
                 try await Task.sleep(for: .milliseconds(250))
             }
-            guard ready else { throw MandroidError.message("Không áp dụng được FLAG_SECURE: \(output.suffix(800))") }
-            isActive = true; status = "Đã tắt FLAG_SECURE · Chỉ trong phiên máy ảo này"
+            guard ready else { throw MandroidError.message("Unable to apply FLAG_SECURE settings: \(output.suffix(800))") }
+            isActive = true; status = "FLAG_SECURE Disabled · This Device Session Only"
             emulator.appendLog(status)
             monitor = Task { [weak self] in
                 while !Task.isCancelled {
@@ -67,18 +67,18 @@ public final class ScreenCapturePolicy {
                         guard let self, self.emulator?.state == .running, let pid = self.pid else { return }
                         let stat = try await self.adb(serial, ["shell", "cat", "/proc/\(pid)/stat"], timeout: 5)
                         guard FridaSession.processStartTicks(stat.output, pid: pid) == self.startTicks else {
-                            throw MandroidError.message("Bộ hỗ trợ màn hình đã dừng; khởi động lại máy để áp dụng lại.")
+                            throw MandroidError.message("The display helper has stopped. Reboot the device to apply it again.")
                         }
                     } catch {
                         guard !Task.isCancelled, let self else { return }
-                        self.isActive = false; self.status = "FLAG_SECURE chưa xác minh · \(error.localizedDescription)"
+                        self.isActive = false; self.status = "FLAG_SECURE Unverified · \(error.localizedDescription)"
                         return
                     }
                 }
             }
         } catch {
             await Task { await self.stop() }.value
-            status = "FLAG_SECURE chưa áp dụng · \(error.localizedDescription)"
+            status = "FLAG_SECURE Not Applied · \(error.localizedDescription)"
             throw error
         }
     }
@@ -96,7 +96,7 @@ public final class ScreenCapturePolicy {
             _ = try? await adb(serial, ["shell", "rm", "-rf", directory], timeout: 4)
         }
         emulator = nil; directory = nil; pid = nil; startTicks = nil
-        isActive = false; status = "FLAG_SECURE chưa áp dụng"
+        isActive = false; status = "FLAG_SECURE Not Applied"
     }
 
     private func adb(_ serial: String, _ args: [String], timeout: TimeInterval = 30) async throws -> CommandResult {
@@ -115,7 +115,7 @@ public final class ScreenCapturePolicy {
         if (try? RuntimeInstaller.verify(cached, archive: archive)) == nil {
             let (temporary, response) = try await URLSession.shared.download(from: url)
             defer { try? FileManager.default.removeItem(at: temporary) }
-            guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw MandroidError.message("Không tải được bộ hỗ trợ màn hình từ Frida.") }
+            guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw MandroidError.message("Unable to download the display helper from Frida.") }
             try RuntimeInstaller.verify(temporary, archive: archive)
             try Data(contentsOf: temporary).write(to: cached, options: .atomic)
         }

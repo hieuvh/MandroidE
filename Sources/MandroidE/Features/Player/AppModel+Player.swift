@@ -50,12 +50,12 @@ extension AppModel {
 
     func pasteToAndroid() {
         guard let text = NSPasteboard.general.string(forType: .string), !text.isEmpty else {
-            notice = "Clipboard trên Mac chưa có văn bản để dán."; return
+            notice = "The Mac clipboard has no text to paste."; return
         }
         if display.state == .streaming { display.paste(text) }
         else if activeDisplayMode == .nativeWindow {
-            notice = "Dán trực tiếp trong cửa sổ Android Emulator bằng ⌘V."
-        } else { notice = "Kết nối lại màn hình trước khi dán văn bản." }
+            notice = "Paste directly in the Android Emulator window with ⌘V."
+        } else { notice = "Reconnect the display before pasting text." }
     }
 
     func detachDisplay() {

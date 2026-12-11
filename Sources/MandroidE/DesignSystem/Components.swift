@@ -60,7 +60,7 @@ struct OperationProgressView: View {
                 if fraction == nil { ProgressView().controlSize(.small) }
                 Text(title).font(.callout).fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 8)
-                if let cancel { Button("Hủy", action: cancel).controlSize(.small) }
+                if let cancel { Button("Cancel", action: cancel).controlSize(.small) }
             }
             if let fraction { ProgressView(value: fraction).accessibilityLabel(title) }
         }.padding(AppTheme.Space.md)

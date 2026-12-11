@@ -20,7 +20,7 @@ public struct FPSControls: Codable, Equatable, Sendable {
     public func validate() throws {
         guard camera.isValid, fire.isValid, aim.isValid, radius.isFinite, (0.05...0.4).contains(radius),
               sensitivity.isFinite, (0.1...5).contains(sensitivity) else {
-            throw MandroidError.message("Cấu hình FPS không hợp lệ. Vị trí cần từ 0–100%, vùng camera 5–40% và độ nhạy 0,1–5×.")
+            throw MandroidError.message("Invalid FPS configuration. Positions must be from 0 to 100%, the camera region from 5 to 40%, and sensitivity from 0.1 to 5×.")
         }
     }
 }

@@ -1,31 +1,32 @@
-# Tài liệu MandroidE
+# MandroidE Documentation
 
-Chạy lệnh từ thư mục gốc repo. Các báo cáo hồi quy ghi rõ môi trường, phiên bản và phạm vi từng lượt; kết quả lịch sử không tự áp dụng cho bản mới.
+Run commands from the repository root. Regression reports identify the environment, versions, and scope of each run. Historical results do not automatically apply to later builds. Maintained documentation is in English; raw logs, recordings, and Unicode fixture payloads remain verbatim.
 
-## Sử dụng và phát triển
+## Usage and development
 
-- [Hướng dẫn sử dụng](user-guide.md): tạo máy, hiển thị, input, root, Frida và dữ liệu.
-- [Kiến trúc và luồng trạng thái](architecture.md).
-- [Design system và component catalog](design-system.md).
-- [Đóng góp](../CONTRIBUTING.md), [bảo mật](../SECURITY.md), [giấy phép bên thứ ba](../THIRD_PARTY.md).
-- [Changelog](../CHANGELOG.md), [phát hành](../RELEASING.md), [chuẩn bị open source](open-source-readiness.md).
+- [User guide](user-guide.md): devices, display, input, root, Frida, and data.
+- [Architecture and state flow](architecture.md).
+- [Design system and component catalog](design-system.md).
+- [Contributing](../CONTRIBUTING.md), [security](../SECURITY.md), and [third-party licenses](../THIRD_PARTY.md).
+- [Changelog](../CHANGELOG.md), [releasing](../RELEASING.md), and [open-source preparation](open-source-readiness.md).
+- [English edition validation](english-edition.md).
 
-## Tính năng
+## Features
 
-- [Backup, restore và clone](device-archives.md).
-- [Crash recovery và tải tiếp](crash-recovery-downloads.md).
-- [Cấu hình phần cứng và đa điểm](gaming-and-hardware.md).
-- [Camera FPS và khóa chuột](fps-mouse-look.md).
-- [Kiểm thử FPS với game](fps-game-testing.md).
-- [Ghi hệ thống](system-write-verification.md).
-- [Frida khi bật ghi hệ thống](frida-after-system-write.md).
+- [Backup, restore, and clone](device-archives.md).
+- [Crash recovery and resumable downloads](crash-recovery-downloads.md).
+- [Hardware and multitouch](gaming-and-hardware.md).
+- [FPS camera and mouse capture](fps-mouse-look.md).
+- [FPS game testing](fps-game-testing.md).
+- [Writable system verification](system-write-verification.md).
+- [Frida with writable system](frida-after-system-write.md).
 
-## Kiểm thử và bằng chứng
+## Testing and evidence
 
-- [Hồi quy thiết kế](design-refactor-validation.md) và [đánh giá cấu trúc](design-structure-review.md).
-- [Hồi quy ban đầu](regression-2026-12-10.md), [thực nghiệm API 32–34](regression-api32-34.md).
-- [Offset ART API 32](frida-api32-compatibility.md), [Zygisk/cold spawn](frida-api32-cold-spawn.md), [deoptimization Frida 17 mới nhất](frida-api32-deoptimization.md).
-- Journey: [Frida](../Tests/FridaSmoke/README.md), [kết quả display](../Tests/DisplaySmoke/RESULTS.md), [game/hardware](gaming-and-hardware.md).
-- [Lịch sử kiểm chứng trước khi public](validation-history.md).
+- [Design regression](design-refactor-validation.md) and [structure review](design-structure-review.md).
+- [Initial regression](regression-2026-12-10.md) and [API 32–34 journeys](regression-api32-34.md).
+- [API 32 ART offset](frida-api32-compatibility.md), [Zygisk/cold spawn](frida-api32-cold-spawn.md), and [Frida 17 deoptimization](frida-api32-deoptimization.md).
+- Journeys: [Frida](../Tests/FridaSmoke/README.md), [display results](../Tests/DisplaySmoke/RESULTS.md), and [game/hardware](gaming-and-hardware.md).
+- [Validation history before publication](validation-history.md).
 
-Không gửi AVD, backup, tài khoản hoặc cache `.research` vào repo. Bằng chứng công khai chỉ dùng fixture/máy thử và đường dẫn đã làm sạch; bản gốc riêng tư được giữ ngoài phạm vi Git.
+Keep AVDs, backups, accounts, and `.research` caches out of the repository. Public evidence uses test fixtures/devices and sanitized paths. Private originals remain outside Git.

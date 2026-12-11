@@ -19,12 +19,12 @@ public struct FridaArtifact: Sendable {
         value.range(of: #"^[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}$"#, options: .regularExpression) != nil
     }
     public static func resolve(version: String?, architecture: HostArchitecture = .current) async throws -> Self {
-        if let version, !validVersion(version) { throw MandroidError.message("Phiên bản Frida cần có dạng 17.31.1.") }
+        if let version, !validVersion(version) { throw MandroidError.message("The Frida version must use a format such as 17.31.1.") }
         let endpoint = version.map { "tags/\($0)" } ?? "latest"
         var request = URLRequest(url: URL(string: "https://api.github.com/repos/frida/frida/releases/\(endpoint)")!)
         request.setValue("MandroidE", forHTTPHeaderField: "User-Agent"); request.timeoutInterval = 30
         let (data, response) = try await URLSession.shared.data(for: request)
-        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw MandroidError.message("Không tìm thấy bản phát hành Frida chính thức. Kiểm tra phiên bản và kết nối GitHub.") }
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw MandroidError.message("The official Frida release was not found. Check the version and your GitHub connection.") }
         return try parse(data, requestedVersion: version, architecture: architecture)
     }
     static func parse(_ data: Data, requestedVersion: String?, architecture: HostArchitecture) throws -> Self {
@@ -39,12 +39,12 @@ public struct FridaArtifact: Sendable {
               let asset = release.assets.first(where: { $0.name == name }),
               (1...100_000_000).contains(asset.size),
               asset.browser_download_url.absoluteString == "https://github.com/frida/frida/releases/download/\(version)/\(name)" else {
-            throw MandroidError.message("Bản Frida không có server Android đúng phiên bản hoặc kiến trúc.")
+            throw MandroidError.message("This Frida release has no Android server matching the required version or architecture.")
         }
         let digest: String?
         if let value = asset.digest {
             guard value.hasPrefix("sha256:"), value.count == 71, value.dropFirst(7).allSatisfy(\.isHexDigit) else {
-                throw MandroidError.message("Checksum Frida không hợp lệ.")
+                throw MandroidError.message("Invalid Frida checksum.")
             }
             digest = String(value.dropFirst(7)).lowercased()
         } else { digest = nil }
@@ -53,14 +53,14 @@ public struct FridaArtifact: Sendable {
     public static func validateELF(_ data: Data, architecture: HostArchitecture) throws {
         guard data.count >= 64, data.prefix(6) == Data([0x7f, 0x45, 0x4c, 0x46, 2, 1]),
               Int(data[18]) | Int(data[19]) << 8 == (architecture == .arm64 ? 183 : 62) else {
-            throw MandroidError.message("frida-server không phải ELF 64-bit đúng kiến trúc Android.")
+            throw MandroidError.message("frida-server is not a 64-bit ELF binary for the expected Android architecture.")
         }
     }
 
     /// A pinned version already verified on download does not need GitHub again.
     public static func verifiedCachedBinary(version: String, architecture: HostArchitecture = .current,
                                             paths: RuntimePaths) throws -> URL? {
-        guard validVersion(version) else { throw MandroidError.message("Phiên bản Frida cần có dạng 16.7.19.") }
+        guard validVersion(version) else { throw MandroidError.message("The Frida version must use a format such as 16.7.19.") }
         let directory = paths.root.appendingPathComponent("tools/frida/\(version)/\(architecture.androidABI)")
         let file = directory.appendingPathComponent("frida-server")
         func validDigest(_ value: String) -> Bool { value.count == 64 && value.allSatisfy(\.isHexDigit) }
@@ -88,7 +88,7 @@ public struct FridaArtifact: Sendable {
         defer { try? fm.removeItem(at: temporary) }
         guard (response as? HTTPURLResponse)?.statusCode == 200,
               (try fm.attributesOfItem(atPath: temporary.path)[.size] as? NSNumber)?.int64Value == size else {
-            throw MandroidError.message("Tệp Frida tải về không đầy đủ.")
+            throw MandroidError.message("The Frida download is incomplete.")
         }
         if let sha256 {
             try RuntimeInstaller.verify(temporary, archive: SDKArchive(url: url, size: size, checksum: sha256, checksumType: "sha256"))
@@ -131,7 +131,7 @@ public final class FridaSession {
     public private(set) var version: String?
     public private(set) var port: String?
     public private(set) var lastError: String?
-    public private(set) var status = "Chưa chạy"
+    public private(set) var status = "Not Running"
     private let paths: RuntimePaths
     private weak var emulator: EmulatorSession?
     private var serial: String?
@@ -146,40 +146,40 @@ public final class FridaSession {
 
     public func start(version requested: String?, emulator: EmulatorSession) async throws {
         guard emulator.state == .running, emulator.rootActive == true, let serial = emulator.serial else {
-            throw MandroidError.message("Bật và xác minh root UID 0 trước khi chạy frida-server.")
+            throw MandroidError.message("Enable and verify root (UID 0) before starting frida-server.")
         }
         try await emulator.verifyFridaCompatibility()
         try await stop()
         let token = UUID(); generation = token
         self.emulator = emulator; self.serial = serial; state = .installing; lastError = nil
         do {
-            status = "Đang chọn phiên bản Frida…"
+            status = "Selecting Frida version…"
             let detected = requested == nil ? await FridaArtifact.hostVersion() : nil
             let pinned = requested ?? detected
             let selectedVersion: String
             let file: URL
             if let pinned, let cached = try FridaArtifact.verifiedCachedBinary(version: pinned, paths: paths) {
                 selectedVersion = pinned; file = cached
-                status = "Đang chuẩn bị frida-server \(pinned)…"
+                status = "Preparing frida-server \(pinned)…"
             } else {
                 let artifact = try await FridaArtifact.resolve(version: pinned)
                 selectedVersion = artifact.version
-                status = "Đang tải frida-server \(selectedVersion)…"
+                status = "Downloading frida-server \(selectedVersion)…"
                 file = try await artifact.cachedBinary(paths: paths)
             }
             version = selectedVersion
             try Task.checkCancellation()
             guard generation == token else { throw CancellationError() }
             let abi = try await adb(serial, ["shell", "getprop", "ro.product.cpu.abi"])
-            guard abi.output.trimmingCharacters(in: .whitespacesAndNewlines) == HostArchitecture.current.androidABI else { throw MandroidError.message("Kiến trúc Frida không khớp máy Android đang chạy.") }
+            guard abi.output.trimmingCharacters(in: .whitespacesAndNewlines) == HostArchitecture.current.androidABI else { throw MandroidError.message("The Frida architecture does not match the running Android device.") }
             let directory = "/data/local/tmp/mandroide-frida-" + UUID().uuidString.lowercased()
             remote = directory
             _ = try await adb(serial, ["shell", "mkdir", "-p", directory])
             _ = try await adb(serial, ["push", file.path, directory + "/frida-server"], timeout: 60)
             _ = try await adb(serial, ["shell", "chmod", "0755", directory + "/frida-server"])
             let reported = try await emulator.runAsRoot(ShellQuoting.quote(directory + "/frida-server") + " --version")
-            guard reported.output.trimmingCharacters(in: .whitespacesAndNewlines) == selectedVersion else { throw MandroidError.message("Phiên bản frida-server trong Android không khớp bản đã chọn.") }
-            status = "Đang chạy frida-server bằng root…"
+            guard reported.output.trimmingCharacters(in: .whitespacesAndNewlines) == selectedVersion else { throw MandroidError.message("The frida-server version in Android does not match the selected version.") }
+            status = "Starting frida-server as root…"
             let q = ShellQuoting.quote
             // Frida's daemon handshake returns only after bind succeeds. Use a private
             // guest port so an existing manually started server remains independent.
@@ -194,30 +194,30 @@ public final class FridaSession {
                     try Task.checkCancellation()
                     let log = try? await emulator.runAsRoot("cat " + q(directory + "/server.log"))
                     if log?.output.localizedCaseInsensitiveContains("address already in use") != true {
-                        throw MandroidError.message("frida-server chưa mở được cổng. \(log?.output ?? error.localizedDescription)")
+                        throw MandroidError.message("frida-server could not open its port. \(log?.output ?? error.localizedDescription)")
                     }
                 }
             }
-            guard let guestPort else { throw MandroidError.message("Không tìm được cổng riêng cho Frida trong Android.") }
+            guard let guestPort else { throw MandroidError.message("Unable to find a private port for Frida in Android.") }
             let pidResult = try await emulator.runAsRoot("for p in $(pidof frida-server); do if [ \"$(readlink /proc/$p/exe)\" = \(q(directory + "/frida-server")) ]; then echo $p; fi; done")
-            guard let pid = Int(pidResult.output.trimmingCharacters(in: .whitespacesAndNewlines)), pid > 1 else { throw MandroidError.message("Không xác định được tiến trình frida-server.") }
+            guard let pid = Int(pidResult.output.trimmingCharacters(in: .whitespacesAndNewlines)), pid > 1 else { throw MandroidError.message("Unable to identify the frida-server process.") }
             self.pid = pid
             _ = try await emulator.runAsRoot("echo \(pid) > " + q(directory + "/server.pid"))
             guard try await ownedProcessIsRunning() else {
                 let log = try? await emulator.runAsRoot("cat " + q(directory + "/server.log"))
-                throw MandroidError.message("frida-server chưa chạy được. \(log?.output ?? "")")
+                throw MandroidError.message("frida-server failed to start. \(log?.output ?? "")")
             }
             let stat = try await adb(serial, ["shell", "cat", "/proc/\(pid)/stat"])
-            guard let startTicks = Self.processStartTicks(stat.output, pid: pid) else { throw MandroidError.message("Không xác minh được vòng đời tiến trình Frida.") }
+            guard let startTicks = Self.processStartTicks(stat.output, pid: pid) else { throw MandroidError.message("Unable to verify the Frida process lifetime.") }
             self.startTicks = startTicks
             let forward = try await adb(serial, ["forward", "tcp:0", "tcp:\(guestPort)"])
             let port = forward.output.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard let number = UInt16(port), number > 0 else { throw MandroidError.message("Không mở được cổng Frida qua ADB.") }
+            guard let number = UInt16(port), number > 0 else { throw MandroidError.message("Unable to forward the Frida port through ADB.") }
             self.port = port
             try Task.checkCancellation()
             guard generation == token else { throw CancellationError() }
-            state = .running; status = "Đang chạy · UID 0 · \(selectedVersion)"
-            emulator.appendLog("frida-server \(selectedVersion) · UID 0 · 127.0.0.1:\(port). Client phải cùng phiên bản.")
+            state = .running; status = "Running · UID 0 · \(selectedVersion)"
+            emulator.appendLog("frida-server \(selectedVersion) · UID 0 · 127.0.0.1:\(port). The client version must match.")
             monitor = Task { [weak self] in
                 while !Task.isCancelled {
                     do {
@@ -227,19 +227,19 @@ public final class FridaSession {
                         // No repeated su requests/toasts. Start time distinguishes PID reuse.
                         let stat = try await self.adb(serial, ["shell", "cat", "/proc/\(pid)/stat"], timeout: 5)
                         guard Self.processStartTicks(stat.output, pid: pid) == self.startTicks else {
-                            throw MandroidError.message("frida-server đã dừng trong Android.")
+                            throw MandroidError.message("frida-server has stopped in Android.")
                         }
                     } catch {
                         guard let self, self.generation == token, !Task.isCancelled else { return }
                         _ = await Task { try? await self.stop() }.value
-                        self.state = .failed; self.lastError = error.localizedDescription; self.status = "Đã mất kết nối"; return
+                        self.state = .failed; self.lastError = error.localizedDescription; self.status = "Disconnected"; return
                     }
                 }
             }
         } catch {
             let failure = error
             _ = await Task { try? await self.stop() }.value
-            if !(failure is CancellationError) { state = .failed; lastError = failure.localizedDescription; status = "Chưa chạy được" }
+            if !(failure is CancellationError) { state = .failed; lastError = failure.localizedDescription; status = "Failed to Start" }
             throw failure
         }
     }
@@ -248,7 +248,7 @@ public final class FridaSession {
         let serial = self.serial, port = self.port, directory = remote, pid = self.pid
         var stopError: (any Error)?
         if emulator?.state == .running, daemonStarted, pid == nil {
-            stopError = MandroidError.message("Không xác định được PID Frida để dừng an toàn. Tắt máy ảo để kết thúc server.")
+            stopError = MandroidError.message("Unable to identify the Frida PID for a safe stop. Shut down the device to stop the server.")
         }
         if let emulator, emulator.state == .running, let directory, let pid {
             do {
@@ -271,9 +271,9 @@ public final class FridaSession {
             if let directory, let emulator, emulator.state == .running, emulator.rootActive == true {
                 _ = try? await emulator.runAsRoot("rm -rf " + ShellQuoting.quote(directory), timeout: 5)
             } else if let serial, let directory { _ = try? await adb(serial, ["shell", "rm", "-rf", directory], timeout: 4) }
-            self.serial = nil; remote = nil; self.pid = nil; startTicks = nil; daemonStarted = false; emulator = nil; state = .stopped; status = "Đã dừng"; lastError = nil
+            self.serial = nil; remote = nil; self.pid = nil; startTicks = nil; daemonStarted = false; emulator = nil; state = .stopped; status = "Stopped"; lastError = nil
         } else {
-            state = .failed; lastError = "Không dừng được Frida. Tắt máy ảo để kết thúc tiến trình."
+            state = .failed; lastError = "Unable to stop Frida. Shut down the device to end the process."
             throw stopError!
         }
     }

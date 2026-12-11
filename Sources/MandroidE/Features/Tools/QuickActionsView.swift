@@ -6,52 +6,52 @@ struct QuickActionsView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             HStack {
-                Text("Công cụ nhanh").font(.headline)
+                Text("Quick Actions").font(.headline)
                 Spacer()
-                Text("Kéo thả APK vào đây").font(.caption).foregroundStyle(.secondary)
+                Text("Drop an APK here").font(.caption).foregroundStyle(.secondary)
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 125))], spacing: 10) {
                 if model.selected?.imageFlavor == .googlePlay {
                     action("Play Store", icon: "bag", handler: model.openPlayStore)
                 }
-                action("Cài APK", icon: "shippingbox", handler: model.chooseAPK)
-                action("ADB shell", icon: "terminal", handler: model.openShell)
-                action("Chụp màn hình", icon: "camera", handler: model.saveScreenshot)
+                action("Install APK", icon: "shippingbox", handler: model.chooseAPK)
+                action("ADB Shell", icon: "terminal", handler: model.openShell)
+                action("Screenshot", icon: "camera", handler: model.saveScreenshot)
             }
             if model.selected?.magiskEnabled == true {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 125))], spacing: 10) {
-                    action("Mở Magisk", icon: "lock.open", handler: model.openMagisk)
-                    action("Xác minh root", icon: "checkmark.shield", handler: model.verifyMagiskRoot)
+                    action("Open Magisk", icon: "lock.open", handler: model.openMagisk)
+                    action("Verify Root", icon: "checkmark.shield", handler: model.verifyMagiskRoot)
                     Button { model.openRootShell() } label: {
                         Label("Root shell", systemImage: "terminal.fill").frame(maxWidth: .infinity).padding(.vertical, 10)
                     }.disabled(!model.selectedIsRunning || model.isWorking || model.session.rootActive != true)
                 }
-                Text("Nếu Magisk hỏi quyền cho Shell trên Android, chọn Grant; sau đó trạng thái phải hiển thị su · UID 0.")
+                Text("If Magisk asks for Shell access in Android, select Grant. The status should then show su · UID 0.")
                     .font(.caption).foregroundStyle(.secondary)
-                Text("Lần đầu dùng: nếu Magisk hiện “Requires Additional Setup”, chọn OK và đợi Android khởi động lại. Sau đó chọn Kết nối lại và xác minh root.")
+                Text("On first use, if Magisk shows “Requires Additional Setup”, select OK and wait for Android to reboot. Then select Reconnect and verify root.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 125))], spacing: 10) {
-                Button { model.key(4) } label: { Label("Quay lại", systemImage: "chevron.left") }
+                Button { model.key(4) } label: { Label("Back", systemImage: "chevron.left") }
                 Button { model.key(3) } label: { Label("Home", systemImage: "house") }
-                Button { model.key(187) } label: { Label("Đa nhiệm", systemImage: "square.on.square") }
-                Button("Kiểm tra /system") { model.remountSystem() }
+                Button { model.key(187) } label: { Label("Recent Apps", systemImage: "square.on.square") }
+                Button("Verify /system") { model.remountSystem() }
                     .disabled(model.session.rootActive != true || model.selected?.writableSystem != true)
             }.disabled(!model.selectedIsRunning || model.isWorking)
-            Text(model.selectedIsRunning ? model.session.serial ?? "" : "Khởi động máy để sử dụng các công cụ.")
+            Text(model.selectedIsRunning ? model.session.serial ?? "" : "Start the device to use these tools.")
                 .font(AppTheme.TypeStyle.mono).foregroundStyle(.secondary)
             if model.selected?.imageFlavor == .googlePlay {
                 Label(model.selectedIsRunning && model.session.googleServicesReady
-                      ? "Đã xác minh Play Store, Play Services và Google Services Framework."
-                      : "Có sẵn Google Play Store, Google Play Services và Google Services Framework.",
+                      ? "Play Store, Play Services, and Google Services Framework verified."
+                      : "Includes Google Play Store, Google Play Services, and Google Services Framework.",
                       systemImage: model.selectedIsRunning && model.session.googleServicesReady ? "checkmark.seal" : "bag")
                     .font(.caption).foregroundStyle(model.session.googleServicesReady ? AppTheme.accent : .secondary)
-                Text("Đăng nhập tài khoản Google trong cửa sổ Android để tải ứng dụng từ Play Store.")
+                Text("Sign in to your Google account in Android to download apps from the Play Store.")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Text(model.selected?.imageFlavor == .aosp
-                 ? "AOSP không có Play Store / Google Play Services. Màn hình Android hiển thị ngay trong MandroidE."
-                 : "Màn hình Android và các thao tác chuột, bàn phím nằm ngay trong MandroidE.")
+                 ? "AOSP does not include the Play Store or Google Play Services. The Android display appears inside MandroidE."
+                 : "Use the Android display, mouse, and keyboard directly inside MandroidE.")
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }
         .sectionSurface()

@@ -10,16 +10,16 @@ struct GameControlsSettingsView: View {
     }
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Label("Điều khiển game và đa điểm", systemImage: "gamecontroller").font(.headline)
-            Toggle("Ánh xạ WASD và phím hành động", isOn: Binding(get: { profile.gameControls.enabled }, set: { value in change { $0.enabled = value } }))
-            Toggle("Trackpad đa điểm — bắt đầu bằng hai ngón", isOn: Binding(get: { profile.gameControls.trackpadEnabled }, set: { value in change { $0.trackpadEnabled = value } }))
-            Toggle("Hiện vị trí phím trên màn hình", isOn: Binding(get: { profile.gameControls.showOverlay }, set: { value in change { $0.showOverlay = value } }))
-            DisclosureGroup("Vị trí phím và cần điều khiển") {
+            Label("Game Controls and Multitouch", systemImage: "gamecontroller").font(.headline)
+            Toggle("Map WASD and Action Keys", isOn: Binding(get: { profile.gameControls.enabled }, set: { value in change { $0.enabled = value } }))
+            Toggle("Trackpad Multitouch — Start with Two Fingers", isOn: Binding(get: { profile.gameControls.trackpadEnabled }, set: { value in change { $0.trackpadEnabled = value } }))
+            Toggle("Show Key Positions on Screen", isOn: Binding(get: { profile.gameControls.showOverlay }, set: { value in change { $0.showOverlay = value } }))
+            DisclosureGroup("Key and Joystick Positions") {
             VStack(alignment: .leading, spacing: 12) {
             VStack(alignment: .leading, spacing: 10) {
                 axis("WASD X", value: Binding(get: { profile.gameControls.joystick.x }, set: { value in change { $0.joystick.x = value } }))
                 axis("Y", value: Binding(get: { profile.gameControls.joystick.y }, set: { value in change { $0.joystick.y = value } }))
-                Stepper("Bán kính: \(profile.gameControls.radius, format: .percent.precision(.fractionLength(0)))",
+                Stepper("Radius: \(profile.gameControls.radius, format: .percent.precision(.fractionLength(0)))",
                         value: Binding(get: { profile.gameControls.radius }, set: { value in change { $0.radius = value } }), in: 0.02...0.25, step: 0.01)
             }
             ForEach(profile.gameControls.actions) { action in
@@ -34,34 +34,34 @@ struct GameControlsSettingsView: View {
             }.padding(.top, 10)
             }
             Divider()
-            Label("Chuột FPS · F9 để khóa/mở", systemImage: "viewfinder").font(.subheadline.weight(.semibold))
+            Label("FPS Mouse · F9 to Capture or Release", systemImage: "viewfinder").font(.subheadline.weight(.semibold))
             HStack {
-                Text("Độ nhạy: \(profile.gameControls.fps.sensitivity, format: .number.precision(.fractionLength(1)))×").monospacedDigit()
+                Text("Sensitivity: \(profile.gameControls.fps.sensitivity, format: .number.precision(.fractionLength(1)))×").monospacedDigit()
                 Slider(value: Binding(get: { profile.gameControls.fps.sensitivity }, set: { value in change { $0.fps.sensitivity = value } }), in: 0.1...5, step: 0.1)
-                    .accessibilityLabel("Độ nhạy camera FPS")
+                    .accessibilityLabel("FPS camera sensitivity")
             }
-            Toggle("Đảo chiều camera dọc", isOn: Binding(get: { profile.gameControls.fps.invertY }, set: { value in change { $0.fps.invertY = value } }))
-            DisclosureGroup("Vùng camera, bắn và ngắm") {
+            Toggle("Invert Vertical Camera", isOn: Binding(get: { profile.gameControls.fps.invertY }, set: { value in change { $0.fps.invertY = value } }))
+            DisclosureGroup("Camera, Fire, and Aim Regions") {
             VStack(alignment: .leading, spacing: 12) {
             fpsPoint("Camera", path: \.camera)
-            Stepper("Vùng camera: \(profile.gameControls.fps.radius, format: .percent.precision(.fractionLength(0))) cạnh ngắn",
+            Stepper("Camera region: \(profile.gameControls.fps.radius, format: .percent.precision(.fractionLength(0))) of the shorter edge",
                     value: Binding(get: { profile.gameControls.fps.radius }, set: { value in change { $0.fps.radius = value } }), in: 0.05...0.4, step: 0.01)
-            fpsPoint("Trái · Bắn", path: \.fire)
-            Toggle("Chuột phải cho nút ngắm", isOn: Binding(get: { profile.gameControls.fps.aimEnabled }, set: { value in change { $0.fps.aimEnabled = value } }))
-            fpsPoint("Phải · Ngắm", path: \.aim)
+            fpsPoint("Left · Fire", path: \.fire)
+            Toggle("Map Right Mouse Button to Aim", isOn: Binding(get: { profile.gameControls.fps.aimEnabled }, set: { value in change { $0.fps.aimEnabled = value } }))
+            fpsPoint("Right · Aim", path: \.aim)
             }.padding(.top, 10)
             }
-            Text("Bật ánh xạ game, chọn màn hình Android rồi nhấn F9 / Fn-F9 hoặc nút tâm ngắm để khóa chuột. Di chuột xoay camera; chuột trái cho nút bắn, chuột phải cho nút ngắm. Cách giữ hoặc bật/tắt ngắm tùy cài đặt của game. Escape mở khóa và nhả các nút, không gửi Quay lại vào game. Mất focus hoặc kết nối sẽ tự mở khóa. Kéo các mốc CAM, BẮN, NGẮM trong Sắp xếp để khớp bố cục game.")
+            Text("Enable game mapping, select the Android display, and press F9 / Fn-F9 or the crosshair button to capture the mouse. Move the mouse to look around, left-click to fire, and right-click to aim. Hold or toggle behavior depends on the game's settings. Escape releases the mouse and all buttons without sending Back to the game. Losing focus or disconnecting also releases the mouse. Drag the CAM, FIRE, and AIM markers in Arrange mode to match your game's layout.")
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             if model.display.state == .streaming {
-                Button("Kéo để sắp xếp phím trên màn hình", systemImage: "hand.draw") { model.editGameControls(true) }
+                Button("Arrange Controls on Screen", systemImage: "hand.draw") { model.editGameControls(true) }
                     .disabled(!profile.gameControls.enabled || model.isWorking)
             }
-            Text("Nhấp màn hình Android để nhận phím. F8 / Fn-F8 hoặc ⌘⇧G bật/tắt chế độ game trước khi gõ văn bản. Option-kéo chuột mô phỏng hai ngón đối xứng quanh tâm màn hình. Trackpad dùng vị trí ngón tuyệt đối; cử chỉ macOS có thể chiếm sự kiện.")
+            Text("Click the Android display to send keyboard input. Use F8 / Fn-F8 or ⌘⇧G to toggle game mode before typing text. Option-drag simulates two fingers mirrored around the center. The trackpad uses absolute finger positions; macOS gestures may intercept events.")
                 .font(.caption).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
         }.disabled(profile.displayMode == .nativeWindow || model.isWorking)
         if profile.displayMode == .nativeWindow {
-            Text("Chọn hiển thị Trong MandroidE để dùng ánh xạ phím và đa điểm của MandroidE, kể cả khi tách màn hình.")
+            Text("Select the Embedded in MandroidE display mode to use key mapping and multitouch, including in a detached display.")
                 .font(.caption).foregroundStyle(.secondary)
         }
     }
@@ -116,11 +116,11 @@ struct GameControlsOverlay: View {
                             .frame(width: cameraRadius * 2, height: cameraRadius * 2)
                             .position(position("camera", controls.fps.camera, in: rect)).allowsHitTesting(false)
                         marker("camera", label: "CAM", point: controls.fps.camera, rect: rect)
-                        marker("fire", label: "BẮN", point: controls.fps.fire, rect: rect)
-                        if controls.fps.aimEnabled { marker("aim", label: "NGẮM", point: controls.fps.aim, rect: rect) }
+                        marker("fire", label: "FIRE", point: controls.fps.fire, rect: rect)
+                        if controls.fps.aimEnabled { marker("aim", label: "AIM", point: controls.fps.aim, rect: rect) }
                     }
                     if model.isEditingGameControls {
-                        Text("Kéo WASD và các nút đến vị trí điều khiển trong game, rồi chọn Xong.")
+                        Text("Drag WASD and the buttons to match your game's controls, then select Done.")
                             .font(.caption).padding(12).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
                             .padding(12).allowsHitTesting(false)
                     }
