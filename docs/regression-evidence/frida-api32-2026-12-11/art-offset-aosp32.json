@@ -1,0 +1,1601 @@
+{
+  "type": "send",
+  "payload": {
+    "kind": "art-offset-evidence",
+    "api": "12",
+    "instrumentation": "0xb4000073ba8080f8",
+    "modulePath": "/apex/com.android.art/lib64/libart.so",
+    "instructions": [
+      {
+        "address": "0x53894c",
+        "text": "sub sp, sp, #0x70",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "sp",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "sp",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "112",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538950",
+        "text": "stp x29, x30, [sp, #0x10]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "fp",
+            "access": "r"
+          },
+          {
+            "type": "reg",
+            "value": "lr",
+            "access": "r"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "sp",
+              "disp": 16
+            },
+            "access": "rw"
+          }
+        ]
+      },
+      {
+        "address": "0x538954",
+        "text": "str x27, [sp, #0x20]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x27",
+            "access": "r"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "sp",
+              "disp": 32
+            },
+            "access": "rw"
+          }
+        ]
+      },
+      {
+        "address": "0x538958",
+        "text": "stp x26, x25, [sp, #0x30]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x26",
+            "access": "r"
+          },
+          {
+            "type": "reg",
+            "value": "x25",
+            "access": "r"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "sp",
+              "disp": 48
+            },
+            "access": "rw"
+          }
+        ]
+      },
+      {
+        "address": "0x53895c",
+        "text": "stp x24, x23, [sp, #0x40]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x24",
+            "access": "r"
+          },
+          {
+            "type": "reg",
+            "value": "x23",
+            "access": "r"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "sp",
+              "disp": 64
+            },
+            "access": "rw"
+          }
+        ]
+      },
+      {
+        "address": "0x538960",
+        "text": "stp x22, x21, [sp, #0x50]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x22",
+            "access": "r"
+          },
+          {
+            "type": "reg",
+            "value": "x21",
+            "access": "r"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "sp",
+              "disp": 80
+            },
+            "access": "rw"
+          }
+        ]
+      },
+      {
+        "address": "0x538964",
+        "text": "stp x20, x19, [sp, #0x60]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x20",
+            "access": "r"
+          },
+          {
+            "type": "reg",
+            "value": "x19",
+            "access": "r"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "sp",
+              "disp": 96
+            },
+            "access": "rw"
+          }
+        ]
+      },
+      {
+        "address": "0x538968",
+        "text": "add x29, sp, #0x10",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "fp",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "sp",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "16",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x53896c",
+        "text": "mrs x24, tpidr_el0",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x24",
+            "access": "w"
+          },
+          {
+            "type": "sys",
+            "value": 56962,
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538970",
+        "text": "ldr x8, [x24, #0x28]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x8",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x24",
+              "disp": 40
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538974",
+        "text": "mov x22, x0",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x22",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "x0",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538978",
+        "text": "str x8, [sp, #8]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x8",
+            "access": "r"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "sp",
+              "disp": 8
+            },
+            "access": "rw"
+          }
+        ]
+      },
+      {
+        "address": "0x53897c",
+        "text": "adrp x8, #0x7288818000",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x8",
+            "access": "w"
+          },
+          {
+            "type": "imm",
+            "value": "491916460032",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538980",
+        "text": "ldrb w8, [x8, #0x9d0]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x8",
+              "disp": 2512
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538984",
+        "text": "cbz w8, #0x7288338acc",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "491911350988",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538988",
+        "text": "mrs x8, tpidr_el0",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x8",
+            "access": "w"
+          },
+          {
+            "type": "sys",
+            "value": 56962,
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x53898c",
+        "text": "ldr x21, [x8, #0x38]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x21",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x8",
+              "disp": 56
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538990",
+        "text": "ldr x20, [x22, #0x120]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x20",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x22",
+              "disp": 288
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538994",
+        "text": "add x19, x20, #0x14",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x19",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "x20",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "20",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538998",
+        "text": "ldr w2, [x19]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w2",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x19",
+              "disp": 0
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x53899c",
+        "text": "tbnz w2, #0x1f, #0x7288338abc",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w2",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "31",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "491911350972",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389a0",
+        "text": "ldaxr w8, [x19]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x19",
+              "disp": 0
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389a4",
+        "text": "cmp w8, w2",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "w2",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389a8",
+        "text": "b.ne #0x72883389bc",
+        "operands": [
+          {
+            "type": "imm",
+            "value": "491911350716",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389ac",
+        "text": "add x8, x2, #1",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x8",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "x2",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "1",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389b0",
+        "text": "stxr w9, w8, [x19]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w9",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "r"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x19",
+              "disp": 0
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389b4",
+        "text": "cbnz w9, #0x7288338998",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w9",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "491911350680",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389b8",
+        "text": "b #0x72883389c4",
+        "operands": [
+          {
+            "type": "imm",
+            "value": "491911350724",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389bc",
+        "text": "clrex",
+        "operands": []
+      },
+      {
+        "address": "0x5389c0",
+        "text": "b #0x7288338998",
+        "operands": [
+          {
+            "type": "imm",
+            "value": "491911350680",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389c4",
+        "text": "cbz x21, #0x72883389e4",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x21",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "491911350756",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389c8",
+        "text": "ldrb w8, [x20, #0x10]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x20",
+              "disp": 16
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389cc",
+        "text": "cmp w8, #0x38",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "w"
+          },
+          {
+            "type": "imm",
+            "value": "56",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389d0",
+        "text": "b.eq #0x72883389e4",
+        "operands": [
+          {
+            "type": "imm",
+            "value": "491911350756",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389d4",
+        "text": "cmp w8, #0xe",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "w"
+          },
+          {
+            "type": "imm",
+            "value": "14",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389d8",
+        "text": "b.eq #0x7288338cb8",
+        "operands": [
+          {
+            "type": "imm",
+            "value": "491911351480",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389dc",
+        "text": "add x8, x21, w8, uxtw #3",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x8",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "x21",
+            "access": "r"
+          },
+          {
+            "type": "reg",
+            "value": "w8",
+            "shift": {
+              "type": "lsl",
+              "value": 3
+            },
+            "ext": "uxtw",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389e0",
+        "text": "str x20, [x8, #0x7a8]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x20",
+            "access": "r"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x8",
+              "disp": 1960
+            },
+            "access": "rw"
+          }
+        ]
+      },
+      {
+        "address": "0x5389e4",
+        "text": "ldr x8, [x22, #0x140]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x8",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x22",
+              "disp": 320
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389e8",
+        "text": "cbnz x8, #0x7288338b70",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x8",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "491911351152",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389ec",
+        "text": "ldrb w8, [x22, #0x150]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x22",
+              "disp": 336
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389f0",
+        "text": "cbnz w8, #0x7288338bc4",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "491911351236",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x5389f4",
+        "text": "mov w8, #1",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "w"
+          },
+          {
+            "type": "imm",
+            "value": "1",
+            "access": ""
+          }
+        ]
+      },
+      {
+        "address": "0x5389f8",
+        "text": "strb w8, [x22, #0x150]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "r"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x22",
+              "disp": 336
+            },
+            "access": "rw"
+          }
+        ]
+      },
+      {
+        "address": "0x5389fc",
+        "text": "cbz x21, #0x7288338a1c",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x21",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "491911350812",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a00",
+        "text": "ldrb w8, [x20, #0x10]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x20",
+              "disp": 16
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a04",
+        "text": "cmp w8, #0x38",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "w"
+          },
+          {
+            "type": "imm",
+            "value": "56",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a08",
+        "text": "b.eq #0x7288338a1c",
+        "operands": [
+          {
+            "type": "imm",
+            "value": "491911350812",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a0c",
+        "text": "cmp w8, #0xe",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "w"
+          },
+          {
+            "type": "imm",
+            "value": "14",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a10",
+        "text": "b.eq #0x7288338cd0",
+        "operands": [
+          {
+            "type": "imm",
+            "value": "491911351504",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a14",
+        "text": "add x8, x21, w8, uxtw #3",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x8",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "x21",
+            "access": "r"
+          },
+          {
+            "type": "reg",
+            "value": "w8",
+            "shift": {
+              "type": "lsl",
+              "value": 3
+            },
+            "ext": "uxtw",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a18",
+        "text": "str xzr, [x8, #0x7a8]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "xzr",
+            "access": "r"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x8",
+              "disp": 1960
+            },
+            "access": "rw"
+          }
+        ]
+      },
+      {
+        "address": "0x538a1c",
+        "text": "ldr w21, [x19]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w21",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x19",
+              "disp": 0
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a20",
+        "text": "subs w8, w21, #1",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "w21",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "1",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a24",
+        "text": "b.lt #0x7288338ad4",
+        "operands": [
+          {
+            "type": "imm",
+            "value": "491911350996",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a28",
+        "text": "ldaxr w9, [x19]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w9",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x19",
+              "disp": 0
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a2c",
+        "text": "cmp w9, w21",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w9",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "w21",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a30",
+        "text": "b.ne #0x7288338a50",
+        "operands": [
+          {
+            "type": "imm",
+            "value": "491911350864",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a34",
+        "text": "stlxr w9, w8, [x19]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w9",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "r"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x19",
+              "disp": 0
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a38",
+        "text": "cbnz w9, #0x7288338a54",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w9",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "491911350868",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a3c",
+        "text": "mov w9, #1",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w9",
+            "access": "w"
+          },
+          {
+            "type": "imm",
+            "value": "1",
+            "access": ""
+          }
+        ]
+      },
+      {
+        "address": "0x538a40",
+        "text": "cbnz w8, #0x7288338a48",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "491911350856",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a44",
+        "text": "cbnz w9, #0x7288338a5c",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w9",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "491911350876",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a48",
+        "text": "cbz w9, #0x7288338a1c",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w9",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "491911350812",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a4c",
+        "text": "b #0x7288338a8c",
+        "operands": [
+          {
+            "type": "imm",
+            "value": "491911350924",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a50",
+        "text": "clrex",
+        "operands": []
+      },
+      {
+        "address": "0x538a54",
+        "text": "mov w9, wzr",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w9",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "wzr",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a58",
+        "text": "b #0x7288338a40",
+        "operands": [
+          {
+            "type": "imm",
+            "value": "491911350848",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a5c",
+        "text": "add x8, x20, #0x1c",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x8",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "x20",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "28",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a60",
+        "text": "ldar w8, [x8]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x8",
+              "disp": 0
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a64",
+        "text": "cmp w8, #1",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w8",
+            "access": "w"
+          },
+          {
+            "type": "imm",
+            "value": "1",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a68",
+        "text": "b.lt #0x7288338a8c",
+        "operands": [
+          {
+            "type": "imm",
+            "value": "491911350924",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a6c",
+        "text": "mov w0, #0x62",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w0",
+            "access": "w"
+          },
+          {
+            "type": "imm",
+            "value": "98",
+            "access": ""
+          }
+        ]
+      },
+      {
+        "address": "0x538a70",
+        "text": "mov w2, #0x81",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w2",
+            "access": "w"
+          },
+          {
+            "type": "imm",
+            "value": "129",
+            "access": ""
+          }
+        ]
+      },
+      {
+        "address": "0x538a74",
+        "text": "mov w3, #0x7fffffff",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w3",
+            "access": "w"
+          },
+          {
+            "type": "imm",
+            "value": "2147483647",
+            "access": ""
+          }
+        ]
+      },
+      {
+        "address": "0x538a78",
+        "text": "mov x1, x19",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x1",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "x19",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a7c",
+        "text": "mov x4, xzr",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x4",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "xzr",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a80",
+        "text": "mov x5, xzr",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x5",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "xzr",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a84",
+        "text": "mov w6, wzr",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "w6",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "wzr",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a88",
+        "text": "bl #0x72885fb380",
+        "operands": [
+          {
+            "type": "imm",
+            "value": "491914244992",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a8c",
+        "text": "ldr x8, [x24, #0x28]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x8",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "x24",
+              "disp": 40
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a90",
+        "text": "ldr x9, [sp, #8]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x9",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "sp",
+              "disp": 8
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a94",
+        "text": "cmp x8, x9",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x8",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "x9",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a98",
+        "text": "b.ne #0x7288338ce8",
+        "operands": [
+          {
+            "type": "imm",
+            "value": "491911351528",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538a9c",
+        "text": "ldp x20, x19, [sp, #0x60]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x20",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "x19",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "sp",
+              "disp": 96
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538aa0",
+        "text": "ldp x22, x21, [sp, #0x50]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x22",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "x21",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "sp",
+              "disp": 80
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538aa4",
+        "text": "ldp x24, x23, [sp, #0x40]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x24",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "x23",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "sp",
+              "disp": 64
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538aa8",
+        "text": "ldp x26, x25, [sp, #0x30]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x26",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "x25",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "sp",
+              "disp": 48
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538aac",
+        "text": "ldr x27, [sp, #0x20]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "x27",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "sp",
+              "disp": 32
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538ab0",
+        "text": "ldp x29, x30, [sp, #0x10]",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "fp",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "lr",
+            "access": "w"
+          },
+          {
+            "type": "mem",
+            "value": {
+              "base": "sp",
+              "disp": 16
+            },
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538ab4",
+        "text": "add sp, sp, #0x70",
+        "operands": [
+          {
+            "type": "reg",
+            "value": "sp",
+            "access": "w"
+          },
+          {
+            "type": "reg",
+            "value": "sp",
+            "access": "r"
+          },
+          {
+            "type": "imm",
+            "value": "112",
+            "access": "r"
+          }
+        ]
+      },
+      {
+        "address": "0x538ab8",
+        "text": "ret",
+        "operands": []
+      }
+    ]
+  },
+  "expectedSDK": 32,
+  "verifiedOffset": 336
+}

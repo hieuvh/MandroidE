@@ -1,0 +1,41 @@
+{
+  "started": "2026-12-10T17:14:08.344078+00:00",
+  "client": "17.31.1",
+  "checks": [
+    {
+      "name": "client-server-version",
+      "passed": true,
+      "version": "17.31.1"
+    },
+    {
+      "name": "spawn",
+      "passed": true,
+      "pid": 4429,
+      "suspended": true
+    },
+    {
+      "name": "spawn-native-attach",
+      "passed": true,
+      "pid": 4429,
+      "arch": "arm64",
+      "javaGlobal": "undefined"
+    },
+    {
+      "name": "raw-api-java-bridge-detection",
+      "passed": true,
+      "rawJavaGlobal": "undefined"
+    }
+  ],
+  "agent": "agent-bundle.js",
+  "freshAttach": false,
+  "deoptimize": true,
+  "mainThread": true,
+  "api32Compatibility": true,
+  "api": "32",
+  "avd": "mandroide_bc138ae7aa4143f9a485e81f73f28c63",
+  "serial": "emulator-5582",
+  "endpoint": "127.0.0.1:51799",
+  "passed": false,
+  "error": "TransportError('the connection is closed')",
+  "finished": "2026-12-10T17:14:10.941514+00:00"
+}

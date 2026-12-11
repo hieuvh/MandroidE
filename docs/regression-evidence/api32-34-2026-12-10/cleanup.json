@@ -1,0 +1,116 @@
+{
+  "passed": true,
+  "adbDevicesAfter": 0,
+  "adbForwardsAfter": 0,
+  "allSixDataJourneysCompleted": true,
+  "caseCleanup": {
+    "aosp32": {
+      "successfulJourney": false,
+      "completedDataChecks": true,
+      "removedDisposableDisks": [
+        "avd",
+        ".staging",
+        "aosp32-regression.mandroidebackup"
+      ],
+      "retained": [
+        "logs",
+        "JSON",
+        "PNG",
+        "profiles",
+        "tool cache"
+      ]
+    },
+    "play32": {
+      "successfulJourney": false,
+      "completedDataChecks": true,
+      "removedDisposableDisks": [
+        "avd",
+        "magisk",
+        ".staging",
+        "play32-regression.mandroidebackup"
+      ],
+      "retained": [
+        "logs",
+        "JSON",
+        "PNG",
+        "profiles",
+        "tool cache"
+      ]
+    },
+    "aosp33": {
+      "successfulJourney": true,
+      "removedDisposableDisks": [
+        "avd",
+        ".staging",
+        "aosp33-regression.mandroidebackup"
+      ],
+      "retained": [
+        "logs",
+        "JSON",
+        "PNG",
+        "profiles",
+        "tool cache"
+      ]
+    },
+    "play33": {
+      "successfulJourney": true,
+      "removedDisposableDisks": [
+        "avd",
+        "magisk",
+        ".staging",
+        "play33-regression.mandroidebackup"
+      ],
+      "retained": [
+        "logs",
+        "JSON",
+        "PNG",
+        "profiles",
+        "tool cache"
+      ]
+    },
+    "aosp34": {
+      "successfulJourney": true,
+      "removedDisposableDisks": [
+        "avd",
+        ".staging",
+        "aosp34-regression.mandroidebackup"
+      ],
+      "retained": [
+        "logs",
+        "JSON",
+        "PNG",
+        "profiles",
+        "tool cache"
+      ]
+    },
+    "play34": {
+      "successfulJourney": true,
+      "removedDisposableDisks": [
+        "avd",
+        "magisk",
+        ".staging",
+        "play34-regression.mandroidebackup"
+      ],
+      "retained": [
+        "logs",
+        "JSON",
+        "PNG",
+        "profiles",
+        "tool cache"
+      ]
+    }
+  },
+  "additionalDisposableArtifactsRemoved": [
+    "ui-responsive/avd",
+    "runtime/sdk/system-images (six freshly installed test images)"
+  ],
+  "retained": [
+    "logs",
+    "JSON and PNG evidence",
+    "test profiles",
+    "runtime metadata and receipts",
+    "private SDK tools and licenses",
+    "tool cache"
+  ],
+  "originalLibraryChanged": false
+}

@@ -1,0 +1,17 @@
+{
+  "version": "0.10.4",
+  "build": "16",
+  "installedApp": "dist/MandroidE.app",
+  "backupApp": "dist/MandroidE-before-deoptimization-20261211.app",
+  "backupVersion": "0.10.3",
+  "backupBuild": "15",
+  "backupBinarySHA256": "00bf7c07da7a597d9993d7f1f7b08acbb8a334d4f6182332137dfe6dd50bdd24",
+  "binarySHA256": "52fd5d58b9627c2d60cd161b6f266eaac9c7e9a9acfb3dc924c3d846839bd248",
+  "resourceSHA256": "de7e086611e6ba6b8ac3e6a7a36def5a82d7fd13ed48418c3b2a88cbc2a99504",
+  "signatureVerifiedBeforeAndAfterRename": true,
+  "candidateRetained": true,
+  "recreatedAVD": false,
+  "userConfirmedTestAVDDeletion": true,
+  "completed": "2026-12-11T13:55:51.840124+00:00",
+  "passed": true
+}

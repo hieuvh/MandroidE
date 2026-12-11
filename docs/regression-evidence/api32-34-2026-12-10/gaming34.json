@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "androidAPI": 34,
+  "checks": [
+    "720x1280 at 320 DPI",
+    "1280x720 at 240 DPI",
+    "8 GB userdata",
+    "four simultaneous pointers and coordinates",
+    "WASD release preserves mouse contacts",
+    "POINTER_DOWN/POINTER_UP/final UP",
+    "stream stop releases held contacts",
+    "FPS camera + WASD + fire + aim",
+    "camera rebase preserves other held contacts"
+  ],
+  "physicalTrackpadTested": false,
+  "log": "probe.log"
+}

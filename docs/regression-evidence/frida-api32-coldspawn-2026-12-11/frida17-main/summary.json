@@ -1,0 +1,89 @@
+{
+  "started": "2026-12-10T18:56:37.932488+00:00",
+  "version": "17.31.1",
+  "writableSystem": false,
+  "spawnCycles": 5,
+  "attachCycles": 2,
+  "iterations": [
+    {
+      "case": "cold-01",
+      "passed": true,
+      "bootID": "7d1d428b-1ddd-4efb-9537-119b32bfa58f",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-02",
+      "passed": true,
+      "bootID": "307cec55-c79a-4653-93f4-bf7fb4887fbf",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-03",
+      "passed": true,
+      "bootID": "1a560dc8-30dc-4617-9306-044d1dc19eb3",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-04",
+      "passed": true,
+      "bootID": "7ce79581-b6d7-496a-a802-aea51030b1a0",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-05",
+      "passed": true,
+      "bootID": "a0a20a5c-a775-47e4-aaba-a8f42338c098",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-06",
+      "passed": true,
+      "bootID": "ce6e1c53-f27f-4cea-9dfd-7cdb76b01ed6",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-07",
+      "passed": false,
+      "bootID": "ed8de737-d585-4a94-80a6-a5b8384c990c",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": false,
+      "nativeCrashes": [
+        "12-11 02:01:14.538  4763  4763 F libc    : Fatal signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x6ec28d7880 in tid 4763 (oide.fridaprobe), pid 4763 (oide.fridaprobe)"
+      ],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    }
+  ],
+  "passed": false
+}

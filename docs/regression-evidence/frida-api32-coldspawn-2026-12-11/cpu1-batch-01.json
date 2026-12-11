@@ -1,0 +1,15 @@
+[
+  {
+    "case": "cpu1-cold01",
+    "writableSystem": false,
+    "spawnCycles": 12,
+    "selinux": "Enforcing",
+    "userdataMarker": "preserved",
+    "bootID": "9adb9956-8004-44a4-b9bc-42979fd312d6",
+    "fixturePassed": false,
+    "nativeCrashes": 6,
+    "passed": false,
+    "serverExit": 0,
+    "forwardsAfter": ""
+  }
+]

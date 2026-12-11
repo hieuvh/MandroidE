@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "passed": true,
+  "environment": {
+    "architecture": "arm64",
+    "macOS": "27.2.1",
+    "separatePhysicalMac": false,
+    "newIsolatedAVDs": true,
+    "copiedUserdata": false
+  },
+  "matrix": [
+    {
+      "name": "aosp35",
+      "api": 35,
+      "flavor": "default",
+      "passed": true,
+      "journeyChecks": 17,
+      "evidence": "aosp35-journey.json",
+      "captureEvidence": "aosp35-capture.json",
+      "fridaEvidence": "aosp35-frida.json"
+    },
+    {
+      "name": "play31",
+      "api": 31,
+      "flavor": "google_apis_playstore",
+      "passed": true,
+      "journeyChecks": 17,
+      "evidence": "play31-journey.json",
+      "captureEvidence": "play31-capture.json",
+      "fridaEvidence": "play31-frida.json"
+    },
+    {
+      "name": "play35",
+      "api": 35,
+      "flavor": "google_apis_playstore",
+      "passed": true,
+      "journeyChecks": 17,
+      "evidence": "play35-journey.json",
+      "captureEvidence": "play35-capture.json",
+      "fridaEvidence": "play35-frida.json"
+    }
+  ],
+  "unitTests": {
+    "core": 130,
+    "feature": 8,
+    "total": 138,
+    "passed": true
+  },
+  "fixes": 5,
+  "dataPreservation": "preservation.json",
+  "parallelBoots": "parallel-boots.json",
+  "gaming": "gaming.json",
+  "build": "build-and-tests.json",
+  "limitations": [
+    "API 32–34 not tested end-to-end",
+    "Intel, physical trackpad, audio and FPS/latency not verified",
+    "Full Light Mode and accessibility audit pending",
+    "Local ad-hoc build; not notarized"
+  ],
+  "cleanup": "cleanup.json"
+}

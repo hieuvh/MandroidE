@@ -1,0 +1,71 @@
+{
+  "fridaVersion": "17.31.1",
+  "bridgeVersion": "7.1.0",
+  "api": 32,
+  "architecture": "arm64",
+  "groups": [
+    {
+      "name": "writable-normal",
+      "writableSystem": true,
+      "deoptimizationStress": false,
+      "coldBoots": 5,
+      "spawns": 25,
+      "reattaches": 10,
+      "javaCallbacks": 105,
+      "nativeCrashes": 0,
+      "passed": true
+    },
+    {
+      "name": "writable-stress",
+      "writableSystem": true,
+      "deoptimizationStress": true,
+      "coldBoots": 5,
+      "spawns": 25,
+      "reattaches": 10,
+      "javaCallbacks": 105,
+      "nativeCrashes": 0,
+      "passed": true
+    },
+    {
+      "name": "stock-normal",
+      "writableSystem": false,
+      "deoptimizationStress": false,
+      "coldBoots": 5,
+      "spawns": 25,
+      "reattaches": 10,
+      "javaCallbacks": 105,
+      "nativeCrashes": 0,
+      "passed": true
+    },
+    {
+      "name": "stock-stress",
+      "writableSystem": false,
+      "deoptimizationStress": true,
+      "coldBoots": 5,
+      "spawns": 25,
+      "reattaches": 10,
+      "javaCallbacks": 105,
+      "nativeCrashes": 0,
+      "passed": true
+    }
+  ],
+  "coldBoots": 20,
+  "spawns": 100,
+  "reattaches": 40,
+  "javaCallbacks": 420,
+  "inputSHA256": {
+    "agent": "8e4b554c4082409eacc4e336bcafca3b5d8a2af3ae43ecafc706882faa2cbe82",
+    "apk": "4b4ae4e4cd8b9a0a40d702808a88f05cfbeb32d7ee1ca1d005ba9ad94393ea4c",
+    "compatibility": "de7e086611e6ba6b8ac3e6a7a36def5a82d7fd13ed48418c3b2a88cbc2a99504"
+  },
+  "uniqueBootIDs": 20,
+  "nativeCrashes": 0,
+  "passed": true,
+  "scope": "Primary Frida 17 cold-boot matrix only",
+  "releaseAcceptance": "local-update-completed",
+  "uiStatus": "partial",
+  "originalLibraryPreserved": true,
+  "privateAVDRetention": "deleted-by-user; intentionally not restored",
+  "userConfirmedTestAVDDeletion": true,
+  "uiLimitation": "Version controls and copy notices verified; server/VM end-to-end flow not rerun through UI."
+}

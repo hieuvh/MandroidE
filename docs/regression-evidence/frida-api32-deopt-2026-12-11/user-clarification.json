@@ -1,0 +1,7 @@
+{
+  "deviceID": "3BC4A795-F61D-484D-B24E-69754A98B831",
+  "manualDeletionConfirmed": true,
+  "confirmation": "User explicitly confirmed they deleted the disposable AVD.",
+  "nativeMatrixCompletedBeforeDeletion": true,
+  "recreateAVD": false
+}

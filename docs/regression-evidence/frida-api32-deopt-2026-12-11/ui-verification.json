@@ -1,0 +1,31 @@
+{
+  "candidateVersion": "0.10.4",
+  "candidateBuild": 16,
+  "separateBundleID": "app.mandroide.frida17-verification",
+  "sameExecutableAfterRemovingSignature": true,
+  "unsignedExecutableSHA256": "3088458c64e9f2aec921f2583519f4d4235e97b72f903ab46fa0cd6882cf1305",
+  "sameResourceAsCandidate": true,
+  "startupCanaryProfilePreserved": true,
+  "startupCanaryFilePreserved": true,
+  "versionButtonsObserved": [
+    "17.31.1",
+    "16.7.19",
+    "17.31.1"
+  ],
+  "copySuccessNoticeObservedForBothVersions": true,
+  "clipboardContentsInspected": false,
+  "nativeServerUIFlowTested": false,
+  "controlsPassed": true,
+  "overallUIStatus": "partial",
+  "firstUIAttempt": {
+    "result": "unexpected-empty-library",
+    "privateAVDMissing": true,
+    "originalLibraryAffected": false,
+    "cause": "user-confirmed-manual-deletion",
+    "localSnapshotsAvailable": false,
+    "clarificationRequested": true,
+    "userConfirmedDeletion": true,
+    "clarificationResolved": true,
+    "expectedAfterClarification": true
+  }
+}

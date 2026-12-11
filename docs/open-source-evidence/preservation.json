@@ -1,0 +1,26 @@
+{
+  "scanner": {
+    "beforeFiles": 958,
+    "afterFiles": 958,
+    "modifiedFiles": 0,
+    "missingFiles": 0,
+    "addedFiles": 0,
+    "passed": true
+  },
+  "userLibrary": {
+    "beforeFiles": 542,
+    "afterFiles": 542,
+    "modifiedFiles": 0,
+    "missingFiles": 0,
+    "addedFiles": 0,
+    "passed": true
+  },
+  "installedApp": {
+    "beforeFiles": 7,
+    "afterFiles": 7,
+    "modifiedFiles": 0,
+    "missingFiles": 0,
+    "addedFiles": 0,
+    "passed": true
+  }
+}

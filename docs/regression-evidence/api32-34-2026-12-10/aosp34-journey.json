@@ -1,0 +1,92 @@
+{
+  "api" : 34,
+  "checks" : [
+    {
+      "evidence" : "API 34, default, root=true",
+      "name" : "boot-root",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "UID 0 → 2000 → 0",
+      "name" : "aosp-root-unroot",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "package:\/data\/app\/~~bFdVbGe5u6L1uQw9ZBfKxg==\/app.mandroide.displayprobe-n2W1Ao35jDuDP9_p2rnXVA==\/base.apk",
+      "name" : "apk-install",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "720x1280; frames=2",
+      "name" : "video",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Đã tắt FLAG_SECURE · Chỉ trong phiên máy ảo này",
+      "name" : "capture-policy",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Xin chào Android · regression ab71ec82-4634-4dfa-ab35-cb7c21281a10 🧪",
+      "name" : "clipboard-to-android",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Sao chép từ Android · ab71ec82-4634-4dfa-ab35-cb7c21281a10",
+      "name" : "clipboard-from-android",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Selected text removed; transport returned the same Unicode value",
+      "name" : "clipboard-cut",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "secure-display.png; fixture has FLAG_SECURE; fixture pixels verified",
+      "name" : "secure-screenshot",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Marker visible from normal ADB; Enforcing",
+      "name" : "system-write",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Marker retained and repeated activation succeeded",
+      "name" : "system-reboot-idempotent",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Client\/server 17.31.1, writable \/system, fixture-only hooks",
+      "name" : "frida-java-spawn-attach-detach",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "stopped",
+      "name" : "frida-stop",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Stock system hides the overlay marker",
+      "name" : "system-disabled",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Clone booted after deleting only the disposable source; root, userdata and \/system retained",
+      "name" : "backup-clone-independent",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "New UUID boots with correct userdata, root and overlay",
+      "name" : "restore-new",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Target UUID retained and changed userdata reverted",
+      "name" : "restore-replace",
+      "passed" : "true"
+    }
+  ],
+  "flavor" : "default",
+  "passed" : true
+}

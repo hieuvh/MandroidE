@@ -1,0 +1,23 @@
+{
+  "started": "2026-12-11T12:52:15.907435+00:00",
+  "version": "17.31.1",
+  "writableSystem": true,
+  "spawnCycles": 10,
+  "attachCycles": 2,
+  "iterations": [
+    {
+      "case": "cold-01",
+      "passed": false,
+      "bootID": "3397d9f7-256a-41ff-b945-dd01821498b9",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": false,
+      "nativeCrashes": [
+        "12-11 19:52:36.240  2916  2916 F libc    : Fatal signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x6d946d7880 in tid 2916 (oide.fridaprobe), pid 2916 (oide.fridaprobe)"
+      ],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    }
+  ],
+  "passed": false
+}

@@ -1,0 +1,142 @@
+{
+  "started": "2026-12-10T19:07:45.305361+00:00",
+  "version": "16.7.19",
+  "writableSystem": false,
+  "spawnCycles": 5,
+  "attachCycles": 2,
+  "iterations": [
+    {
+      "case": "cold-01",
+      "passed": true,
+      "bootID": "edbe9c68-3d46-49b9-9b03-138c61f7c6a1",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-02",
+      "passed": true,
+      "bootID": "c79a34c4-a290-41b8-bfb5-dcef645b3606",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-03",
+      "passed": true,
+      "bootID": "c6c36bda-aa33-4773-a868-8d8faf2cea48",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-04",
+      "passed": true,
+      "bootID": "c96ed157-fd77-4785-b922-3279aa5904f8",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-05",
+      "passed": true,
+      "bootID": "92010843-c5b4-4aa2-a267-1811105ea97e",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-06",
+      "passed": true,
+      "bootID": "c444e678-c00e-48c7-a38a-0bb5a41133bc",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-07",
+      "passed": true,
+      "bootID": "827386a0-503d-45c1-9c79-e02ea957d3fd",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-08",
+      "passed": true,
+      "bootID": "27063489-8baa-4164-95b5-364960791784",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-09",
+      "passed": true,
+      "bootID": "0827d334-eea6-4d9b-ae08-47cb7d2c189a",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-10",
+      "passed": true,
+      "bootID": "580fb9e9-7de9-49f8-a9e8-a16690290d19",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-11",
+      "passed": true,
+      "bootID": "3a72bdfd-44f2-4e49-9a95-8f0b12ec37b6",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-12",
+      "passed": true,
+      "bootID": "46c80f91-bfad-41be-9bae-c5ee3c5600dc",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    }
+  ],
+  "passed": true
+}

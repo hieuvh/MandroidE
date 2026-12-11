@@ -1,0 +1,60 @@
+{
+  "started": "2026-12-10T19:16:11.134826+00:00",
+  "version": "16.7.19",
+  "writableSystem": true,
+  "spawnCycles": 5,
+  "attachCycles": 2,
+  "iterations": [
+    {
+      "case": "cold-01",
+      "passed": true,
+      "bootID": "2309bc2b-a41f-406a-ac1e-f7de031d8f7c",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-02",
+      "passed": true,
+      "bootID": "e13a0003-308d-44b8-9c71-8b0299ff1f71",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-03",
+      "passed": true,
+      "bootID": "30684eb2-d7fe-44d1-9377-e41bdf3b39b5",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-04",
+      "passed": true,
+      "bootID": "2934942e-26fa-4e5c-9b1e-095c20ae521f",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-05",
+      "passed": false,
+      "error": "RuntimeError('Disposable server did not become ready')",
+      "serverExit": 1
+    }
+  ],
+  "passed": false
+}

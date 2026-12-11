@@ -1,0 +1,22 @@
+{
+  "fixture": {
+    "source": ".research/frida-smoke/probe.apk",
+    "sha256": "5fd3c0952b005430c217ffa3502fcc41e977f18067a3d2a7a468db56c50fd920"
+  },
+  "agent": {
+    "source": ".research/frida-smoke/agent-legacy.js",
+    "sha256": "308e74d11a992c6f4279c36af5c12fe0ad54c07511d5c0086f1cf107d43465c4"
+  },
+  "shim": {
+    "source": "Sources/MandroidE/Resources/Frida/api32-compat.js",
+    "sha256": "9459d4be15728dd9af35e5292754fe58c4a5b5d3ae0f0516065452f47c5e19e2"
+  },
+  "client-driver": {
+    "source": "scripts/test-frida-android12.py",
+    "sha256": "e43875d35ecfbc8cbd26b9933c83e78e1de2f2bbf0282e5e3cf142cbadac1338"
+  },
+  "cold-driver": {
+    "source": "scripts/test-frida-cold-start.py",
+    "sha256": "1fd3bbf5adbf9198794a2d0ebb0d9c352095c56df23c71c3ad91af99391e6b21"
+  }
+}

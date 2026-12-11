@@ -1,0 +1,82 @@
+{
+  "completed": true,
+  "allPassed": false,
+  "configurations": [
+    {
+      "case": "aosp32",
+      "api": 32,
+      "flavor": "aosp",
+      "journeyPassed": false,
+      "checks": 17,
+      "failedChecks": [
+        "frida-java-spawn-attach-detach"
+      ],
+      "capturePixelsPassed": true,
+      "captureRetestedAfterFix": false
+    },
+    {
+      "case": "play32",
+      "api": 32,
+      "flavor": "googlePlay",
+      "journeyPassed": false,
+      "checks": 17,
+      "failedChecks": [
+        "frida-java-spawn-attach-detach"
+      ],
+      "capturePixelsPassed": true,
+      "captureRetestedAfterFix": false
+    },
+    {
+      "case": "aosp33",
+      "api": 33,
+      "flavor": "aosp",
+      "journeyPassed": true,
+      "checks": 17,
+      "failedChecks": [],
+      "capturePixelsPassed": true,
+      "captureRetestedAfterFix": true
+    },
+    {
+      "case": "play33",
+      "api": 33,
+      "flavor": "googlePlay",
+      "journeyPassed": true,
+      "checks": 17,
+      "failedChecks": [],
+      "capturePixelsPassed": true,
+      "captureRetestedAfterFix": false
+    },
+    {
+      "case": "aosp34",
+      "api": 34,
+      "flavor": "aosp",
+      "journeyPassed": true,
+      "checks": 17,
+      "failedChecks": [],
+      "capturePixelsPassed": true,
+      "captureRetestedAfterFix": false
+    },
+    {
+      "case": "play34",
+      "api": 34,
+      "flavor": "googlePlay",
+      "journeyPassed": true,
+      "checks": 17,
+      "failedChecks": [],
+      "capturePixelsPassed": true,
+      "captureRetestedAfterFix": false
+    }
+  ],
+  "fullyPassingConfigurations": 4,
+  "gameAPIsPassed": [
+    32,
+    33,
+    34
+  ],
+  "swiftTests": {
+    "core": 134,
+    "feature": 8,
+    "total": 142,
+    "passed": true
+  }
+}

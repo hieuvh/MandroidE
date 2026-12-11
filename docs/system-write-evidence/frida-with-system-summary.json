@@ -1,0 +1,54 @@
+{
+  "started": "2026-12-09T02:33:53.300950+00:00",
+  "appVersion": "0.6.1",
+  "deviceID": "A9479DEC-24B3-4A88-B397-933E56AB791F",
+  "serial": "emulator-5582",
+  "fridaEndpoint": "127.0.0.1:64123",
+  "serverVersion": "16.7.19",
+  "passed": true,
+  "checks": [
+    {
+      "name": "system-create-read-before-frida",
+      "passed": true
+    },
+    {
+      "name": "frida-reattach",
+      "passed": true,
+      "evidence": "frida-with-system-reattach.json",
+      "checkCount": 14
+    },
+    {
+      "name": "frida-fresh-attach",
+      "passed": true,
+      "evidence": "frida-with-system-fresh-attach.json",
+      "checkCount": 8
+    },
+    {
+      "name": "system-still-writable-after-frida",
+      "passed": true
+    }
+  ],
+  "profile": {
+    "id": "A9479DEC-24B3-4A88-B397-933E56AB791F",
+    "name": "Android 12 Google Play \u00b7 API 31",
+    "androidVersion": 31,
+    "imageFlavor": "google_apis_playstore",
+    "writableSystem": true,
+    "magiskEnabled": true
+  },
+  "avd": "mandroide_a9479dec24b34a88b397933e56ab791f",
+  "earlyMountBootID": "33e23f16-a91b-4712-a3b4-b85bb92f7e17",
+  "mountBefore": "mandroide-system-rw /system overlay rw,seclabel,relatime,lowerdir=/system,upperdir=/dev/mandroide-system-rw/upper,workdir=/dev/mandroide-system-rw/work 0 0",
+  "mountAfter-reattach": "mandroide-system-rw /system overlay rw,seclabel,relatime,lowerdir=/system,upperdir=/dev/mandroide-system-rw/upper,workdir=/dev/mandroide-system-rw/work 0 0",
+  "mountAfter-fresh-attach": "mandroide-system-rw /system overlay rw,seclabel,relatime,lowerdir=/system,upperdir=/dev/mandroide-system-rw/upper,workdir=/dev/mandroide-system-rw/work 0 0",
+  "profileAfter": {
+    "id": "A9479DEC-24B3-4A88-B397-933E56AB791F",
+    "name": "Android 12 Google Play \u00b7 API 31",
+    "androidVersion": 31,
+    "imageFlavor": "google_apis_playstore",
+    "writableSystem": true,
+    "magiskEnabled": true
+  },
+  "probeRemoved": true,
+  "finished": "2026-12-09T02:34:11.648448+00:00"
+}

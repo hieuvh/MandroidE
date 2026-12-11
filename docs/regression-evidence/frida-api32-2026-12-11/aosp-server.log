@@ -1,0 +1,12 @@
+BOOTED emulator-5580 Magisk: false
+FRIDA_READY emulator-5580 65509 UID0 true
+[00:02:10] accel:
+0
+Hypervisor.Framework OS X Version 27.2
+accel
+[00:02:10] Khởi động Regression Frida32 aosp32 · emulator-5580 · 2048 MB RAM
+[00:02:25] 
+[00:02:26] Đã xác minh ADB UID 0 (root).
+[00:02:26] Android đã sẵn sàng. Root ADB: bật.
+[00:02:28] frida-server 17.31.1 · UID 0 · 127.0.0.1:65509. Client phải cùng phiên bản.
+

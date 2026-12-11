@@ -1,0 +1,9 @@
+{
+  "ownedTestAppStopped": true,
+  "ownedEmulatorProcesses": 0,
+  "ownedSerialForwards": 0,
+  "disposableAVDRetained": true,
+  "disposableUserdataRetained": true,
+  "sdkRetained": true,
+  "originalLibraryNotLaunchedByTask": true
+}

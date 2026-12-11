@@ -1,0 +1,32 @@
+uid=0(root) gid=0(root) groups=0(root) context=u:r:magisk:s0
+26.4:MAGISK:R
+key=bootloop|value=0
+6fab6000-6faf7000 rw-p 00000000 00:00 0                                  [anon:dalvik-/apex/com.android.art/javalib/boot-core-libart.art]
+6ff6b000-6ff79000 r--p 00000000 07:68 57                                 /apex/com.android.art/javalib/arm64/boot-core-libart.oat
+6ff79000-6ffc4000 r-xp 0000e000 07:68 57                                 /apex/com.android.art/javalib/arm64/boot-core-libart.oat
+6ffc5000-6ffc7000 rw-p 00000000 07:68 58                                 /apex/com.android.art/javalib/arm64/boot-core-libart.vdex
+6ffc7000-6ffc8000 r--p 00059000 07:68 57                                 /apex/com.android.art/javalib/arm64/boot-core-libart.oat
+6ffc8000-6ffc9000 rw-p 0005a000 07:68 57                                 /apex/com.android.art/javalib/arm64/boot-core-libart.oat
+7775000000-77750ce000 r--p 00000000 07:68 105                            /apex/com.android.art/lib64/libart-compiler.so
+7775200000-777551e000 r-xp 00200000 07:68 105                            /apex/com.android.art/lib64/libart-compiler.so
+7775600000-7775617000 r--p 00600000 07:68 105                            /apex/com.android.art/lib64/libart-compiler.so
+7775816000-7775817000 rw-p 00616000 07:68 105                            /apex/com.android.art/lib64/libart-compiler.so
+7785000000-778516b000 r--p 00000000 07:68 108                            /apex/com.android.art/lib64/libart.so
+7785200000-77857fe000 r-xp 00200000 07:68 108                            /apex/com.android.art/lib64/libart.so
+7785800000-7785813000 r--p 00800000 07:68 108                            /apex/com.android.art/lib64/libart.so
+7785a12000-7785a16000 rw-p 00812000 07:68 108                            /apex/com.android.art/lib64/libart.so
+7785b3c000-7785bc3000 r--p 00000000 07:68 66                             /apex/com.android.art/javalib/core-libart.jar
+7a352f3000-7a352f7000 r--p 00000000 fe:00 1596                           /system/lib64/libartpalette-system.so
+7a352f7000-7a352fb000 r-xp 00004000 fe:00 1596                           /system/lib64/libartpalette-system.so
+7a352fb000-7a352fc000 r--p 00008000 fe:00 1596                           /system/lib64/libartpalette-system.so
+7a352fc000-7a352fd000 rw-p 00008000 fe:00 1596                           /system/lib64/libartpalette-system.so
+7a355c3000-7a355de000 r--p 00000000 07:68 109                            /apex/com.android.art/lib64/libartbase.so
+7a355de000-7a355fc000 r-xp 0001b000 07:68 109                            /apex/com.android.art/lib64/libartbase.so
+7a355fc000-7a355fe000 r--p 00039000 07:68 109                            /apex/com.android.art/lib64/libartbase.so
+7a355fe000-7a355ff000 rw-p 0003a000 07:68 109                            /apex/com.android.art/lib64/libartbase.so
+7a357e5000-7a357e7000 r--p 00000000 07:68 110                            /apex/com.android.art/lib64/libartpalette.so
+7a357e7000-7a357e8000 r-xp 00002000 07:68 110                            /apex/com.android.art/lib64/libartpalette.so
+7a357e8000-7a357e9000 r--p 00003000 07:68 110                            /apex/com.android.art/lib64/libartpalette.so
+7a357e9000-7a357ea000 rw-p 00003000 07:68 110                            /apex/com.android.art/lib64/libartpalette.so
+7a35aab000-7a35aac000 r--s 00086000 07:68 66                             /apex/com.android.art/javalib/core-libart.jar
+7a36e3d000-7a36e3e000 r--p 00014000 07:68 56                             /apex/com.android.art/javalib/arm64/boot-core-libart.art

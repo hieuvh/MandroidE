@@ -1,0 +1,17 @@
+name: Đề xuất cải tiến
+description: Mô tả nhu cầu và hành vi mong muốn.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Vấn đề cần giải quyết
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Hành vi đề xuất
+      description: Mô tả luồng sử dụng, tác động đến dữ liệu và lựa chọn thay thế nếu có.
+    validations:
+      required: true

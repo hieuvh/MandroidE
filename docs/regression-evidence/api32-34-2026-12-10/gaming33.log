@@ -1,0 +1,33 @@
+GAMING_BOOT portrait
+GUEST_HARDWARE Physical size: 720x1280
+Physical density: 320
+Filesystem       1K-blocks   Used Available Use% Mounted on
+/dev/block/dm-31   8107484 185608   7921876   3% /storage/emulated/0/Android/obb
+
+TOUCH_CHECK 4 events 5
+TOUCH_CHECK 2 events 8
+TOUCH_CHECK 0 events 10
+TOUCH_CHECK 4 events 16
+TOUCH_CHECK 4 events 35
+TOUCH_CHECK 0 events 39
+FPS_CHECK camera+WASD+fire+aim rebasing 19
+TOUCH_CHECK 3 events 42
+TOUCH_CHECK 0 events 45
+TOUCH_PROOF maximum 4 active 0 events 45
+GAMING_BOOT landscape
+GUEST_HARDWARE Physical size: 1280x720
+Physical density: 240
+Filesystem       1K-blocks   Used Available Use% Mounted on
+/dev/block/dm-31   8107484 188060   7919424   3% /storage/emulated/0/Android/obb
+
+TOUCH_CHECK 4 events 5
+TOUCH_CHECK 2 events 8
+TOUCH_CHECK 0 events 10
+TOUCH_CHECK 4 events 16
+TOUCH_CHECK 4 events 35
+TOUCH_CHECK 0 events 39
+FPS_CHECK camera+WASD+fire+aim rebasing 19
+TOUCH_CHECK 3 events 42
+TOUCH_CHECK 0 events 45
+TOUCH_PROOF maximum 4 active 0 events 45
+GAMING_SMOKE_PASSED

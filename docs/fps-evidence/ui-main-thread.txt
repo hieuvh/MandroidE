@@ -1,0 +1,70 @@
+Analysis of sampling MandroidE (pid 67100) every 1 millisecond
+Process:         MandroidE [67100]
+Path:            /Users/USER/*/MandroidE-next.app/Contents/MacOS/MandroidE
+Load Address:    0x100c20000
+Identifier:      app.mandroide.desktop
+Version:         0.10.0 (12)
+Code Type:       ARM64
+Platform:        macOS
+Parent Process:  launchd [1]
+Target Type:     live task
+
+Date/Time:       2026-12-09 22:37:52.058 +0700
+Launch Time:     2026-12-09 22:35:24.182 +0700
+OS Version:      macOS 27.2.1 (26B131)
+Report Version:  7
+Analysis Tool:   /usr/bin/sample
+
+Physical footprint:         96.3M
+Physical footprint (peak):  108.0M
+Idle exit:                  untracked
+----
+
+Call graph:
+    1221 Thread_37709895   DispatchQueue_1: com.apple.main-thread  (serial)
+    + 1221 start  (in dyld) + 6652  [0x19cdd8d7c]
+    +   1221 main  (in MandroidE) + 64  [0x100cb3470]  MandroidEApp.swift:0
+    +     1221 static App.main()  (in SwiftUI) + 224  [0x1b75cac54]
+    +       1221 runApp<A>(_:)  (in SwiftUI) + 108  [0x1b72f34d0]
+    +         1221 specialized runApp(_:)  (in SwiftUI) + 140  [0x1b6ecc404]
+    +           1221 NSApplicationMain  (in AppKit) + 880  [0x1a6ce6cec]
+    +             1219 -[NSApplication run]  (in AppKit) + 396  [0x1a6d0e920]
+    +             ! 1219 -[NSApplication(NSEventRouting) nextEventMatchingMask:untilDate:inMode:dequeue:]  (in AppKit) + 344  [0x1a74b20e8]
+    +             !   1218 -[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:]  (in AppKit) + 832  [0x1a74b25f8]
+    +             !   : 1218 _DPSNextEvent  (in AppKit) + 576  [0x1a6d1b59c]
+    +             !   :   1218 _DPSBlockUntilNextEventMatchingListInMode  (in AppKit) + 292  [0x1a705c8c0]
+    +             !   :     1218 _BlockUntilNextEventMatchingListInMode  (in HIToolbox) + 48  [0x1ab9b1db8]
+    +             !   :       1218 ReceiveNextEventCommon  (in HIToolbox) + 492  [0x1ab82b96c]
+    +             !   :         1218 RunCurrentEventLoopInMode  (in HIToolbox) + 320  [0x1ab8285e0]
+    +             !   :           1218 _CFRunLoopRunSpecificWithOptions  (in CoreFoundation) + 536  [0x1a114ac10]
+    +             !   :             1216 __CFRunLoopRun  (in CoreFoundation) + 1172  [0x1a1070310]
+    +             !   :             | 1216 __CFRunLoopServiceMachPort  (in CoreFoundation) + 160  [0x1a1071ac8]
+    +             !   :             |   1216 mach_msg  (in libsystem_kernel.dylib) + 24  [0x19ce67fac]
+    +             !   :             |     1216 mach_msg_overwrite  (in libsystem_kernel.dylib) + 480  [0x19ce70a28]
+    +             !   :             |       1216 mach_msg2_internal  (in libsystem_kernel.dylib) + 76  [0x19ce7a8e0]
+    +             !   :             |         1216 mach_msg2_trap  (in libsystem_kernel.dylib) + 8  [0x19ce67c20]
+    +             !   :             1 __CFRunLoopRun  (in CoreFoundation) + 776  [0x1a1070184]
+    +             !   :             | 1 __CFRunLoopDoObservers  (in CoreFoundation) + 648  [0x1a1070b98]
+    +             !   :             |   1 __CFRUNLOOP_IS_CALLING_OUT_TO_AN_OBSERVER_CALLBACK_FUNCTION__  (in CoreFoundation) + 36  [0x1a1070ca0]
+    +             !   :             |     1 __38-[NSApplication setWindowsNeedUpdate:]_block_invoke_2  (in AppKit) + 60  [0x1a70b6a90]
+    +             !   :             |       1 -[NSApplication updateWindows]  (in AppKit) + 64  [0x1a6d20608]
+    +             !   :             |         1 -[NSApplication(NSWindowCache) _updateWindowsUsingCache]  (in AppKit) + 104  [0x1a6d206ac]
+    +             !   :             |           1 -[NSArray makeObjectsPerformSelector:]  (in CoreFoundation) + 212  [0x1a109a97c]
+    +             !   :             |             1 -[NSNotificationCenter postNotificationName:object:userInfo:]  (in Foundation) + 88  [0x19d4eb37c]
+    +             !   :             |               1 _CFXNotificationPost  (in CoreFoundation) + 580  [0x1a10322f0]
+    +             !   :             |                 1 CFXNotificationRegistrarFind  (in CoreFoundation) + 144  [0x1a11b594c]
+    +             !   :             |                   1 CFEqual  (in CoreFoundation) + 608  [0x1a0ff87e8]
+    +             !   :             |                     1 __CF_IS_OBJC  (in CoreFoundation) + 224  [0x1a114c340]
+    +             !   :             1 __CFRunLoopRun  (in CoreFoundation) + 832  [0x1a10701bc]
+    +             !   :               1 __CFRunLoopDoSources0  (in CoreFoundation) + 232  [0x1a10715ec]
+    +             !   :                 1 __CFRunLoopDoSource0  (in CoreFoundation) + 224  [0x1a10718b4]
+    +             !   :                   1 __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__  (in CoreFoundation) + 28  [0x1a1071920]
+    +             !   :                     1 UC::DriverCore::continueProcessing()  (in UpdateCycle) + 136  [0x1ac8ce630]
+    +             !   :                       1 modeScheduling  (in AppKit) + 968  [0x1a7226e4c]
+    +             !   :                         1 +[NSDisplayTiming(NSDisplayTimingCreation) displayTimingsForActiveScreens]  (in AppKit) + 60  [0x1a6e3e144]
+    +             !   :                           1 SLSGetActiveDisplayList  (in SkyLight) + 180  [0x19f14b2e8]
+    +             !   :                             1 get_display_id_list_conditional(CGSDisplaySystemState const*, int**, bool, bool (CGSDisplayState::*)() const)  (in SkyLight) + 284  [0x19efb7c8c]
+    +             !   :                               1 canonicalize_display_id_list(CGSDisplaySystemState const*, int*, unsigned long)  (in SkyLight) + 252  [0x19efb7df0]
+    +             !   1 -[NSApplication(NSEventRouting) _nextEventMatchingEventMask:untilDate:inMode:dequeue:]  (in AppKit) + 2208  [0x1a74b2b58]
+    +             !     1 _NSEventMarkCATransactionInputTime  (in AppKit) + 72  [0x1a6e40ba8]
+    +             !       1 SLEventGetIntegerValueField  (in SkyLight) + 0  [0x19f081530]

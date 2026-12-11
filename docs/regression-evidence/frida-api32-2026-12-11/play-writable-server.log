@@ -1,0 +1,30 @@
+BOOTED emulator-5580 Magisk: true
+SYSTEM_WRITE /system đã ghi được · OverlayFS riêng 512 MB · giữ thay đổi trong dữ liệu máy ảo.
+FRIDA_READY emulator-5586 54121 UID0 true
+[00:18:19] accel:
+0
+Hypervisor.Framework OS X Version 27.2
+accel
+[00:18:19] Khởi động Regression Frida32 play32 · emulator-5580 · 2048 MB RAM
+[00:18:30] Magisk 26.4 đã hoạt động. Chọn Xác minh root để cấp quyền su cho ADB shell.
+[00:18:31] Đã xác minh Google Play Store, Google Play Services và Google Services Framework.
+[00:18:31] Android đã sẵn sàng. Magisk su: cần xác minh UID 0.
+[00:18:31] Đang yêu cầu su cho ADB shell. Chọn Grant trong Magisk trên Android nếu được hỏi.
+[00:18:31] Đã xác minh Magisk qua ADB su: UID 0. Tiến trình adbd vẫn dùng UID 2000.
+[00:18:34] Đã tắt máy ảo.
+[00:18:34] accel:
+0
+Hypervisor.Framework OS X Version 27.2
+accel
+[00:18:34] Khởi động Regression Frida32 play32 · emulator-5586 · 2048 MB RAM
+[00:18:45] Magisk 26.4 đã hoạt động. Chọn Xác minh root để cấp quyền su cho ADB shell.
+[00:18:46] Đã xác minh Google Play Store, Google Play Services và Google Services Framework.
+[00:18:46] Android đã sẵn sàng. Magisk su: cần xác minh UID 0.
+[00:18:46] Đang yêu cầu su cho ADB shell. Chọn Grant trong Magisk trên Android nếu được hỏi.
+[00:18:46] Đã xác minh Magisk qua ADB su: UID 0. Tiến trình adbd vẫn dùng UID 2000.
+[00:18:46] Đang yêu cầu su cho ADB shell. Chọn Grant trong Magisk trên Android nếu được hỏi.
+[00:18:47] Đã xác minh Magisk qua ADB su: UID 0. Tiến trình adbd vẫn dùng UID 2000.
+[00:18:47] MANDROID_SYSTEM_OVERLAY_READY
+[00:18:47] /system đã ghi được · OverlayFS riêng 512 MB · giữ thay đổi trong dữ liệu máy ảo.
+[00:18:50] frida-server 17.31.1 · UID 0 · 127.0.0.1:54121. Client phải cùng phiên bản.
+

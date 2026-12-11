@@ -1,0 +1,65 @@
+{
+  "started": "2026-12-10T15:00:45.212591+00:00",
+  "client": "17.31.1",
+  "checks": [
+    {
+      "name": "client-server-version",
+      "passed": true,
+      "version": "17.31.1"
+    },
+    {
+      "name": "spawn",
+      "passed": true,
+      "pid": 3419,
+      "suspended": true
+    },
+    {
+      "name": "spawn-native-attach",
+      "passed": true,
+      "pid": 3419,
+      "arch": "arm64",
+      "javaGlobal": "undefined"
+    },
+    {
+      "name": "raw-api-java-bridge-detection",
+      "passed": true,
+      "rawJavaGlobal": "undefined"
+    },
+    {
+      "name": "spawn-java-hook",
+      "passed": true,
+      "pid": 3419,
+      "baseline": "original:control",
+      "kind": "java-hook",
+      "token": "spawn-c5f51abfcccd445a938d8b60c792b4d8",
+      "input": "spawn-c5f51abfcccd445a938d8b60c792b4d8:3",
+      "original": "original:spawn-c5f51abfcccd445a938d8b60c792b4d8:3",
+      "replacement": "hooked:spawn-c5f51abfcccd445a938d8b60c792b4d8:3",
+      "activityObservedReplacement": true,
+      "callbackCount": 3
+    },
+    {
+      "name": "spawn-detach-restores-java",
+      "passed": true,
+      "pid": 3419
+    },
+    {
+      "name": "attach-native-attach",
+      "passed": true,
+      "pid": 3419,
+      "arch": "arm64",
+      "javaGlobal": "undefined"
+    }
+  ],
+  "agent": "agent.js",
+  "freshAttach": false,
+  "deoptimize": false,
+  "mainThread": true,
+  "api": "32",
+  "avd": "mandroide_00cb5804a52a45648d90191925139446",
+  "serial": "emulator-5586",
+  "endpoint": "127.0.0.1:57530",
+  "passed": false,
+  "error": "AssertionError({'type': 'detached', 'reason': 'process-terminated', 'crash': 'Crash(pid=3419, process_name=\\'oide.fridaprobe\\', summary=\\'Bad access due to protection failure\\', report=\"*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***\\\\nBuild fingerprint: \\'google/sdk_gphone64_arm64/emulator64_arm64:12/SE1B.240122.005/11418786:user/release-keys\\'\\\\nRevision: \\'0\\'\\\\nABI: \\'arm64\\'\\\\nTimestamp: 2026-12-10 22:00:48.975316051+0700\\\\nProcess uptime: 0s\\\\nCmdline: app.mandroide.fridaprobe\\\\npid: 3419, tid: 3419, name: oide.fridaprobe  >>> app.mandroide.fridaprobe <<<\\\\nuid: 10151\\\\ntagged_addr_ctrl: 0000000000000001\\\\nsignal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x7ff4821ec0\\\\n    x0  0000006d52015bd8  x1  00000070058c0da0  x2  00000070058c0e20  x3  00000070058c0750\\\\n  ",
+  "finished": "2026-12-10T15:00:50.049302+00:00"
+}

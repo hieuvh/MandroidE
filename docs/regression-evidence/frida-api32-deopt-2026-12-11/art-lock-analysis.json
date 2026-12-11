@@ -1,0 +1,22 @@
+{
+  "api": 32,
+  "architecture": "arm64",
+  "fridaVersion": "17.31.1",
+  "bridgeVersion": "7.1.0",
+  "instrumentationSource": "https://android.googlesource.com/platform/art/+/android-12.1.0_r1/runtime/instrumentation.cc",
+  "threadListSource": "https://android.googlesource.com/platform/art/+/android-12.1.0_r1/runtime/thread_list.cc",
+  "bridgeSource": "https://raw.githubusercontent.com/frida-packages/frida-java-bridge/f9d1620947f926fa0f5c8ba2095666be74fb2e36/lib/android.js",
+  "findings": [
+    "ART UpdateStubs asserts exclusive ownership of mutator_lock before visiting classes and live thread stacks.",
+    "ART ThreadList SuspendAll waits for mutators and acquires that exclusive lock; ResumeAll releases it.",
+    "Bridge 7.1.0 requestDeoptimization uses withRunnableArtThread but its API >=30 branch calls native instrumentation without withAllArtThreadsSuspended.",
+    "Bridge already nests withAllArtThreadsSuspended inside withRunnableArtThread when enumerating ART class loaders.",
+    "The fix adopts that native suspension pair inside the original bridge callback, keeping VM access and thread transitions with the bridge."
+  ],
+  "sourceSHA256": {
+    "ART instrumentation": "3040a33fa55a6646289258d5b548ed616df6bc11b9b9afe1f1b8cdbff49860a2",
+    "ART thread list": "dc2de8609173263a2bc7f092bb8ca87f805cadf827ae30f801b9d884c166b690",
+    "Frida Java bridge": "119771f9c5b86254ece5ff7cb55e614154497f6d9fddde8240f9dafa37b0061e"
+  },
+  "bridgeCommit": "f9d1620947f926fa0f5c8ba2095666be74fb2e36"
+}

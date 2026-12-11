@@ -1,0 +1,15 @@
+Building for production...
+[Planning deferred tasks]
+[1 / 1]
+[4 / 8] MandroidCore
+[6 / 10] MandroidCore
+[15 / 20] MandroidEProbe-product
+[18 / 22] MandroidEProbe-product
+[20 / 22] MandroidEProbe-product
+[20 / 22] MandroidE-product
+[22 / 22] MandroidE-product
+[23 / 24] MandroidE-product
+[26 / 27] MandroidEProbe-product
+Build complete! (14,31 secs)
+<workspace>/dist/MandroidE-coldspawn-candidate.app: replacing existing signature
+Ứng dụng đã tạo: <workspace>/dist/MandroidE-coldspawn-candidate.app

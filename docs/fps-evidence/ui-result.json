@@ -1,0 +1,9 @@
+{
+  "F9LocksCursor": true,
+  "escapeUnlocksWithoutAndroidBack": true,
+  "nativeFireButtonReceived": true,
+  "mainThreadResponsiveAfterAutomationTimeout": true,
+  "physicalMouseTested": false,
+  "relativeMotionViaSyntheticDragVerified": false,
+  "remainingUIAutomation": "Tool timed out before repeat-lock/focus-loss check; app sample shows normal event loop."
+}

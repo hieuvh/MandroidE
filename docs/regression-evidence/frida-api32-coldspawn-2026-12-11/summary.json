@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-11",
+  "scope": "Google Play API 32 ARM64 r4; Frida 16.7.19; built-in Java; Magisk core 26.4; emulator 37.3.10",
+  "baseline": {
+    "boots": 12,
+    "bootsWithNativeCrashes": 5,
+    "nativeCrashes": 8,
+    "spawns": 78
+  },
+  "verifiedMatrix": {
+    "stock": {
+      "coldBoots": 12,
+      "spawns": 60,
+      "hookSessions": 84,
+      "javaCallbacks": 252,
+      "nativeCrashes": 0
+    },
+    "writable": {
+      "coldBoots": 6,
+      "spawns": 30,
+      "hookSessions": 42,
+      "javaCallbacks": 126,
+      "nativeCrashes": 0
+    }
+  },
+  "allMeasuredBootIDsUnique": true,
+  "swiftTests": {
+    "core": 141,
+    "features": 14,
+    "passed": 155
+  },
+  "pythonRegressionTestsPassed": 3,
+  "ui": {
+    "passed": true,
+    "spawnCycles": 3,
+    "attachCycles": 2,
+    "hookSessions": 5,
+    "javaCallbacks": 15,
+    "nativeCrashes": 0
+  },
+  "preservation": {
+    "baselineFiles": 542,
+    "finalFiles": 542,
+    "unchangedFiles": 542,
+    "modifiedFiles": 0,
+    "missingFiles": 0,
+    "addedFiles": 0,
+    "checked": [
+      "SHA-256",
+      "size",
+      "mtimeNS"
+    ],
+    "passed": true
+  },
+  "cleanup": {
+    "ownedTestAppStopped": true,
+    "ownedEmulatorProcesses": 0,
+    "ownedSerialForwards": 0,
+    "disposableAVDRetained": true,
+    "disposableUserdataRetained": true,
+    "sdkRetained": true,
+    "originalLibraryNotLaunchedByTask": true
+  },
+  "appVersion": "0.10.3",
+  "appBuild": 15,
+  "passed": true,
+  "magiskManagerVersion": "30.6",
+  "knownLimitations": [
+    "Frida 17.31.1 deoptimization still crashes in repeated Google Play API 32 tests; use the tested 16.7.19 pair.",
+    "Measured image: Google Play API 32 r4 ARM64; Magisk core 26.4, manager 30.6. Zygisk-dependent modules are inactive with this configuration."
+  ]
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "case": "emulator36-cold01",
+    "writableSystem": false,
+    "spawnCycles": 12,
+    "selinux": "Enforcing",
+    "userdataMarker": "preserved",
+    "bootID": "02552fe9-a939-4c28-a0be-c7840734d66a",
+    "fixturePassed": true,
+    "nativeCrashes": 2,
+    "passed": false,
+    "serverExit": 0,
+    "forwardsAfter": ""
+  }
+]

@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-11",
+  "license": "MIT",
+  "cleanCheckout": true,
+  "swiftCoreTestsPassed": 141,
+  "swiftFeatureTestsPassed": 16,
+  "swiftExecution": "serial --no-parallel",
+  "pythonPublicationTestsPassed": 9,
+  "pythonFridaTestsPassed": 3,
+  "workflowActionlintPassed": true,
+  "workflowYamlParsed": true,
+  "githubHostedWorkflowExecuted": false,
+  "ciRunners": [
+    "macos-15",
+    "macos-15-intel"
+  ],
+  "initialParallelSwiftRun": {
+    "passed": false,
+    "issue": "Emulator port reservation test could not acquire a port; isolated test and complete serial suite passed.",
+    "evidence": "swift-tests-parallel-first.log"
+  },
+  "bundle": {
+    "version": "0.10.4",
+    "build": "16",
+    "signatureVerified": true,
+    "licenseAndNoticesBundled": true,
+    "fridaResourceMatchesSource": true,
+    "originalMonogramGenerator": true,
+    "binarySHA256": "6bcdff43bc0524a20db80f6ec152006331ad9a84e687427c95351cc9f61333f4",
+    "iconSHA256": "657cfe8899e2e4ac71e98203481c6be15d746bdbf04a97f4ad926296845206d9"
+  },
+  "actionPins": {
+    "actions/checkout": {
+      "version": "v7.0.1",
+      "sha": "3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "release": "https://github.com/actions/checkout/releases/tag/v7.0.1"
+    },
+    "actions/upload-artifact": {
+      "version": "v7.0.2",
+      "sha": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+      "release": "https://github.com/actions/upload-artifact/releases/tag/v7.0.2"
+    }
+  },
+  "scannerExcludedFromGit": true,
+  "originalWorkspaceGitInitialized": false,
+  "avdCreatedOrBooted": false,
+  "installedAppReplaced": false,
+  "preservation": {
+    "scanner": {
+      "beforeFiles": 958,
+      "afterFiles": 958,
+      "modifiedFiles": 0,
+      "missingFiles": 0,
+      "addedFiles": 0,
+      "passed": true
+    },
+    "userLibrary": {
+      "beforeFiles": 542,
+      "afterFiles": 542,
+      "modifiedFiles": 0,
+      "missingFiles": 0,
+      "addedFiles": 0,
+      "passed": true
+    },
+    "installedApp": {
+      "beforeFiles": 7,
+      "afterFiles": 7,
+      "modifiedFiles": 0,
+      "missingFiles": 0,
+      "addedFiles": 0,
+      "passed": true
+    }
+  },
+  "nativeCodeChanged": false,
+  "packagingChange": "MIT/notice copied into bundle; app icon uses original geometric monogram",
+  "publicationFiles": 602,
+  "publicationGatePassed": true,
+  "compressionFixtureArchivesRetained": 4
+}

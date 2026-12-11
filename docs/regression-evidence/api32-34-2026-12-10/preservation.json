@@ -1,0 +1,11 @@
+{
+  "baselineFiles": 542,
+  "finalFiles": 542,
+  "sha256SizeAndMtimeCompared": true,
+  "changedFiles": 0,
+  "addedFiles": 0,
+  "missingFiles": 0,
+  "passed": true,
+  "scope": "Existing MandroidE library, including profiles, userdata, SDK and tool cache",
+  "privatePathsAndHashesPublished": false
+}

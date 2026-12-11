@@ -1,0 +1,110 @@
+{
+  "api": 32,
+  "architecture": "arm64",
+  "serverClientVersion": "17.31.1",
+  "bridgeVersion": "7.1.0",
+  "matrix": [
+    {
+      "case": "aosp-stock-cycles",
+      "passed": true,
+      "hookPhases": 11,
+      "javaCallbacks": 33,
+      "details": "aosp-stock-cycles.json"
+    },
+    {
+      "case": "aosp-stock-fresh",
+      "passed": true,
+      "hookPhases": 3,
+      "javaCallbacks": 9,
+      "details": "aosp-stock-fresh.json"
+    },
+    {
+      "case": "play-stock-cycles-retry",
+      "passed": true,
+      "hookPhases": 11,
+      "javaCallbacks": 33,
+      "details": "play-stock-cycles-retry.json"
+    },
+    {
+      "case": "play-stock-fresh",
+      "passed": true,
+      "hookPhases": 3,
+      "javaCallbacks": 9,
+      "details": "play-stock-fresh.json"
+    },
+    {
+      "case": "aosp-writable-cycles",
+      "passed": true,
+      "hookPhases": 11,
+      "javaCallbacks": 33,
+      "details": "aosp-writable-cycles.json"
+    },
+    {
+      "case": "aosp-writable-fresh",
+      "passed": true,
+      "hookPhases": 3,
+      "javaCallbacks": 9,
+      "details": "aosp-writable-fresh.json"
+    },
+    {
+      "case": "play-writable-cycles",
+      "passed": true,
+      "hookPhases": 11,
+      "javaCallbacks": 33,
+      "details": "play-writable-cycles.json"
+    },
+    {
+      "case": "play-writable-fresh",
+      "passed": true,
+      "hookPhases": 3,
+      "javaCallbacks": 9,
+      "details": "play-writable-fresh.json"
+    }
+  ],
+  "originalData": {
+    "checkedAt": "2026-12-10T17:57:35.823918+00:00",
+    "beforeFiles": 542,
+    "afterFiles": 542,
+    "sha256Changed": 0,
+    "sizeChanged": 0,
+    "mtimeChanged": 0,
+    "added": 0,
+    "missing": 0,
+    "passed": true
+  },
+  "swiftTests": {
+    "core": 134,
+    "feature": 14,
+    "total": 148,
+    "passed": true
+  },
+  "initialNativeFailureRetained": "play-stock-cycles.json",
+  "nativeUISmokePassed": false,
+  "totalPrimaryCallbacks": 168,
+  "totalPrimaryHookPhases": 56,
+  "coldBoots": [
+    {
+      "case": "play-cold1",
+      "selinux": "Enforcing",
+      "passed": true,
+      "serverExit": 0,
+      "remainingForwards": ""
+    },
+    {
+      "case": "play-cold2",
+      "selinux": "Enforcing",
+      "passed": true,
+      "serverExit": 0,
+      "remainingForwards": ""
+    },
+    {
+      "case": "play-cold3",
+      "selinux": "Enforcing",
+      "passed": true,
+      "serverExit": 0,
+      "remainingForwards": ""
+    }
+  ],
+  "allPrimaryRunsPassed": true,
+  "unresolvedInitialNativeSpawnFailure": true
+}

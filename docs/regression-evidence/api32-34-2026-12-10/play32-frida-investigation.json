@@ -1,0 +1,48 @@
+{
+  "configuration": "Disposable Google Play API 32 ARM64; Magisk 26.4; writable /system",
+  "trials": [
+    {
+      "configuration": "16.7.19 deoptimization",
+      "client": "16.7.19",
+      "passed": false,
+      "deoptimize": true,
+      "checksPassed": [
+        "client-server-version",
+        "spawn",
+        "spawn-native-attach",
+        "raw-api-java-bridge-detection"
+      ],
+      "errorExcerpt": "AssertionError({'type': 'error', 'description': 'Error: Unable to determine Instrumentation field offsets', 'stack': 'Error: Unable to determine Instrumentation field offsets\\n    at Xe (frida/node_modules/frida-java-bridge/lib/android.js:380)\\n    at <anonymous> (frida/node_modules/frida-java-bridge/lib/memoize.js:4)\\n    at <anonymous> (frida/node_modules/frida-java-bridge/lib/android.js:1526)\\n    at kt (frida/node_modules/frida-java-bridge/lib/android.js:589)', 'fileName': 'frida/node_modules/frida-java-bridge/lib/android.js', 'lineNumber': 380, 'columnNumber': 1})"
+    },
+    {
+      "configuration": "16.7.19 without deoptimization",
+      "client": "16.7.19",
+      "passed": false,
+      "deoptimize": false,
+      "checksPassed": [
+        "client-server-version",
+        "spawn",
+        "spawn-native-attach",
+        "raw-api-java-bridge-detection"
+      ],
+      "errorExcerpt": "AssertionError({'kind': 'java-hook', 'token': 'spawn-b6245362320d4b21af66b5f4748b5fe3', 'input': 'spawn-b6245362320d4b21af66b5f4748b5fe3:1', 'original': 'hooked:spawn-b6245362320d4b21af66b5f4748b5fe3:1', 'replacement': 'hooked:spawn-b6245362320d4b21af66b5f4748b5fe3:1'})"
+    },
+    {
+      "configuration": "17.31.1 modern bridge",
+      "client": "17.31.1",
+      "passed": false,
+      "deoptimize": false,
+      "checksPassed": [
+        "client-server-version",
+        "spawn",
+        "spawn-native-attach",
+        "raw-api-java-bridge-detection",
+        "spawn-java-hook",
+        "spawn-detach-restores-java",
+        "attach-native-attach"
+      ],
+      "errorExcerpt": "AssertionError({'type': 'detached', 'reason': 'process-terminated', 'crash': 'Crash(pid=3419, process_name=\\'oide.fridaprobe\\', summary=\\'Bad access due to protection failure\\', report=\"*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***\\\\nBuild fingerprint: \\'google/sdk_gphone64_arm64/emulator64_arm64:12/SE1B.240122.005/11418786:user/release-keys\\'\\\\nRevision: \\'0\\'\\\\nABI: \\'arm64\\'\\\\nTimestamp: 2026-12-10 22:00:48.975316051+0700\\\\nProcess uptime: 0s\\\\nCmdline: app.mandroide.fridaprobe\\\\npid: 3419, tid: 3419, name: oide.fridaprobe  >>> app.mandroide.fridaprobe <<<\\\\nuid: 10151\\\\ntagged_addr_ctrl: 0000000000000001\\\\nsignal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x7ff4821e"
+    }
+  ],
+  "workingJavaHookConfigurationFound": false
+}

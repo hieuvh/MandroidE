@@ -1,0 +1,239 @@
+--------- beginning of crash
+12-11 01:43:05.050   727   771 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 771 (RenderThread), pid 727 (ndroid.settings)
+12-11 01:43:05.264   835   835 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-11 01:43:05.264   835   835 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_arm64/emulator64_arm64:12/SE1B.240122.005/11418786:user/release-keys'
+12-11 01:43:05.264   835   835 F DEBUG   : Revision: '0'
+12-11 01:43:05.264   835   835 F DEBUG   : ABI: 'arm64'
+12-11 01:43:05.264   835   835 F DEBUG   : Timestamp: 2026-12-11 01:43:05.066239379+0700
+12-11 01:43:05.264   835   835 F DEBUG   : Process uptime: 0s
+12-11 01:43:05.264   835   835 F DEBUG   : Cmdline: com.android.settings
+12-11 01:43:05.264   835   835 F DEBUG   : pid: 727, tid: 771, name: RenderThread  >>> com.android.settings <<<
+12-11 01:43:05.264   835   835 F DEBUG   : uid: 1000
+12-11 01:43:05.264   835   835 F DEBUG   : tagged_addr_ctrl: 0000000000000001
+12-11 01:43:05.264   835   835 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-11 01:43:05.264   835   835 F DEBUG   : Abort message: 'Failed to create context, error = EGL_NOT_INITIALIZED'
+12-11 01:43:05.264   835   835 F DEBUG   :     x0  0000000000000000  x1  0000000000000303  x2  0000000000000006  x3  00000078122a0190
+12-11 01:43:05.264   835   835 F DEBUG   :     x4  626f1f2f2f221f39  x5  626f1f2f2f221f39  x6  626f1f2f2f221f39  x7  7f7f7f7f7f7f7f7f
+12-11 01:43:05.264   835   835 F DEBUG   :     x8  00000000000000f0  x9  92c81371a9d4c979  x10 0000000000000000  x11 ffffff80fffffbdf
+12-11 01:43:05.264   835   835 F DEBUG   :     x12 0000000000000001  x13 0000000000000cef  x14 000000781229efa0  x15 00001d4000540311
+12-11 01:43:05.264   835   835 F DEBUG   :     x16 0000007ad1a05050  x17 0000007ad19e1db0  x18 00000077b5a9a000  x19 00000000000002d7
+12-11 01:43:05.264   835   835 F DEBUG   :     x20 0000000000000303  x21 00000000ffffffff  x22 0000007831c18000  x23 b40000792a0c12f8
+12-11 01:43:05.264   835   835 F DEBUG   :     x24 00000078122a0cb0  x25 b40000791a0cdfa0  x26 0000007831c17000  x27 00000000000001c0
+12-11 01:43:05.264   835   835 F DEBUG   :     x28 00000078121a8000  x29 00000078122a0210
+12-11 01:43:05.264   835   835 F DEBUG   :     lr  0000007ad1994aa0  sp  00000078122a0170  pc  0000007ad1994acc  pst 0000000000000000
+12-11 01:43:05.264   835   835 F DEBUG   : backtrace:
+12-11 01:43:05.264   835   835 F DEBUG   :       #00 pc 000000000004facc  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:43:05.264   835   835 F DEBUG   :       #01 pc 00000000006d7bbc  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+668) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:43:05.264   835   835 F DEBUG   :       #02 pc 000000000001595c  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_3::__invoke(char const*)+76) (BuildId: 225cc3496ad7ce1867ed9bd3357de134)
+12-11 01:43:05.264   835   835 F DEBUG   :       #03 pc 0000000000006dc8  /system/lib64/liblog.so (__android_log_assert+308) (BuildId: 4a886856e3450aa66d4b9811eed501a7)
+12-11 01:43:05.264   835   835 F DEBUG   :       #04 pc 000000000045de40  /system/lib64/libhwui.so (android::uirenderer::renderthread::EglManager::createContext()+364) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.264   835   835 F DEBUG   :       #05 pc 000000000045d550  /system/lib64/libhwui.so (android::uirenderer::renderthread::EglManager::initialize()+156) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.264   835   835 F DEBUG   :       #06 pc 00000000003d6b9c  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::requireGlContext()+84) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.264   835   835 F DEBUG   :       #07 pc 0000000000457574  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::SkiaOpenGLPipeline::setSurface(ANativeWindow*, android::uirenderer::renderthread::SwapBehavior)+84) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.264   835   835 F DEBUG   :       #08 pc 000000000041c62c  /system/lib64/libhwui.so (android::uirenderer::renderthread::CanvasContext::setupPipelineSurface()+76) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.264   835   835 F DEBUG   :       #09 pc 000000000041c588  /system/lib64/libhwui.so (android::uirenderer::renderthread::CanvasContext::setSurface(ANativeWindow*, bool)+196) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.264   835   835 F DEBUG   :       #10 pc 00000000004fdbe8  /system/lib64/libhwui.so (_ZNSt3__110__function6__funcIZN7android10uirenderer12renderthread11RenderProxy10setSurfaceEP13ANativeWindowbE3$_5NS_9allocatorIS8_EEFvvEEclEv$54f8deda7f347183cb63da9f42a5a3d4+28) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.264   835   835 F DEBUG   :       #11 pc 00000000003c7384  /system/lib64/libhwui.so (android::uirenderer::WorkQueue::process()+156) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.264   835   835 F DEBUG   :       #12 pc 00000000003c70f0  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::threadLoop()+84) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.264   835   835 F DEBUG   :       #13 pc 0000000000012094  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+260) (BuildId: c1f7ebcd9c7d12c6107c4834ed56b006)
+12-11 01:43:05.264   835   835 F DEBUG   :       #14 pc 0000000000011964  /system/lib64/libutils.so (thread_data_t::trampoline(thread_data_t const*)+404) (BuildId: c1f7ebcd9c7d12c6107c4834ed56b006)
+12-11 01:43:05.264   835   835 F DEBUG   :       #15 pc 00000000000b1810  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+264) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:43:05.264   835   835 F DEBUG   :       #16 pc 00000000000512f0  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:43:05.528   900   920 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 920 (RenderThread), pid 900 (ndroid.settings)
+12-11 01:43:05.695   948   948 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-11 01:43:05.699   948   948 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_arm64/emulator64_arm64:12/SE1B.240122.005/11418786:user/release-keys'
+12-11 01:43:05.699   948   948 F DEBUG   : Revision: '0'
+12-11 01:43:05.699   948   948 F DEBUG   : ABI: 'arm64'
+12-11 01:43:05.699   948   948 F DEBUG   : Timestamp: 2026-12-11 01:43:05.541719045+0700
+12-11 01:43:05.699   948   948 F DEBUG   : Process uptime: 0s
+12-11 01:43:05.699   948   948 F DEBUG   : Cmdline: com.android.settings
+12-11 01:43:05.699   948   948 F DEBUG   : pid: 900, tid: 920, name: RenderThread  >>> com.android.settings <<<
+12-11 01:43:05.699   948   948 F DEBUG   : uid: 1000
+12-11 01:43:05.699   948   948 F DEBUG   : tagged_addr_ctrl: 0000000000000001
+12-11 01:43:05.699   948   948 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-11 01:43:05.699   948   948 F DEBUG   : Abort message: 'Failed to create context, error = EGL_NOT_INITIALIZED'
+12-11 01:43:05.699   948   948 F DEBUG   :     x0  0000000000000000  x1  0000000000000398  x2  0000000000000006  x3  00000077b9294190
+12-11 01:43:05.699   948   948 F DEBUG   :     x4  626f1f342f221f39  x5  626f1f342f221f39  x6  626f1f342f221f39  x7  7f7f7f7f7f7f7f7f
+12-11 01:43:05.699   948   948 F DEBUG   :     x8  00000000000000f0  x9  92c81371a9d4c979  x10 0000000000000000  x11 ffffff80fffffbdf
+12-11 01:43:05.699   948   948 F DEBUG   :     x12 0000000000000001  x13 0000000000000923  x14 00000077b9292fa0  x15 00001d4001030266
+12-11 01:43:05.699   948   948 F DEBUG   :     x16 0000007ad1a05050  x17 0000007ad19e1db0  x18 00000077b89d2000  x19 0000000000000384
+12-11 01:43:05.699   948   948 F DEBUG   :     x20 0000000000000398  x21 00000000ffffffff  x22 0000007831c18000  x23 b40000792a0c12f8
+12-11 01:43:05.699   948   948 F DEBUG   :     x24 00000077b9294cb0  x25 b40000791a0cbaa0  x26 0000007831c17000  x27 00000000000001c0
+12-11 01:43:05.699   948   948 F DEBUG   :     x28 00000077b919c000  x29 00000077b9294210
+12-11 01:43:05.699   948   948 F DEBUG   :     lr  0000007ad1994aa0  sp  00000077b9294170  pc  0000007ad1994acc  pst 0000000000000000
+12-11 01:43:05.699   948   948 F DEBUG   : backtrace:
+12-11 01:43:05.699   948   948 F DEBUG   :       #00 pc 000000000004facc  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:43:05.699   948   948 F DEBUG   :       #01 pc 00000000006d7bbc  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+668) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:43:05.699   948   948 F DEBUG   :       #02 pc 000000000001595c  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_3::__invoke(char const*)+76) (BuildId: 225cc3496ad7ce1867ed9bd3357de134)
+12-11 01:43:05.699   948   948 F DEBUG   :       #03 pc 0000000000006dc8  /system/lib64/liblog.so (__android_log_assert+308) (BuildId: 4a886856e3450aa66d4b9811eed501a7)
+12-11 01:43:05.699   948   948 F DEBUG   :       #04 pc 000000000045de40  /system/lib64/libhwui.so (android::uirenderer::renderthread::EglManager::createContext()+364) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.699   948   948 F DEBUG   :       #05 pc 000000000045d550  /system/lib64/libhwui.so (android::uirenderer::renderthread::EglManager::initialize()+156) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.699   948   948 F DEBUG   :       #06 pc 00000000003d6b9c  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::requireGlContext()+84) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.699   948   948 F DEBUG   :       #07 pc 0000000000457574  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::SkiaOpenGLPipeline::setSurface(ANativeWindow*, android::uirenderer::renderthread::SwapBehavior)+84) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.699   948   948 F DEBUG   :       #08 pc 000000000041c62c  /system/lib64/libhwui.so (android::uirenderer::renderthread::CanvasContext::setupPipelineSurface()+76) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.699   948   948 F DEBUG   :       #09 pc 000000000041c588  /system/lib64/libhwui.so (android::uirenderer::renderthread::CanvasContext::setSurface(ANativeWindow*, bool)+196) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.699   948   948 F DEBUG   :       #10 pc 00000000004fdbe8  /system/lib64/libhwui.so (_ZNSt3__110__function6__funcIZN7android10uirenderer12renderthread11RenderProxy10setSurfaceEP13ANativeWindowbE3$_5NS_9allocatorIS8_EEFvvEEclEv$54f8deda7f347183cb63da9f42a5a3d4+28) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.699   948   948 F DEBUG   :       #11 pc 00000000003c7384  /system/lib64/libhwui.so (android::uirenderer::WorkQueue::process()+156) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.699   948   948 F DEBUG   :       #12 pc 00000000003c70f0  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::threadLoop()+84) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:05.699   948   948 F DEBUG   :       #13 pc 0000000000012094  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+260) (BuildId: c1f7ebcd9c7d12c6107c4834ed56b006)
+12-11 01:43:05.699   948   948 F DEBUG   :       #14 pc 0000000000011964  /system/lib64/libutils.so (thread_data_t::trampoline(thread_data_t const*)+404) (BuildId: c1f7ebcd9c7d12c6107c4834ed56b006)
+12-11 01:43:05.699   948   948 F DEBUG   :       #15 pc 00000000000b1810  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+264) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:43:05.699   948   948 F DEBUG   :       #16 pc 00000000000512f0  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:43:05.844   416  1025 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1025 (RenderThread), pid 416 (system_server)
+12-11 01:43:05.929  1010  1062 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1062 (RenderThread), pid 1010 (ndroid.settings)
+12-11 01:43:06.112  1097  1097 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-11 01:43:06.114  1097  1097 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_arm64/emulator64_arm64:12/SE1B.240122.005/11418786:user/release-keys'
+12-11 01:43:06.114  1097  1097 F DEBUG   : Revision: '0'
+12-11 01:43:06.114  1097  1097 F DEBUG   : ABI: 'arm64'
+12-11 01:43:06.114  1097  1097 F DEBUG   : Timestamp: 2026-12-11 01:43:05.945447754+0700
+12-11 01:43:06.114  1097  1097 F DEBUG   : Process uptime: 0s
+12-11 01:43:06.114  1097  1097 F DEBUG   : Cmdline: com.android.settings
+12-11 01:43:06.114  1097  1097 F DEBUG   : pid: 1010, tid: 1062, name: RenderThread  >>> com.android.settings <<<
+12-11 01:43:06.114  1097  1097 F DEBUG   : uid: 1000
+12-11 01:43:06.114  1097  1097 F DEBUG   : tagged_addr_ctrl: 0000000000000001
+12-11 01:43:06.114  1097  1097 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-11 01:43:06.114  1097  1097 F DEBUG   : Abort message: 'Failed to create context, error = EGL_NOT_INITIALIZED'
+12-11 01:43:06.114  1097  1097 F DEBUG   :     x0  0000000000000000  x1  0000000000000426  x2  0000000000000006  x3  00000077b9294190
+12-11 01:43:06.114  1097  1097 F DEBUG   :     x4  626f1f342f221f39  x5  626f1f342f221f39  x6  626f1f342f221f39  x7  7f7f7f7f7f7f7f7f
+12-11 01:43:06.114  1097  1097 F DEBUG   :     x8  00000000000000f0  x9  92c81371a9d4c979  x10 0000000000000000  x11 ffffff80fffffbdf
+12-11 01:43:06.114  1097  1097 F DEBUG   :     x12 0000000000000001  x13 0000000000000923  x14 00000077b9292fa0  x15 00001d400195f652
+12-11 01:43:06.114  1097  1097 F DEBUG   :     x16 0000007ad1a05050  x17 0000007ad19e1db0  x18 00000077b8236000  x19 00000000000003f2
+12-11 01:43:06.114  1097  1097 F DEBUG   :     x20 0000000000000426  x21 00000000ffffffff  x22 0000007831c18000  x23 b40000792a0c12f8
+12-11 01:43:06.114  1097  1097 F DEBUG   :     x24 00000077b9294cb0  x25 b40000791a0cbaa0  x26 0000007831c17000  x27 00000000000001c0
+12-11 01:43:06.114  1097  1097 F DEBUG   :     x28 00000077b919c000  x29 00000077b9294210
+12-11 01:43:06.114  1097  1097 F DEBUG   :     lr  0000007ad1994aa0  sp  00000077b9294170  pc  0000007ad1994acc  pst 0000000000000000
+12-11 01:43:06.114  1097  1097 F DEBUG   : backtrace:
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #00 pc 000000000004facc  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #01 pc 00000000006d7bbc  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+668) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #02 pc 000000000001595c  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_3::__invoke(char const*)+76) (BuildId: 225cc3496ad7ce1867ed9bd3357de134)
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #03 pc 0000000000006dc8  /system/lib64/liblog.so (__android_log_assert+308) (BuildId: 4a886856e3450aa66d4b9811eed501a7)
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #04 pc 000000000045de40  /system/lib64/libhwui.so (android::uirenderer::renderthread::EglManager::createContext()+364) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #05 pc 000000000045d550  /system/lib64/libhwui.so (android::uirenderer::renderthread::EglManager::initialize()+156) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #06 pc 00000000003d6b9c  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::requireGlContext()+84) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #07 pc 0000000000457574  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::SkiaOpenGLPipeline::setSurface(ANativeWindow*, android::uirenderer::renderthread::SwapBehavior)+84) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #08 pc 000000000041c62c  /system/lib64/libhwui.so (android::uirenderer::renderthread::CanvasContext::setupPipelineSurface()+76) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #09 pc 000000000041c588  /system/lib64/libhwui.so (android::uirenderer::renderthread::CanvasContext::setSurface(ANativeWindow*, bool)+196) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #10 pc 00000000004fdbe8  /system/lib64/libhwui.so (_ZNSt3__110__function6__funcIZN7android10uirenderer12renderthread11RenderProxy10setSurfaceEP13ANativeWindowbE3$_5NS_9allocatorIS8_EEFvvEEclEv$54f8deda7f347183cb63da9f42a5a3d4+28) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #11 pc 00000000003c7384  /system/lib64/libhwui.so (android::uirenderer::WorkQueue::process()+156) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #12 pc 00000000003c70f0  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::threadLoop()+84) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #13 pc 0000000000012094  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+260) (BuildId: c1f7ebcd9c7d12c6107c4834ed56b006)
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #14 pc 0000000000011964  /system/lib64/libutils.so (thread_data_t::trampoline(thread_data_t const*)+404) (BuildId: c1f7ebcd9c7d12c6107c4834ed56b006)
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #15 pc 00000000000b1810  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+264) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:43:06.114  1097  1097 F DEBUG   :       #16 pc 00000000000512f0  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:43:06.321  1134  1147 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 1147 (RenderThread), pid 1134 (ndroid.settings)
+12-11 01:43:06.549  1054  1054 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-11 01:43:06.551  1054  1054 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_arm64/emulator64_arm64:12/SE1B.240122.005/11418786:user/release-keys'
+12-11 01:43:06.551  1054  1054 F DEBUG   : Revision: '0'
+12-11 01:43:06.551  1054  1054 F DEBUG   : ABI: 'arm64'
+12-11 01:43:06.551  1054  1054 F DEBUG   : Timestamp: 2026-12-11 01:43:06.123645254+0700
+12-11 01:43:06.551  1054  1054 F DEBUG   : Process uptime: 0s
+12-11 01:43:06.551  1054  1054 F DEBUG   : Cmdline: system_server
+12-11 01:43:06.551  1054  1054 F DEBUG   : pid: 416, tid: 1025, name: RenderThread  >>> system_server <<<
+12-11 01:43:06.551  1054  1054 F DEBUG   : uid: 1000
+12-11 01:43:06.551  1054  1054 F DEBUG   : tagged_addr_ctrl: 0000000000000001
+12-11 01:43:06.551  1054  1054 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-11 01:43:06.551  1054  1054 F DEBUG   : Abort message: 'Failed to create context, error = EGL_NOT_INITIALIZED'
+12-11 01:43:06.551  1054  1054 F DEBUG   :     x0  0000000000000000  x1  0000000000000401  x2  0000000000000006  x3  0000007741135190
+12-11 01:43:06.551  1054  1054 F DEBUG   :     x4  0000000000000000  x5  0000000000000000  x6  0000000000000000  x7  7f7f7f7f7f7f7f7f
+12-11 01:43:06.551  1054  1054 F DEBUG   :     x8  00000000000000f0  x9  92c81371a9d4c979  x10 0000000000000000  x11 ffffff80fffffbdf
+12-11 01:43:06.551  1054  1054 F DEBUG   :     x12 0000000000000001  x13 000000007fffffff  x14 0000000000000c18  x15 00001d400176d6a5
+12-11 01:43:06.551  1054  1054 F DEBUG   :     x16 0000007ad1a05050  x17 0000007ad19e1db0  x18 0000007719a68000  x19 00000000000001a0
+12-11 01:43:06.551  1054  1054 F DEBUG   :     x20 0000000000000401  x21 00000000ffffffff  x22 0000007831c18000  x23 b40000792a0d4b78
+12-11 01:43:06.551  1054  1054 F DEBUG   :     x24 0000007741135cb0  x25 b40000787a0cc100  x26 0000007831c17000  x27 0000000000000040
+12-11 01:43:06.551  1054  1054 F DEBUG   :     x28 000000774103d000  x29 0000007741135210
+12-11 01:43:06.551  1054  1054 F DEBUG   :     lr  0000007ad1994aa0  sp  0000007741135170  pc  0000007ad1994acc  pst 0000000000000000
+12-11 01:43:06.551  1054  1054 F DEBUG   : backtrace:
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #00 pc 000000000004facc  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #01 pc 00000000006d7bbc  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+668) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #02 pc 000000000001595c  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_3::__invoke(char const*)+76) (BuildId: 225cc3496ad7ce1867ed9bd3357de134)
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #03 pc 0000000000006dc8  /system/lib64/liblog.so (__android_log_assert+308) (BuildId: 4a886856e3450aa66d4b9811eed501a7)
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #04 pc 000000000045de40  /system/lib64/libhwui.so (android::uirenderer::renderthread::EglManager::createContext()+364) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #05 pc 000000000045d550  /system/lib64/libhwui.so (android::uirenderer::renderthread::EglManager::initialize()+156) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #06 pc 00000000003d6b9c  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::requireGlContext()+84) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #07 pc 0000000000457574  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::SkiaOpenGLPipeline::setSurface(ANativeWindow*, android::uirenderer::renderthread::SwapBehavior)+84) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #08 pc 000000000041c62c  /system/lib64/libhwui.so (android::uirenderer::renderthread::CanvasContext::setupPipelineSurface()+76) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #09 pc 000000000041c588  /system/lib64/libhwui.so (android::uirenderer::renderthread::CanvasContext::setSurface(ANativeWindow*, bool)+196) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #10 pc 00000000004fdbe8  /system/lib64/libhwui.so (_ZNSt3__110__function6__funcIZN7android10uirenderer12renderthread11RenderProxy10setSurfaceEP13ANativeWindowbE3$_5NS_9allocatorIS8_EEFvvEEclEv$54f8deda7f347183cb63da9f42a5a3d4+28) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #11 pc 00000000003c7384  /system/lib64/libhwui.so (android::uirenderer::WorkQueue::process()+156) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #12 pc 00000000003c70f0  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::threadLoop()+84) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #13 pc 0000000000012094  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+260) (BuildId: c1f7ebcd9c7d12c6107c4834ed56b006)
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #14 pc 0000000000011964  /system/lib64/libutils.so (thread_data_t::trampoline(thread_data_t const*)+404) (BuildId: c1f7ebcd9c7d12c6107c4834ed56b006)
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #15 pc 00000000000b1810  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+264) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:43:06.551  1054  1054 F DEBUG   :       #16 pc 00000000000512f0  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:43:06.656   726   726 E AndroidRuntime: FATAL EXCEPTION: main
+12-11 01:43:06.656   726   726 E AndroidRuntime: Process: com.android.phone, PID: 726
+12-11 01:43:06.656   726   726 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-11 01:43:06.699  1161  1161 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-11 01:43:06.699  1161  1161 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_arm64/emulator64_arm64:12/SE1B.240122.005/11418786:user/release-keys'
+12-11 01:43:06.699  1161  1161 F DEBUG   : Revision: '0'
+12-11 01:43:06.699  1161  1161 F DEBUG   : ABI: 'arm64'
+12-11 01:43:06.699  1161  1161 F DEBUG   : Timestamp: 2026-12-11 01:43:06.566046171+0700
+12-11 01:43:06.699  1161  1161 F DEBUG   : Process uptime: 0s
+12-11 01:43:06.699  1161  1161 F DEBUG   : Cmdline: com.android.settings
+12-11 01:43:06.699  1161  1161 F DEBUG   : pid: 1134, tid: 1147, name: RenderThread  >>> com.android.settings <<<
+12-11 01:43:06.699  1161  1161 F DEBUG   : uid: 1000
+12-11 01:43:06.699  1161  1161 F DEBUG   : tagged_addr_ctrl: 0000000000000001
+12-11 01:43:06.699  1161  1161 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-11 01:43:06.699  1161  1161 F DEBUG   : Abort message: 'Failed to create context, error = EGL_NOT_INITIALIZED'
+12-11 01:43:06.699  1161  1161 F DEBUG   :     x0  0000000000000000  x1  000000000000047b  x2  0000000000000006  x3  000000781227b190
+12-11 01:43:06.700  1161  1161 F DEBUG   :     x4  626f1f2f30221f39  x5  626f1f2f30221f39  x6  626f1f2f30221f39  x7  7f7f7f7f7f7f7f7f
+12-11 01:43:06.700  1161  1161 F DEBUG   :     x8  00000000000000f0  x9  92c81371a9d4c979  x10 0000000000000000  x11 ffffff80fffffbdf
+12-11 01:43:06.700  1161  1161 F DEBUG   :     x12 0000000000000001  x13 000000000000064a  x14 0000007812279fa0  x15 00001d400225907c
+12-11 01:43:06.700  1161  1161 F DEBUG   :     x16 0000007ad1a05050  x17 0000007ad19e1db0  x18 00000077ba124000  x19 000000000000046e
+12-11 01:43:06.700  1161  1161 F DEBUG   :     x20 000000000000047b  x21 00000000ffffffff  x22 0000007831c18000  x23 b40000792a0c12f8
+12-11 01:43:06.700  1161  1161 F DEBUG   :     x24 000000781227bcb0  x25 b40000791a0ccf70  x26 0000007831c17000  x27 00000000000001c0
+12-11 01:43:06.700  1161  1161 F DEBUG   :     x28 0000007812183000  x29 000000781227b210
+12-11 01:43:06.700  1161  1161 F DEBUG   :     lr  0000007ad1994aa0  sp  000000781227b170  pc  0000007ad1994acc  pst 0000000000000000
+12-11 01:43:06.700  1161  1161 F DEBUG   : backtrace:
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #00 pc 000000000004facc  /apex/com.android.runtime/lib64/bionic/libc.so (abort+164) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #01 pc 00000000006d7bbc  /apex/com.android.art/lib64/libart.so (art::Runtime::Abort(char const*)+668) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #02 pc 000000000001595c  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_3::__invoke(char const*)+76) (BuildId: 225cc3496ad7ce1867ed9bd3357de134)
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #03 pc 0000000000006dc8  /system/lib64/liblog.so (__android_log_assert+308) (BuildId: 4a886856e3450aa66d4b9811eed501a7)
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #04 pc 000000000045de40  /system/lib64/libhwui.so (android::uirenderer::renderthread::EglManager::createContext()+364) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #05 pc 000000000045d550  /system/lib64/libhwui.so (android::uirenderer::renderthread::EglManager::initialize()+156) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #06 pc 00000000003d6b9c  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::requireGlContext()+84) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #07 pc 0000000000457574  /system/lib64/libhwui.so (android::uirenderer::skiapipeline::SkiaOpenGLPipeline::setSurface(ANativeWindow*, android::uirenderer::renderthread::SwapBehavior)+84) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #08 pc 000000000041c62c  /system/lib64/libhwui.so (android::uirenderer::renderthread::CanvasContext::setupPipelineSurface()+76) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #09 pc 000000000041c588  /system/lib64/libhwui.so (android::uirenderer::renderthread::CanvasContext::setSurface(ANativeWindow*, bool)+196) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #10 pc 00000000004fdbe8  /system/lib64/libhwui.so (_ZNSt3__110__function6__funcIZN7android10uirenderer12renderthread11RenderProxy10setSurfaceEP13ANativeWindowbE3$_5NS_9allocatorIS8_EEFvvEEclEv$54f8deda7f347183cb63da9f42a5a3d4+28) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #11 pc 00000000003c7384  /system/lib64/libhwui.so (android::uirenderer::WorkQueue::process()+156) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #12 pc 00000000003c70f0  /system/lib64/libhwui.so (android::uirenderer::renderthread::RenderThread::threadLoop()+84) (BuildId: 484c336fb3ac1c7830f8c4af4436ab4b)
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #13 pc 0000000000012094  /system/lib64/libutils.so (android::Thread::_threadLoop(void*)+260) (BuildId: c1f7ebcd9c7d12c6107c4834ed56b006)
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #14 pc 0000000000011964  /system/lib64/libutils.so (thread_data_t::trampoline(thread_data_t const*)+404) (BuildId: c1f7ebcd9c7d12c6107c4834ed56b006)
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #15 pc 00000000000b1810  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+264) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:43:06.700  1161  1161 F DEBUG   :       #16 pc 00000000000512f0  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:43:06.822   721  1182 E AndroidRuntime: FATAL EXCEPTION: Notification Update Thread
+12-11 01:43:06.822   721  1182 E AndroidRuntime: Process: com.android.bluetooth, PID: 721
+12-11 01:43:06.822   721  1182 E AndroidRuntime: DeadSystemException: The system died; earlier logs will point to the root cause
+12-11 01:43:19.682  3394  3399 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0xd in tid 3399 (oide.fridaprob), pid 3394 (oide.fridaprob)
+12-11 01:43:20.319  3407  3407 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-11 01:43:20.320  3407  3407 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_arm64/emulator64_arm64:12/SE1B.240122.005/11418786:user/release-keys'
+12-11 01:43:20.320  3407  3407 F DEBUG   : Revision: '0'
+12-11 01:43:20.320  3407  3407 F DEBUG   : ABI: 'arm64'
+12-11 01:43:20.320  3407  3407 F DEBUG   : Timestamp: 2026-12-11 01:43:19.790246469+0700
+12-11 01:43:20.320  3407  3407 F DEBUG   : Process uptime: 0s
+12-11 01:43:20.320  3407  3407 F DEBUG   : Cmdline: com.google.android.inputmethod.latin
+12-11 01:43:20.320  3407  3407 F DEBUG   : pid: 3394, tid: 3399, name: oide.fridaprob  >>> com.google.android.inputmethod.latin <<<
+12-11 01:43:20.320  3407  3407 F DEBUG   : uid: 10150
+12-11 01:43:20.320  3407  3407 F DEBUG   : tagged_addr_ctrl: 0000000000000001
+12-11 01:43:20.320  3407  3407 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0xd
+12-11 01:43:20.320  3407  3407 F DEBUG   : Cause: null pointer dereference
+12-11 01:43:20.320  3407  3407 F DEBUG   :     x0  0000007712815bd8  x1  000000000000000b  x2  00000079c8bb5da0  x3  00000079c8bb5e20
+12-11 01:43:20.320  3407  3407 F DEBUG   :     x4  0000000000000000  x5  0000000000000000  x6  0000000039393333  x7  0000000039393333
+12-11 01:43:20.320  3407  3407 F DEBUG   :     x8  97286e97c0967c04  x9  0000000000000001  x10 00000076fbb1c040  x11 0000000000000000
+12-11 01:43:20.320  3407  3407 F DEBUG   :     x12 0000000000000001  x13 0000000100000000  x14 0000000000000000  x15 0000000000000030
+12-11 01:43:20.320  3407  3407 F DEBUG   :     x16 00000079aa7eb220  x17 00000079b157e32c  x18 00000076f8f4c000  x19 00000079c8bb5e20
+12-11 01:43:20.320  3407  3407 F DEBUG   :     x20 00000079c8bb5da0  x21 000000000000000b  x22 0000007712815bd8  x23 00000079aa7ec708
+12-11 01:43:20.320  3407  3407 F DEBUG   :     x24 00000079aa7ed000  x25 00000076fbb1c000  x26 0000000000000000  x27 00000079aa7ec318
+12-11 01:43:20.320  3407  3407 F DEBUG   :     x28 0000000000000000  x29 00000079c8bb5cb0
+12-11 01:43:20.320  3407  3407 F DEBUG   :     lr  00000079aa7e7328  sp  00000079c8bb5b70  pc  00000077122539fc  pst 0000000080000000
+12-11 01:43:20.320  3407  3407 F DEBUG   : backtrace:
+12-11 01:43:20.320  3407  3407 F DEBUG   :       #00 pc 00000000004539fc  /apex/com.android.art/lib64/libart.so (art::FaultManager::HandleFault(int, siginfo*, void*)+68) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:43:20.320  3407  3407 F DEBUG   :       #01 pc 0000000000002324  /apex/com.android.art/lib64/libsigchain.so (art::SignalChain::Handler(int, siginfo*, void*)+664) (BuildId: 2f3dd9ddbfe5a53656dcfcf52b3d4612)
+12-11 01:43:20.320  3407  3407 F DEBUG   :       #02 pc 000000000000089c  [vdso]
+12-11 01:43:20.320  3407  3407 F DEBUG   :       #03 pc 0000000000000000  <unknown>
+12-11 01:43:20.320  3407  3407 F DEBUG   :       #04 pc 0000000000481e6c  /apex/com.android.art/lib64/libart.so (art::Thread* art::Thread::Attach<art::Thread::Attach(char const*, bool, _jobject*)::$_34>(char const*, bool, art::Thread::Attach(char const*, bool, _jobject*)::$_34)+72) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:43:20.320  3407  3407 F DEBUG   :       #05 pc 0000000000481dfc  /apex/com.android.art/lib64/libart.so (art::Thread::Attach(char const*, bool, _jobject*)+40) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:43:20.320  3407  3407 F DEBUG   :       #06 pc 0000000000007e80  /apex/com.android.art/lib64/libadbconnection.so (adbconnection::CallbackFunction(void*)+64) (BuildId: e923946a7aeb66c429a8c3bc1c796cc2)
+12-11 01:43:20.320  3407  3407 F DEBUG   :       #07 pc 00000000000b1810  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+264) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:43:20.320  3407  3407 F DEBUG   :       #08 pc 00000000000512f0  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: cd7952cb40d1a2deca6420c2da7910be)

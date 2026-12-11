@@ -1,0 +1,23 @@
+{
+  "started": "2026-12-11T13:27:57.442215+00:00",
+  "version": "16.7.19",
+  "writableSystem": true,
+  "deoptimizationStress": false,
+  "requireSuspendAll": false,
+  "spawnCycles": 5,
+  "attachCycles": 2,
+  "iterations": [
+    {
+      "case": "cold-01",
+      "passed": true,
+      "bootID": "4b7fee1d-36c9-4046-905c-08429abd2acd",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    }
+  ],
+  "passed": true
+}

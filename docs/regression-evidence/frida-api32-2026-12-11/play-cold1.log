@@ -1,0 +1,15 @@
+{"name": "client-server-version", "passed": true, "version": "17.31.1"}
+{"name": "spawn", "passed": true, "pid": 2834, "suspended": true}
+{"name": "spawn-native-attach", "passed": true, "pid": 2834, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "raw-api-java-bridge-detection", "passed": true, "rawJavaGlobal": "undefined"}
+{"name": "spawn-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336}
+{"name": "spawn-java-hook", "passed": true, "pid": 2834, "baseline": "original:control", "kind": "java-hook", "token": "spawn-98c92243e3e64ab2b7fbae72bd7ff0f9", "input": "spawn-98c92243e3e64ab2b7fbae72bd7ff0f9:3", "original": "original:spawn-98c92243e3e64ab2b7fbae72bd7ff0f9:3", "replacement": "hooked:spawn-98c92243e3e64ab2b7fbae72bd7ff0f9:3", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "spawn-detach-restores-java", "passed": true, "pid": 2834}
+{"name": "attach-native-attach", "passed": true, "pid": 2834, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "attach-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336}
+{"name": "attach-java-hook", "passed": true, "pid": 2834, "baseline": "original:control", "kind": "java-hook", "token": "attach-c79ce18b98e2436293fc92abad87849b", "input": "attach-c79ce18b98e2436293fc92abad87849b:8", "original": "original:attach-c79ce18b98e2436293fc92abad87849b:8", "replacement": "hooked:attach-c79ce18b98e2436293fc92abad87849b:8", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "attach-detach-restores-java", "passed": true, "pid": 2834}
+{"name": "attach-native-attach", "passed": true, "pid": 2834, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "attach-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336}
+{"name": "attach-java-hook", "passed": true, "pid": 2834, "baseline": "original:control", "kind": "java-hook", "token": "attach-69371184bab4474fa4ca8eac061e947a", "input": "attach-69371184bab4474fa4ca8eac061e947a:13", "original": "original:attach-69371184bab4474fa4ca8eac061e947a:13", "replacement": "hooked:attach-69371184bab4474fa4ca8eac061e947a:13", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "attach-detach-restores-java", "passed": true, "pid": 2834}

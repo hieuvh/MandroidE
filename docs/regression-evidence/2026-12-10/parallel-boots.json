@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "runs": [
+    {
+      "name": "aosp35",
+      "status": 0,
+      "serial": "emulator-5582",
+      "passed": true
+    },
+    {
+      "name": "play35",
+      "status": 0,
+      "serial": "emulator-5584",
+      "passed": true
+    }
+  ]
+}

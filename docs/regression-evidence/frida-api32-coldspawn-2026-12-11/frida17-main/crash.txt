@@ -1,0 +1,50 @@
+--------- beginning of crash
+12-11 02:01:14.538  4763  4763 F libc    : Fatal signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x6ec28d7880 in tid 4763 (oide.fridaprobe), pid 4763 (oide.fridaprobe)
+12-11 02:01:14.947  4802  4802 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-11 02:01:14.947  4802  4802 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_arm64/emulator64_arm64:12/SE1B.240122.005/11418786:user/release-keys'
+12-11 02:01:14.947  4802  4802 F DEBUG   : Revision: '0'
+12-11 02:01:14.947  4802  4802 F DEBUG   : ABI: 'arm64'
+12-11 02:01:14.947  4802  4802 F DEBUG   : Timestamp: 2026-12-11 02:01:14.590213763+0700
+12-11 02:01:14.947  4802  4802 F DEBUG   : Process uptime: 0s
+12-11 02:01:14.947  4802  4802 F DEBUG   : Cmdline: app.mandroide.fridaprobe
+12-11 02:01:14.947  4802  4802 F DEBUG   : pid: 4763, tid: 4763, name: oide.fridaprobe  >>> app.mandroide.fridaprobe <<<
+12-11 02:01:14.947  4802  4802 F DEBUG   : uid: 10150
+12-11 02:01:14.947  4802  4802 F DEBUG   : tagged_addr_ctrl: 0000000000000001
+12-11 02:01:14.947  4802  4802 F DEBUG   : signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x6ec28d7880
+12-11 02:01:14.947  4802  4802 F DEBUG   : Abort message: 'Check failed: cur_depth_ == num_frames_ (cur_depth_=8, num_frames_=7) '
+12-11 02:01:14.947  4802  4802 F DEBUG   :     x0  0000000000000000  x1  0000006e92cc542c  x2  0000000000000002  x3  0000000000000000
+12-11 02:01:14.947  4802  4802 F DEBUG   :     x4  0000006f026b4e55  x5  b40000704579e66b  x6  0000000000000020  x7  0000000000000028
+12-11 02:01:14.947  4802  4802 F DEBUG   :     x8  00000071b5f95000  x9  0000006f028d7880  x10 000000006f4d4060  x11 0000006ec28d7000
+12-11 02:01:14.947  4802  4802 F DEBUG   :     x12 0000000000004408  x13 00000376146bc408  x14 0000000000000110  x15 0000000000000008
+12-11 02:01:14.947  4802  4802 F DEBUG   :     x16 0000006ec28d7880  x17 00000071af724fe8  x18 00000071b65ca000  x19 b400006fc57d76b0
+12-11 02:01:14.947  4802  4802 F DEBUG   :     x20 b400006f557cdf30  x21 0000006f026b40db  x22 b400006fc57d76b0  x23 000000007031ef58
+12-11 02:01:14.947  4802  4802 F DEBUG   :     x24 b4000070557dcad0  x25 0000006f026c2e00  x26 0000006f026d1504  x27 b4000070557dca80
+12-11 02:01:14.947  4802  4802 F DEBUG   :     x28 0000006f026b4e53  x29 0000007fee3f2890
+12-11 02:01:14.947  4802  4802 F DEBUG   :     lr  0000006f02a60858  sp  0000007fee3f2860  pc  0000006f02c6a198  pst 0000000080000000
+12-11 02:01:14.947  4802  4802 F DEBUG   : backtrace:
+12-11 02:01:14.947  4802  4802 F DEBUG   :       #00 pc 000000000066a198  /apex/com.android.art/lib64/libart.so!libart.so (art::PcIsWithinQuickCode(art::ArtMethod*, unsigned long)+264) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 02:01:14.947  4802  4802 F DEBUG   :       #01 pc 0000000000460854  /apex/com.android.art/lib64/libart.so!libart.so (art::DumpNativeStack(std::__1::basic_ostream<char, std::__1::char_traits<char> >&, int, BacktraceMap*, char const*, art::ArtMethod*, void*, bool)+684) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 02:01:14.947  4802  4802 F DEBUG   :       #02 pc 00000000006ffed0  /apex/com.android.art/lib64/libart.so!libart.so (art::Thread::DumpStack(std::__1::basic_ostream<char, std::__1::char_traits<char> >&, bool, BacktraceMap*, bool) const+252) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 02:01:14.950  4802  4802 F DEBUG   :       #03 pc 00000000006e6be4  /apex/com.android.art/lib64/libart.so!libart.so (art::AbortState::DumpThread(std::__1::basic_ostream<char, std::__1::char_traits<char> >&, art::Thread*) const+60) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 02:01:14.950  4802  4802 F DEBUG   :       #04 pc 00000000006d824c  /apex/com.android.art/lib64/libart.so!libart.so (art::AbortState::Dump(std::__1::basic_ostream<char, std::__1::char_traits<char> >&) const+280) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 02:01:14.950  4802  4802 F DEBUG   :       #05 pc 00000000006d7fa8  /apex/com.android.art/lib64/libart.so!libart.so (art::Runtime::Abort(char const*)+1672) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 02:01:14.950  4802  4802 F DEBUG   :       #06 pc 000000000001595c  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_3::__invoke(char const*)+76) (BuildId: 225cc3496ad7ce1867ed9bd3357de134)
+12-11 02:01:14.950  4802  4802 F DEBUG   :       #07 pc 0000000000014f8c  /apex/com.android.art/lib64/libbase.so (android::base::LogMessage::~LogMessage()+364) (BuildId: 225cc3496ad7ce1867ed9bd3357de134)
+12-11 02:01:14.950  4802  4802 F DEBUG   :       #08 pc 00000000002ea714  /apex/com.android.art/lib64/libart.so!libart.so (void art::StackVisitor::WalkStack<(art::StackVisitor::CountTransitions)0>(bool)+10604) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 02:01:14.950  4802  4802 F DEBUG   :       #09 pc 0000000000536a50  /apex/com.android.art/lib64/libart.so!libart.so (art::instrumentation::InstrumentationInstallStack(art::Thread*, void*)+104) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 02:01:14.950  4802  4802 F DEBUG   :       #10 pc 0000000000537860  /apex/com.android.art/lib64/libart.so!libart.so (art::instrumentation::Instrumentation::UpdateStubs()+560) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 02:01:14.951  4802  4802 F DEBUG   :       #11 pc 0000000000537428  /apex/com.android.art/lib64/libart.so!libart.so (art::instrumentation::Instrumentation::ConfigureStubs(char const*, art::instrumentation::Instrumentation::InstrumentationLevel)+116) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 02:01:14.951  4802  4802 F DEBUG   :       #12 pc 0000000000539254  /apex/com.android.art/lib64/libart.so!libart.so (art::instrumentation::Instrumentation::DeoptimizeEverything(char const*)+60) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 02:01:14.951  4802  4802 F DEBUG   :       #13 pc 0000000000fca42c  /memfd:frida-agent-64.so (deleted)
+12-11 02:01:14.951  4802  4802 F DEBUG   :       #14 pc 0000000000fc9de0  /memfd:frida-agent-64.so (deleted)
+12-11 02:01:14.951  4802  4802 F DEBUG   :       #15 pc 0000000000e85988  /memfd:frida-agent-64.so (deleted)
+12-11 02:01:14.951  4802  4802 F DEBUG   :       #16 pc 0000000000e85548  /memfd:frida-agent-64.so (deleted)
+12-11 02:01:14.951  4802  4802 F DEBUG   :       #17 pc 0000000000e854a4  /memfd:frida-agent-64.so (deleted)
+12-11 02:01:14.951  4802  4802 F DEBUG   :       #18 pc 0000000001078d9c  /memfd:frida-agent-64.so (deleted)
+12-11 02:01:14.951  4802  4802 F DEBUG   :       #19 pc 000000000107b378  /memfd:frida-agent-64.so (deleted)
+12-11 02:01:14.951  4802  4802 F DEBUG   :       #20 pc 0000000001078acc  /memfd:frida-agent-64.so (deleted)
+12-11 02:01:14.951  4802  4802 F DEBUG   :       #21 pc 0000000000e81c3c  /memfd:frida-agent-64.so (deleted)
+12-11 02:01:14.951  4802  4802 F DEBUG   :       #22 pc 0000000000e8be9c  /memfd:frida-agent-64.so (deleted)
+12-11 02:01:14.951  4802  4802 F DEBUG   :       #23 pc 0000000000fca120  /memfd:frida-agent-64.so (deleted)
+12-11 02:01:14.951  4802  4802 F DEBUG   :       #24 pc 0000000000fca6c4  /memfd:frida-agent-64.so (deleted)
+12-11 02:01:14.951  4802  4802 F DEBUG   :       #25 pc 0000000000000048  <anonymous:719b656000>

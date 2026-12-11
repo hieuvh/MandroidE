@@ -1,0 +1,73 @@
+[
+  {
+    "name": "tools",
+    "packages": [],
+    "sha256": "c1bd66511b4ecf20181810a5a63801265f17c971798c876a3addd45ac32718d5"
+  },
+  {
+    "name": "play",
+    "packages": [
+      {
+        "path": "system-images;android-32;google_apis_playstore;arm64-v8a",
+        "obsolete": null,
+        "revision": "4",
+        "size": "1528883651",
+        "url": "arm64-v8a-32_r04-darwin.zip",
+        "checksum": "0a2cda9c5ee861f924170f07f272652732372f73",
+        "license": "android-sdk-arm-dbt-license"
+      },
+      {
+        "path": "system-images;android-33;google_apis_playstore;arm64-v8a",
+        "obsolete": null,
+        "revision": "9",
+        "size": "1713468508",
+        "url": "arm64-v8a-33_r09.zip",
+        "checksum": "97b81c9eb787667e53d5ae9de428284e4f230259",
+        "license": "android-sdk-arm-dbt-license"
+      },
+      {
+        "path": "system-images;android-34;google_apis_playstore;arm64-v8a",
+        "obsolete": null,
+        "revision": "14",
+        "size": "1548905381",
+        "url": "arm64-v8a-34_r14.zip",
+        "checksum": "c307c3301dc52635ebc78b943c39b3c377856ebc",
+        "license": "android-sdk-arm-dbt-license"
+      }
+    ],
+    "sha256": "51c9444bf58276079be1b7c75505543b0e6d9d6e6f907cc56c851b92074314f8"
+  },
+  {
+    "name": "aosp",
+    "packages": [
+      {
+        "path": "system-images;android-32;default;arm64-v8a",
+        "obsolete": null,
+        "revision": "2",
+        "size": "643262633",
+        "url": "arm64-v8a-32_r02.zip",
+        "checksum": "c57d92a4131590b2a3b62f2a728766aa6bbec57f",
+        "license": "android-sdk-license"
+      },
+      {
+        "path": "system-images;android-33;default;arm64-v8a",
+        "obsolete": null,
+        "revision": "2",
+        "size": "672331372",
+        "url": "arm64-v8a-33_r02.zip",
+        "checksum": "69883e92b77f8705af135ee86e1d87589f8f113e",
+        "license": "android-sdk-license"
+      },
+      {
+        "path": "system-images;android-34;default;arm64-v8a",
+        "obsolete": null,
+        "revision": "4",
+        "size": "705115396",
+        "url": "arm64-v8a-34_r04.zip",
+        "checksum": "d9f2011131919abe952814e041f16f317242c3fa",
+        "license": "android-sdk-license"
+      }
+    ],
+    "sha256": "7b119fdc282a65432aab52e8bbc64546f7fb6ec74e79e235633c60d06564b111"
+  }
+]

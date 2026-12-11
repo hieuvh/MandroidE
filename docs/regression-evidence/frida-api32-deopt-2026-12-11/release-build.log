@@ -1,0 +1,12 @@
+Building for production...
+[1 / 1]
+[4 / 9] MandroidEProbe-product
+[8 / 12] MandroidEProbe-product
+[10 / 12] MandroidEProbe-product
+[10 / 12] MandroidE-product
+[12 / 12] MandroidE-product
+[13 / 14] MandroidE-product
+[16 / 17] MandroidEProbe-product
+Build complete! (11,26 secs)
+$PROJECT/.research/frida17-deopt-20261211-continued/candidate/MandroidE.app: replacing existing signature
+Ứng dụng đã tạo: $PROJECT/.research/frida17-deopt-20261211-continued/candidate/MandroidE.app

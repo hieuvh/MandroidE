@@ -1,0 +1,32 @@
+--------- beginning of crash
+12-11 00:14:09.175  4429  4443 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0xd in tid 4443 (Signal Catcher), pid 4429 (oide.fridaprob)
+12-11 00:14:09.652  4467  4467 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-11 00:14:09.652  4467  4467 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_arm64/emulator64_arm64:12/SE1B.240122.005/11418786:user/release-keys'
+12-11 00:14:09.652  4467  4467 F DEBUG   : Revision: '0'
+12-11 00:14:09.652  4467  4467 F DEBUG   : ABI: 'arm64'
+12-11 00:14:09.652  4467  4467 F DEBUG   : Timestamp: 2026-12-11 00:14:09.238467784+0700
+12-11 00:14:09.652  4467  4467 F DEBUG   : Process uptime: 0s
+12-11 00:14:09.652  4467  4467 F DEBUG   : Cmdline: com.google.android.inputmethod.latin
+12-11 00:14:09.652  4467  4467 F DEBUG   : pid: 4429, tid: 4443, name: Signal Catcher  >>> com.google.android.inputmethod.latin <<<
+12-11 00:14:09.652  4467  4467 F DEBUG   : uid: 10150
+12-11 00:14:09.652  4467  4467 F DEBUG   : tagged_addr_ctrl: 0000000000000001
+12-11 00:14:09.652  4467  4467 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0xd
+12-11 00:14:09.652  4467  4467 F DEBUG   : Cause: null pointer dereference
+12-11 00:14:09.652  4467  4467 F DEBUG   :     x0  0000007134215bd8  x1  000000000000000b  x2  00000073df867da0  x3  00000073df867e20
+12-11 00:14:09.652  4467  4467 F DEBUG   :     x4  0000000000000000  x5  0000000000000000  x6  0000000000000000  x7  000000711fffb898
+12-11 00:14:09.653  4467  4467 F DEBUG   :     x8  6954651dad5bf995  x9  0000000000000001  x10 000000711fffc040  x11 0000000000000000
+12-11 00:14:09.653  4467  4467 F DEBUG   :     x12 0000000000000001  x13 0000000000000008  x14 0000007133acdcfc  x15 0000000000000000
+12-11 00:14:09.653  4467  4467 F DEBUG   :     x16 00000073e0d53220  x17 00000073ce4e132c  x18 000000711d1c2000  x19 00000073df867e20
+12-11 00:14:09.653  4467  4467 F DEBUG   :     x20 00000073df867da0  x21 000000000000000b  x22 0000007134215bd8  x23 00000073e0d54708
+12-11 00:14:09.653  4467  4467 F DEBUG   :     x24 00000073e0d55000  x25 000000711fffc000  x26 0000000000000000  x27 00000073e0d54318
+12-11 00:14:09.653  4467  4467 F DEBUG   :     x28 0000000000000000  x29 00000073df867cb0
+12-11 00:14:09.653  4467  4467 F DEBUG   :     lr  00000073e0d4f328  sp  00000073df867b70  pc  0000007133c539fc  pst 0000000080000000
+12-11 00:14:09.653  4467  4467 F DEBUG   : backtrace:
+12-11 00:14:09.653  4467  4467 F DEBUG   :       #00 pc 00000000004539fc  /apex/com.android.art/lib64/libart.so (art::FaultManager::HandleFault(int, siginfo*, void*)+68) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 00:14:09.653  4467  4467 F DEBUG   :       #01 pc 0000000000002324  /apex/com.android.art/lib64/libsigchain.so (art::SignalChain::Handler(int, siginfo*, void*)+664) (BuildId: 2f3dd9ddbfe5a53656dcfcf52b3d4612)
+12-11 00:14:09.653  4467  4467 F DEBUG   :       #02 pc 000000000000089c  [vdso]
+12-11 00:14:09.653  4467  4467 F DEBUG   :       #03 pc 0000000000000000  <unknown>
+12-11 00:14:09.653  4467  4467 F DEBUG   :       #04 pc 00000000004222f8  /apex/com.android.art/lib64/libart.so (art::SignalSet::SignalSet()+28) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 00:14:09.653  4467  4467 F DEBUG   :       #05 pc 0000000000421534  /apex/com.android.art/lib64/libart.so (art::SignalCatcher::Run(void*)+180) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 00:14:09.653  4467  4467 F DEBUG   :       #06 pc 00000000000b1810  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+264) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 00:14:09.653  4467  4467 F DEBUG   :       #07 pc 00000000000512f0  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: cd7952cb40d1a2deca6420c2da7910be)

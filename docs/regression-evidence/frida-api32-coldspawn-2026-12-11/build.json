@@ -1,0 +1,12 @@
+{
+  "version": "0.10.3",
+  "build": "15",
+  "binarySHA256": "00bf7c07da7a597d9993d7f1f7b08acbb8a334d4f6182332137dfe6dd50bdd24",
+  "shimSHA256": "9459d4be15728dd9af35e5292754fe58c4a5b5d3ae0f0516065452f47c5e19e2",
+  "shimMatchesSource": true,
+  "adHocSignatureVerified": true,
+  "installedBundle": "dist/MandroidE.app",
+  "previousBundle": "dist/MandroidE-before-coldspawn-20261211.app",
+  "replacedViaRename": true,
+  "postRenameSignatureVerified": true
+}

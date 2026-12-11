@@ -1,0 +1,15 @@
+Building for production...
+[Planning deferred tasks]
+[18 / 32] CArchive
+[20 / 33] MandroidCore
+[23 / 35] MandroidCore
+[28 / 35] MandroidEProbe-product
+[31 / 37] MandroidEProbe-product
+[33 / 37] MandroidEProbe-product
+[35 / 40] MandroidEProbe-product
+[36 / 40] MandroidE-product
+[38 / 40] MandroidE-product
+[39 / 40] MandroidE-product
+Build complete! (15,25 secs)
+<workspace>/dist/MandroidE-frida32-candidate.app: replacing existing signature
+Ứng dụng đã tạo: <workspace>/dist/MandroidE-frida32-candidate.app

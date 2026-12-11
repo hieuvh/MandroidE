@@ -1,0 +1,14 @@
+{
+  "serial": "emulator-5584",
+  "api": "32",
+  "fingerprint": "google/sdk_gphone64_arm64/emulator64_arm64:12/SE1B.240122.005/11418786:user/release-keys",
+  "abi": "arm64-v8a",
+  "selinux": "Enforcing",
+  "magiskCore": "26.4:MAGISK:R",
+  "zygisk": "value=0",
+  "rootUID": "0",
+  "userdataMarker": "preserved",
+  "fridaClient": "17.31.1",
+  "fridaTools": "14.13.2",
+  "javaBridge": "7.1.0"
+}

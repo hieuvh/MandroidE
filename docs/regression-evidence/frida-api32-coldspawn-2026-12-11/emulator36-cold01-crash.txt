@@ -1,0 +1,65 @@
+--------- beginning of crash
+12-11 01:47:57.532  1260  1269 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0xd in tid 1269 (id.printspoole), pid 1260 (id.printspoole)
+12-11 01:47:57.806  1335  1335 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-11 01:47:57.806  1335  1335 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_arm64/emulator64_arm64:12/SE1B.240122.005/11418786:user/release-keys'
+12-11 01:47:57.806  1335  1335 F DEBUG   : Revision: '0'
+12-11 01:47:57.806  1335  1335 F DEBUG   : ABI: 'arm64'
+12-11 01:47:57.806  1335  1335 F DEBUG   : Timestamp: 2026-12-11 01:47:57.607206708+0700
+12-11 01:47:57.806  1335  1335 F DEBUG   : Process uptime: 0s
+12-11 01:47:57.806  1335  1335 F DEBUG   : Cmdline: <pre-initialized>
+12-11 01:47:57.806  1335  1335 F DEBUG   : pid: 1260, tid: 1269, name: id.printspoole  >>> <pre-initialized> <<<
+12-11 01:47:57.806  1335  1335 F DEBUG   : uid: 10083
+12-11 01:47:57.806  1335  1335 F DEBUG   : tagged_addr_ctrl: 0000000000000001
+12-11 01:47:57.806  1335  1335 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0xd
+12-11 01:47:57.806  1335  1335 F DEBUG   : Cause: null pointer dereference
+12-11 01:47:57.806  1335  1335 F DEBUG   :     x0  0000007ac5615bd8  x1  000000000000000b  x2  0000007d6f9f4da0  x3  0000007d6f9f4e20
+12-11 01:47:57.806  1335  1335 F DEBUG   :     x4  0000000000000000  x5  0000000000000000  x6  0000000039363231  x7  0000000039363231
+12-11 01:47:57.806  1335  1335 F DEBUG   :     x8  867f904540d5dcc6  x9  0000000000000001  x10 0000007aaea1a040  x11 0000000000000000
+12-11 01:47:57.806  1335  1335 F DEBUG   :     x12 0000000000000001  x13 0000000000000001  x14 0000000000000000  x15 0000000000000030
+12-11 01:47:57.806  1335  1335 F DEBUG   :     x16 0000007d5b276220  x17 0000007d5bdcc32c  x18 0000007aadd44000  x19 0000007d6f9f4e20
+12-11 01:47:57.806  1335  1335 F DEBUG   :     x20 0000007d6f9f4da0  x21 000000000000000b  x22 0000007ac5615bd8  x23 0000007d5b277708
+12-11 01:47:57.806  1335  1335 F DEBUG   :     x24 0000007d5b278000  x25 0000007aaea1a000  x26 0000000000000000  x27 0000007d5b277318
+12-11 01:47:57.806  1335  1335 F DEBUG   :     x28 0000000000000000  x29 0000007d6f9f4cb0
+12-11 01:47:57.806  1335  1335 F DEBUG   :     lr  0000007d5b272328  sp  0000007d6f9f4b70  pc  0000007ac50539fc  pst 0000000080000000
+12-11 01:47:57.806  1335  1335 F DEBUG   : backtrace:
+12-11 01:47:57.806  1335  1335 F DEBUG   :       #00 pc 00000000004539fc  /apex/com.android.art/lib64/libart.so (art::FaultManager::HandleFault(int, siginfo*, void*)+68) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:47:57.806  1335  1335 F DEBUG   :       #01 pc 0000000000002324  /apex/com.android.art/lib64/libsigchain.so (art::SignalChain::Handler(int, siginfo*, void*)+664) (BuildId: 2f3dd9ddbfe5a53656dcfcf52b3d4612)
+12-11 01:47:57.806  1335  1335 F DEBUG   :       #02 pc 000000000000089c  [vdso]
+12-11 01:47:57.806  1335  1335 F DEBUG   :       #03 pc 0000000000000000  <unknown>
+12-11 01:47:57.806  1335  1335 F DEBUG   :       #04 pc 00000000003e5038  /apex/com.android.art/lib64/libart.so (art::Runtime::AttachCurrentThread(char const*, bool, _jobject*, bool)+68) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:47:57.806  1335  1335 F DEBUG   :       #05 pc 0000000000021064  /apex/com.android.art/lib64/libperfetto_hprof.so (void* std::__1::__thread_proxy<std::__1::tuple<std::__1::unique_ptr<std::__1::__thread_struct, std::__1::default_delete<std::__1::__thread_struct> >, ArtPlugin_Initialize::$_33> >(void*)+108) (BuildId: 3451c89ffa8cc7a37c7765bde07d2dd9)
+12-11 01:47:57.806  1335  1335 F DEBUG   :       #06 pc 00000000000b1810  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+264) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:47:57.806  1335  1335 F DEBUG   :       #07 pc 00000000000512f0  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:48:07.706  3788  3790 F libc    : Fatal signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x7ac5410d50 in tid 3790 (timeinitialize), pid 3788 (timeinitialize)
+12-11 01:48:07.999  3796  3796 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-11 01:48:07.999  3796  3796 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_arm64/emulator64_arm64:12/SE1B.240122.005/11418786:user/release-keys'
+12-11 01:48:07.999  3796  3796 F DEBUG   : Revision: '0'
+12-11 01:48:07.999  3796  3796 F DEBUG   : ABI: 'arm64'
+12-11 01:48:07.999  3796  3796 F DEBUG   : Timestamp: 2026-12-11 01:48:07.746837171+0700
+12-11 01:48:07.999  3796  3796 F DEBUG   : Process uptime: 0s
+12-11 01:48:07.999  3796  3796 F DEBUG   : Cmdline: zygote64
+12-11 01:48:07.999  3796  3796 F DEBUG   : pid: 3788, tid: 3790, name: timeinitialize  >>> zygote64 <<<
+12-11 01:48:07.999  3796  3796 F DEBUG   : uid: 10097
+12-11 01:48:07.999  3796  3796 F DEBUG   : tagged_addr_ctrl: 0000000000000001
+12-11 01:48:07.999  3796  3796 F DEBUG   : signal 11 (SIGSEGV), code 1 (SEGV_MAPERR), fault addr 0x7ac5410d50
+12-11 01:48:07.999  3796  3796 F DEBUG   :     x0  0000007ac5615bd8  x1  000000000000000b  x2  0000007d7162cda0  x3  0000007d7162ce20
+12-11 01:48:07.999  3796  3796 F DEBUG   :     x4  b400007c37845108  x5  0000000000000004  x6  0000000030393733  x7  0000000030393733
+12-11 01:48:07.999  3796  3796 F DEBUG   :     x8  867f904540d5dcc6  x9  0000000000000001  x10 0000007d6f92d040  x11 0000000000000000
+12-11 01:48:07.999  3796  3796 F DEBUG   :     x12 0000000000000001  x13 0000000007e5a5b5  x14 0000000000000000  x15 0000000000000030
+12-11 01:48:07.999  3796  3796 F DEBUG   :     x16 0000007d5b276220  x17 0000007d5bdcc32c  x18 0000007aabfb6000  x19 0000007d7162ce20
+12-11 01:48:07.999  3796  3796 F DEBUG   :     x20 0000007d7162cda0  x21 0000007d7162cda0  x22 0000000000000000  x23 0000007d5b277708
+12-11 01:48:07.999  3796  3796 F DEBUG   :     x24 0000007d5b278000  x25 0000007d6f92d000  x26 0000007ac5410000  x27 0000007d5b277318
+12-11 01:48:07.999  3796  3796 F DEBUG   :     x28 0000000000000000  x29 0000007d7162ccb0
+12-11 01:48:07.999  3796  3796 F DEBUG   :     lr  0000007d5b272328  sp  0000007d7162cb70  pc  0000007ac50539f0  pst 0000000080000000
+12-11 01:48:07.999  3796  3796 F DEBUG   : backtrace:
+12-11 01:48:07.999  3796  3796 F DEBUG   :       #00 pc 00000000004539f0  /apex/com.android.art/lib64/libart.so (art::FaultManager::HandleFault(int, siginfo*, void*)+56) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:48:07.999  3796  3796 F DEBUG   :       #01 pc 0000000000002324  /apex/com.android.art/lib64/libsigchain.so (art::SignalChain::Handler(int, siginfo*, void*)+664) (BuildId: 2f3dd9ddbfe5a53656dcfcf52b3d4612)
+12-11 01:48:07.999  3796  3796 F DEBUG   :       #02 pc 000000000000089c  [vdso]
+12-11 01:48:07.999  3796  3796 F DEBUG   :       #03 pc 00000000007fbc30  /apex/com.android.art/lib64/libart.so (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:48:07.999  3796  3796 F DEBUG   :       #04 pc 00000000003e8b00  /apex/com.android.art/lib64/libart.so (art::Thread::InitStackHwm()+1024) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:48:07.999  3796  3796 F DEBUG   :       #05 pc 00000000003e73d8  /apex/com.android.art/lib64/libart.so (art::Thread::Init(art::ThreadList*, art::JavaVMExt*, art::JNIEnvExt*)+108) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:48:07.999  3796  3796 F DEBUG   :       #06 pc 00000000003e5938  /apex/com.android.art/lib64/libart.so (art::Thread::Attach(char const*, bool, _jobject*, bool)+176) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:48:07.999  3796  3796 F DEBUG   :       #07 pc 00000000003e504c  /apex/com.android.art/lib64/libart.so (art::Runtime::AttachCurrentThread(char const*, bool, _jobject*, bool)+88) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:48:07.999  3796  3796 F DEBUG   :       #08 pc 0000000000708150  /apex/com.android.art/lib64/libart.so (art::ThreadPoolWorker::Callback(void*)+108) (BuildId: 2b417e2566f5eb686666666b6ee952ea)
+12-11 01:48:07.999  3796  3796 F DEBUG   :       #09 pc 00000000000b1810  /apex/com.android.runtime/lib64/bionic/libc.so (__pthread_start(void*)+264) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 01:48:07.999  3796  3796 F DEBUG   :       #10 pc 00000000000512f0  /apex/com.android.runtime/lib64/bionic/libc.so (__start_thread+64) (BuildId: cd7952cb40d1a2deca6420c2da7910be)

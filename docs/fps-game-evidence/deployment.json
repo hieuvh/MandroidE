@@ -1,0 +1,14 @@
+{
+  "installed_at": "2026-12-10T09:50:04.560163+07:00",
+  "version": "0.10.1",
+  "build": "13",
+  "app_path": "$PROJECT/dist/MandroidE.app",
+  "previous_app": "$PROJECT/dist/MandroidE-previous-0.10.0-d065867c.app",
+  "executable_sha256": "9fcbf960ac056b335da82ccca55b6a15d861040004288788f73bbddf73976796",
+  "signature_verified": true,
+  "launch_verified": true,
+  "ui_verified": true,
+  "running_pid": 19997,
+  "launch_arguments": [],
+  "ui_observation": "Main window visible; existing Android 12 Google Play device remained stopped; new aim-button wording visible."
+}

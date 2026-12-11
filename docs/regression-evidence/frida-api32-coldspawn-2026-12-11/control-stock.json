@@ -1,0 +1,17 @@
+[
+  {
+    "case": "control-stock-01",
+    "bootID": "eee9c9fe-875a-4d1e-a8be-a4ad3356a7d2",
+    "nativeCrashes": 0
+  },
+  {
+    "case": "control-stock-02",
+    "bootID": "b913f075-6efd-4b48-97d5-24c8115f9a17",
+    "nativeCrashes": 0
+  },
+  {
+    "case": "control-stock-03",
+    "bootID": "afbb6b17-b878-4918-b897-39e46f4cf678",
+    "nativeCrashes": 0
+  }
+]

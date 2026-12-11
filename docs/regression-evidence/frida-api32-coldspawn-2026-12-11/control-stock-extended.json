@@ -1,0 +1,32 @@
+[
+  {
+    "case": "control-stock-extended-01",
+    "bootID": "1a0d9328-41c9-4cd6-b824-178e6d41cbda",
+    "nativeCrashes": 0
+  },
+  {
+    "case": "control-stock-extended-02",
+    "bootID": "543319ce-80fe-493a-8357-8500e087127b",
+    "nativeCrashes": 0
+  },
+  {
+    "case": "control-stock-extended-03",
+    "bootID": "290346f6-7a49-4f40-9f19-c8b35864c7a8",
+    "nativeCrashes": 0
+  },
+  {
+    "case": "control-stock-extended-04",
+    "bootID": "cd87351f-ad84-46d1-9fb2-7c772267f425",
+    "nativeCrashes": 0
+  },
+  {
+    "case": "control-stock-extended-05",
+    "bootID": "7521ef7a-e1e3-49f3-9216-d2f3ee771b72",
+    "nativeCrashes": 0
+  },
+  {
+    "case": "control-stock-extended-06",
+    "bootID": "5ac1b8ab-fd81-4c4b-afa0-8c56bac911ab",
+    "nativeCrashes": 0
+  }
+]

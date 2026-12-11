@@ -1,0 +1,16 @@
+{
+  "version": "0.10.4",
+  "build": "16",
+  "adHocSignatureVerified": true,
+  "resourceMatchesSource": true,
+  "resourceSHA256": "de7e086611e6ba6b8ac3e6a7a36def5a82d7fd13ed48418c3b2a88cbc2a99504",
+  "binarySHA256": "52fd5d58b9627c2d60cd161b6f266eaac9c7e9a9acfb3dc924c3d846839bd248",
+  "swiftCoreTests": 141,
+  "swiftFeatureTests": 16,
+  "pythonTests": 3,
+  "installedAppReplaced": true,
+  "candidateKeptSeparately": true,
+  "releaseGate": null,
+  "formerReleaseHoldResolved": "User confirmed manual deletion of the disposable AVD.",
+  "promotion": "promotion.json"
+}

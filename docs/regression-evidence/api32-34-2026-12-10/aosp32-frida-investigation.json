@@ -1,0 +1,88 @@
+{
+  "configuration": "Disposable AOSP API 32 ARM64; writable /system; SELinux Enforcing",
+  "trials": [
+    {
+      "test": "frida32-compat-reattach",
+      "client": "16.7.19",
+      "api": "32",
+      "passed": false,
+      "deoptimize": true,
+      "freshAttach": false,
+      "checksPassed": [],
+      "errorExcerpt": "TimedOutError('unexpectedly timed out while waiting for app to launch')"
+    },
+    {
+      "test": "frida32-clean-attach",
+      "client": "16.7.19",
+      "api": "32",
+      "passed": false,
+      "deoptimize": true,
+      "freshAttach": false,
+      "checksPassed": [],
+      "errorExcerpt": "TimeoutExpired(['.research/regression-api32-34-20261210-211158/aosp32/sdk/platform-tools/adb', '-s', 'emulator-5584', 'shell', 'am', 'start', '-W', '-n', 'app.mandroide.fridaprobe/.MainActivity'], 30)"
+    },
+    {
+      "test": "frida32-modern-deopt",
+      "client": "17.31.1",
+      "api": "32",
+      "passed": false,
+      "deoptimize": true,
+      "freshAttach": false,
+      "checksPassed": [
+        "spawn",
+        "spawn-native-attach",
+        "raw-api-java-bridge-detection"
+      ],
+      "errorExcerpt": "AssertionError({'type': 'error', 'description': 'Error: Unable to determine Instrumentation field offsets', 'stack': 'Error: Unable to determine Instrumentation field offsets\\n    at _getArtInstrumentationSpec (/script2.js:3643:22)\\n    at <anonymous> (/script2.js:1907:24)\\n    at <anonymous> (/script2.js:6243:88)\\n    at onThreadStateTransitionComplete (/script2.js:4073:7)', 'fileName': '/script2.js', 'lineNumber': 3643, 'columnNumber': 22})"
+    },
+    {
+      "test": "frida32-modern-fresh",
+      "client": "17.31.1",
+      "api": "32",
+      "passed": false,
+      "deoptimize": false,
+      "freshAttach": true,
+      "checksPassed": [
+        "spawn",
+        "spawn-native-attach",
+        "raw-api-java-bridge-detection",
+        "spawn-java-hook",
+        "spawn-detach-restores-java",
+        "attach-native-attach"
+      ],
+      "errorExcerpt": "AssertionError({'kind': 'java-hook', 'token': 'attach-4683e333cda14987b71718fb8509f55c', 'input': 'attach-4683e333cda14987b71718fb8509f55c:2', 'original': 'hooked:attach-4683e333cda14987b71718fb8509f55c:2', 'replacement': 'hooked:attach-4683e333cda14987b71718fb8509f55c:2'})"
+    },
+    {
+      "test": "frida32-no-preload-reattach",
+      "client": "16.7.19",
+      "api": "32",
+      "passed": false,
+      "deoptimize": true,
+      "freshAttach": false,
+      "checksPassed": [],
+      "errorExcerpt": "TimedOutError('unexpectedly timed out while waiting for app to launch')"
+    },
+    {
+      "test": "frida32-usap-reattach",
+      "client": "16.7.19",
+      "api": "32",
+      "passed": false,
+      "deoptimize": true,
+      "freshAttach": false,
+      "checksPassed": [],
+      "errorExcerpt": "TimedOutError('unexpectedly timed out while waiting for app to launch')"
+    },
+    {
+      "test": "17.16.4 with bridge 7.0.13",
+      "client": "17.16.4",
+      "passed": false,
+      "checksPassed": [
+        "spawn",
+        "spawn-native-attach",
+        "raw-api-java-bridge-detection"
+      ],
+      "errorExcerpt": "AssertionError({'type': 'error', 'description': 'Error: unable to intercept function at 0x6d1cf1cb6c; please file a bug', 'stack': 'Error: unable to intercept function at 0x6d1cf1cb6c; please file a bug\\n    at value (/frida/runtime/core.js:374)\\n    at instrumentArtFixupStaticTrampolines (/script2.js:4606)\\n    at ensureArtKnowsHowToHandleMethodInstrumentation (/script2.js:4532)\\n    at notifyArtMethodHooked (/script2.js:4253)\\n    at replace (/script2.js:5948)\\n    at set (/script2.js:12486)\\n    at set (/script2.js:12325)\\n    at <anonymous> (/script2.js:13340)\\n    at <anonymous> (/script2.js:2748)\\n    at _performPendingVmOpsWhenReady (/script2.js:13377)\\n    at perform (/script2.js:133"
+    }
+  ],
+  "workaroundsPromotedToProduct": false
+}

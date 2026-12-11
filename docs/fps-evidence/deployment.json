@@ -1,0 +1,10 @@
+{
+  "version": "0.10.0",
+  "build": "12",
+  "app": "$PROJECT/dist/MandroidE.app",
+  "previousApp": "$PROJECT/dist/MandroidE-previous-b11a0692.app",
+  "running": [
+    "68942 $PROJECT/dist/MandroidE.app/Contents/MacOS/MandroidE"
+  ],
+  "sha256": "327413978bc3a9989203e599e6231e3b7baf7bf092eaac12365005dd55b2df4b"
+}

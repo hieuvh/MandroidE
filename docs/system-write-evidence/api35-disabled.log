@@ -1,0 +1,12 @@
+BOOTED emulator-5584 Magisk: false
+SYSTEM_STOCK_READONLY
+
+[07:03:08] accel:
+0
+Hypervisor.Framework OS X Version 27.2
+accel
+[07:03:08] Khởi động MandroidE System RW Test API 35 · emulator-5584 · 2048 MB RAM
+[07:03:24] restarting adbd as root
+[07:03:25] Đã xác minh ADB UID 0 (root).
+[07:03:25] Android đã sẵn sàng. Root ADB: bật.
+

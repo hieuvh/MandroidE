@@ -1,0 +1,14 @@
+BOOTED emulator-5580 Magisk: true
+SYSTEM_STOCK_READONLY
+
+[07:03:26] accel:
+0
+Hypervisor.Framework OS X Version 27.2
+accel
+[07:03:26] Khởi động Android 12 Google Play · API 31 · emulator-5580 · 4096 MB RAM
+[07:03:39] Magisk 26.4 đã hoạt động. Chọn Xác minh root để cấp quyền su cho ADB shell.
+[07:03:40] Đã xác minh Google Play Store, Google Play Services và Google Services Framework.
+[07:03:40] Android đã sẵn sàng. Magisk su: cần xác minh UID 0.
+[07:03:40] Đang yêu cầu su cho ADB shell. Chọn Grant trong Magisk trên Android nếu được hỏi.
+[07:03:40] Đã xác minh Magisk qua ADB su: UID 0. Tiến trình adbd vẫn dùng UID 2000.
+

@@ -1,0 +1,13 @@
+{
+  "emulator": "37.3.10.0 (16970787)",
+  "platformTools": "37.0.3-16887417",
+  "hostABI": "arm64",
+  "isolatedSDK": true,
+  "newImages": 6,
+  "selectedLicenseIDs": [
+    "android-sdk-license",
+    "android-sdk-arm-dbt-license"
+  ],
+  "selectedTermsMatchAlreadyAccepted": true,
+  "newTermsAccepted": false
+}

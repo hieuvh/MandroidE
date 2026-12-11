@@ -1,0 +1,48 @@
+{
+  "started": "2026-12-10T17:17:51.312260+00:00",
+  "client": "17.31.1",
+  "checks": [
+    {
+      "name": "client-server-version",
+      "passed": true,
+      "version": "17.31.1"
+    },
+    {
+      "name": "spawn",
+      "passed": true,
+      "pid": 5783,
+      "suspended": true
+    },
+    {
+      "name": "spawn-native-attach",
+      "passed": true,
+      "pid": 5783,
+      "arch": "arm64",
+      "javaGlobal": "undefined"
+    },
+    {
+      "name": "raw-api-java-bridge-detection",
+      "passed": true,
+      "rawJavaGlobal": "undefined"
+    }
+  ],
+  "agent": "agent-bundle.js",
+  "freshAttach": false,
+  "deoptimize": true,
+  "mainThread": true,
+  "api32Compatibility": false,
+  "api": "32",
+  "avd": "mandroide_bc138ae7aa4143f9a485e81f73f28c63",
+  "serial": "emulator-5582",
+  "endpoint": "127.0.0.1:51799",
+  "events": [
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "java-perform"
+    }
+  ],
+  "passed": false,
+  "error": "AssertionError({'type': 'error', 'description': 'Error: Unable to determine Instrumentation field offsets', 'stack': 'Error: Unable to determine Instrumentation field offsets\\n    at _getArtInstrumentationSpec (/script2.js:3645:22)\\n    at <anonymous> (/script2.js:1909:24)\\n    at <anonymous> (/script2.js:6245:88)\\n    at onThreadStateTransitionComplete (/script2.js:4075:7)', 'fileName': '/script2.js', 'lineNumber': 3645, 'columnNumber': 22})",
+  "finished": "2026-12-10T17:17:51.920364+00:00"
+}

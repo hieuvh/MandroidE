@@ -1,0 +1,16 @@
+{
+  "checkedAt": "2026-12-10T17:57:09.407363+00:00",
+  "adbDevicesEmpty": true,
+  "adbForwardsEmpty": true,
+  "ownedEmulatorsRunning": false,
+  "removedWithinNewDisposableWorkRoot": [
+    "aosp32/avd",
+    "play32/avd",
+    "play32/magisk",
+    "ui-review/avd",
+    "runtime/sdk/system-images/android-32/default/arm64-v8a",
+    "runtime/sdk/system-images/android-32/google_apis_playstore/arm64-v8a"
+  ],
+  "originalLibraryTouched": false,
+  "retained": "logs, JSON, source experiments, metadata, SDK tools/licenses and tool caches"
+}

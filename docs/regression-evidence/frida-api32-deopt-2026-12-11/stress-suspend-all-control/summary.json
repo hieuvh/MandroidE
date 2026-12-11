@@ -1,0 +1,32 @@
+{
+  "started": "2026-12-11T12:53:02.834575+00:00",
+  "version": "17.31.1",
+  "writableSystem": true,
+  "spawnCycles": 10,
+  "attachCycles": 2,
+  "iterations": [
+    {
+      "case": "cold-01",
+      "passed": true,
+      "bootID": "24898291-615b-4c3d-8a4c-801fe5e62736",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    },
+    {
+      "case": "cold-02",
+      "passed": true,
+      "bootID": "95744c37-88f2-40b1-a502-8dd915cd8250",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": true,
+      "nativeCrashes": [],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    }
+  ],
+  "passed": true
+}

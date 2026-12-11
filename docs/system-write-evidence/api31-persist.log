@@ -1,0 +1,22 @@
+BOOTED emulator-5580 Magisk: true
+SYSTEM_WRITE /system đã ghi được · OverlayFS riêng 512 MB · giữ thay đổi trong dữ liệu máy ảo.
+SYSTEM_REVERIFY /system đã ghi được · OverlayFS riêng 512 MB · giữ thay đổi trong dữ liệu máy ảo.
+SYSTEM_PREVIOUS verified-31
+SYSTEM_PROOF Enforcing
+mandroide-system-rw /system overlay rw,seclabel,relatime,lowerdir=/system,upperdir=/dev/mandroide-system-rw/upper,workdir=/dev/mandroide-system-rw/work 0 0
+
+[07:02:32] accel:
+0
+Hypervisor.Framework OS X Version 27.2
+accel
+[07:02:32] Khởi động Android 12 Google Play · API 31 · emulator-5580 · 4096 MB RAM
+[07:02:44] Magisk 26.4 đã hoạt động. Chọn Xác minh root để cấp quyền su cho ADB shell.
+[07:02:44] Đã xác minh Google Play Store, Google Play Services và Google Services Framework.
+[07:02:44] Android đã sẵn sàng. Magisk su: cần xác minh UID 0.
+[07:02:44] Đang yêu cầu su cho ADB shell. Chọn Grant trong Magisk trên Android nếu được hỏi.
+[07:02:44] Đã xác minh Magisk qua ADB su: UID 0. Tiến trình adbd vẫn dùng UID 2000.
+[07:02:45] MANDROID_SYSTEM_OVERLAY_READY
+[07:02:45] /system đã ghi được · OverlayFS riêng 512 MB · giữ thay đổi trong dữ liệu máy ảo.
+[07:02:45] MANDROID_SYSTEM_OVERLAY_READY
+[07:02:45] /system đã ghi được · OverlayFS riêng 512 MB · giữ thay đổi trong dữ liệu máy ảo.
+

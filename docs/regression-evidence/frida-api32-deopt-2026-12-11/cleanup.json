@@ -1,0 +1,20 @@
+{
+  "testAVDProcesses": [],
+  "activeSerialsForTestAVD": [],
+  "remainingForwardsForTestSerials": [],
+  "unrelatedForwardRows": 0,
+  "profileRestoredExactly": false,
+  "privateUserdataRetained": false,
+  "privateAVDRetained": false,
+  "originalLibraryNotBooted": true,
+  "ownedProcessesAndForwardsClean": true,
+  "passed": true,
+  "assessmentBeforeClarification": {
+    "passed": false,
+    "reason": "Disposable AVD absence was initially unexplained."
+  },
+  "userConfirmedTestAVDDeletion": true,
+  "privateAVDExpectedToRemain": false,
+  "profileDisposition": "Removed by user; intentionally not restored.",
+  "privateAVDDisposition": "Deleted by user after native matrix completed."
+}

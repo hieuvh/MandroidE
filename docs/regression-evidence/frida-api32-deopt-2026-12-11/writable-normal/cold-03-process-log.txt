@@ -1,0 +1,46 @@
+--------- beginning of main
+12-11 19:57:58.578  4747  4747 I oide.fridaprob: Late-enabling -Xcheck:jni
+12-11 19:57:58.828  4747  4747 W putmethod.latin: type=1400 audit(0.0:108): avc: denied { setopt } for scontext=u:r:untrusted_app:s0:c150,c256,c512,c768 tcontext=u:r:magisk:s0 tclass=unix_stream_socket permissive=0 app=app.mandroide.fridaprobe
+12-11 19:57:58.884  4747  4747 W putmethod.latin: type=1400 audit(0.0:109): avc: denied { ioctl } for path="/proc/4747/maps" dev="proc" ino=75842 ioctlcmd=0x6611 scontext=u:r:untrusted_app:s0:c150,c256,c512,c768 tcontext=u:r:untrusted_app:s0:c150,c256,c512,c768 tclass=file permissive=0 app=app.mandroide.fridaprobe
+12-11 19:57:59.245  4747  4747 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10150; state: ENABLED
+12-11 19:57:59.298  4747  4747 V GraphicsEnvironment: ANGLE Developer option for 'app.mandroide.fridaprobe' set to: 'default'
+12-11 19:57:59.299  4747  4747 V GraphicsEnvironment: ANGLE GameManagerService for app.mandroide.fridaprobe: false
+12-11 19:57:59.299  4747  4747 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-11 19:57:59.301  4747  4747 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 19:57:59.301  4747  4747 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 19:57:59.387  4747  4828 D libEGL  : loaded /vendor/lib64/egl/libEGL_emulation.so
+12-11 19:57:59.390  4747  4828 D libEGL  : loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-11 19:57:59.421  4747  4828 D libEGL  : loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-11 19:57:59.465  4747  4747 I MandroidEFridaProbe: hooked:spawn-c28ace25cd634be392cbfbf886869409:1
+12-11 19:57:59.507  4747  4827 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_YUV_Cache ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_sync_buffer_data ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-11 19:57:59.516  4747  4827 W OpenGLRenderer: Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+12-11 19:57:59.516  4747  4827 W OpenGLRenderer: Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-11 19:57:59.517  4747  4827 D EGL_emulation: eglCreateContext: 0xb400007926f875d0: maj 3 min 1 rcv 4
+12-11 19:57:59.518  4747  4827 D EGL_emulation: eglMakeCurrent: 0xb400007926f875d0: ver 3 1 (tinfo 0x7b45032080) (first time)
+12-11 19:57:59.557  4747  4827 I Gralloc4: mapper 4.x is not supported
+12-11 19:57:59.571  4747  4827 W Gralloc4: allocator 4.x is not supported
+12-11 19:57:59.573  4747  4827 D HostConnection: HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_YUV_Cache ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_sync_buffer_data ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform ANDROID_EMU_hwc_display_power_mode GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_1 
+12-11 19:57:59.974  4747  4747 I MandroidEFridaProbe: hooked:spawn-c28ace25cd634be392cbfbf886869409:2
+12-11 19:58:00.476  4747  4747 I MandroidEFridaProbe: hooked:spawn-c28ace25cd634be392cbfbf886869409:3
+12-11 19:58:00.979  4747  4747 I MandroidEFridaProbe: original:spawn-c28ace25cd634be392cbfbf886869409:4
+12-11 19:58:00.999  4747  4827 D EGL_emulation: app_time_stats: avg=458.03ms min=366.30ms max=505.90ms count=3
+12-11 19:58:01.480  4747  4747 I MandroidEFridaProbe: original:spawn-c28ace25cd634be392cbfbf886869409:5
+12-11 19:58:01.824  4747  4747 W oide.fridaprobe: type=1400 audit(0.0:117): avc: denied { setopt } for scontext=u:r:untrusted_app:s0:c150,c256,c512,c768 tcontext=u:r:magisk:s0 tclass=unix_stream_socket permissive=0 app=app.mandroide.fridaprobe
+12-11 19:58:01.840  4747  4747 W oide.fridaprobe: type=1400 audit(0.0:118): avc: denied { ioctl } for path="/proc/4747/maps" dev="proc" ino=78764 ioctlcmd=0x6611 scontext=u:r:untrusted_app:s0:c150,c256,c512,c768 tcontext=u:r:untrusted_app:s0:c150,c256,c512,c768 tclass=file permissive=0 app=app.mandroide.fridaprobe
+12-11 19:58:02.010  4747  4747 I MandroidEFridaProbe: hooked:attach-0a391527f9454f268330baf455cad211:6
+12-11 19:58:02.029  4747  4827 D EGL_emulation: app_time_stats: avg=515.13ms min=498.69ms max=531.56ms count=2
+12-11 19:58:02.516  4747  4747 I MandroidEFridaProbe: hooked:attach-0a391527f9454f268330baf455cad211:7
+12-11 19:58:03.025  4747  4747 I MandroidEFridaProbe: hooked:attach-0a391527f9454f268330baf455cad211:8
+12-11 19:58:03.033  4747  4827 D EGL_emulation: app_time_stats: avg=501.90ms min=500.20ms max=503.60ms count=2
+12-11 19:58:03.527  4747  4747 I MandroidEFridaProbe: original:attach-0a391527f9454f268330baf455cad211:9
+12-11 19:58:04.030  4747  4747 I MandroidEFridaProbe: original:attach-0a391527f9454f268330baf455cad211:10
+12-11 19:58:04.046  4747  4827 D EGL_emulation: app_time_stats: avg=506.63ms min=500.06ms max=513.20ms count=2
+12-11 19:58:04.176  4747  4747 W oide.fridaprobe: type=1400 audit(0.0:121): avc: denied { setopt } for scontext=u:r:untrusted_app:s0:c150,c256,c512,c768 tcontext=u:r:magisk:s0 tclass=unix_stream_socket permissive=0 app=app.mandroide.fridaprobe
+12-11 19:58:04.180  4747  4747 W oide.fridaprobe: type=1400 audit(0.0:122): avc: denied { ioctl } for path="/proc/4747/maps" dev="proc" ino=78808 ioctlcmd=0x6611 scontext=u:r:untrusted_app:s0:c150,c256,c512,c768 tcontext=u:r:untrusted_app:s0:c150,c256,c512,c768 tclass=file permissive=0 app=app.mandroide.fridaprobe
+12-11 19:58:04.535  4747  4747 I MandroidEFridaProbe: hooked:attach-c1daf1e973844584899e43b60727bb46:11
+12-11 19:58:05.037  4747  4747 I MandroidEFridaProbe: hooked:attach-c1daf1e973844584899e43b60727bb46:12
+12-11 19:58:05.540  4747  4747 I MandroidEFridaProbe: hooked:attach-c1daf1e973844584899e43b60727bb46:13
+12-11 19:58:05.545  4747  4827 D EGL_emulation: app_time_stats: avg=499.55ms min=496.88ms max=501.39ms count=3
+12-11 19:58:06.042  4747  4747 I MandroidEFridaProbe: original:attach-c1daf1e973844584899e43b60727bb46:14
+12-11 19:58:06.542  4747  4747 I MandroidEFridaProbe: original:attach-c1daf1e973844584899e43b60727bb46:15
+12-11 19:58:06.561  4747  4827 D EGL_emulation: app_time_stats: avg=508.16ms min=499.43ms max=516.88ms count=2

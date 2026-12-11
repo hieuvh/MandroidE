@@ -1,0 +1,15 @@
+BOOTED emulator-5584 Magisk: false
+SYSTEM_WRITE /system đã ghi được · OverlayFS riêng 512 MB · giữ thay đổi trong dữ liệu máy ảo.
+FRIDA_READY emulator-5584 53471 UID0 true
+[00:17:47] accel:
+0
+Hypervisor.Framework OS X Version 27.2
+accel
+[00:17:47] Khởi động Regression Frida32 aosp32 · emulator-5584 · 2048 MB RAM
+[00:17:58] restarting adbd as root
+[00:17:58] Đã xác minh ADB UID 0 (root).
+[00:17:58] Android đã sẵn sàng. Root ADB: bật.
+[00:17:58] MANDROID_SYSTEM_OVERLAY_READY
+[00:17:59] /system đã ghi được · OverlayFS riêng 512 MB · giữ thay đổi trong dữ liệu máy ảo.
+[00:18:01] frida-server 17.31.1 · UID 0 · 127.0.0.1:53471. Client phải cùng phiên bản.
+

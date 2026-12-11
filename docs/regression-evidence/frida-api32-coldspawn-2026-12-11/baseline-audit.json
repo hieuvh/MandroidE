@@ -1,0 +1,86 @@
+[
+  {
+    "case": "baseline-cold01",
+    "fixturePassed": true,
+    "nativeCrashes": 0,
+    "spawns": 1,
+    "stabilityPassed": true
+  },
+  {
+    "case": "baseline-cold02",
+    "fixturePassed": true,
+    "nativeCrashes": 0,
+    "spawns": 1,
+    "stabilityPassed": true
+  },
+  {
+    "case": "baseline-cold03",
+    "fixturePassed": true,
+    "nativeCrashes": 0,
+    "spawns": 1,
+    "stabilityPassed": true
+  },
+  {
+    "case": "baseline-cold04",
+    "fixturePassed": true,
+    "nativeCrashes": 2,
+    "spawns": 1,
+    "stabilityPassed": false
+  },
+  {
+    "case": "baseline-cold05",
+    "fixturePassed": true,
+    "nativeCrashes": 0,
+    "spawns": 1,
+    "stabilityPassed": true
+  },
+  {
+    "case": "baseline-cold06",
+    "fixturePassed": true,
+    "nativeCrashes": 1,
+    "spawns": 1,
+    "stabilityPassed": false
+  },
+  {
+    "case": "baseline-cold07",
+    "fixturePassed": true,
+    "nativeCrashes": 2,
+    "spawns": 12,
+    "stabilityPassed": false
+  },
+  {
+    "case": "baseline-cold08",
+    "fixturePassed": true,
+    "nativeCrashes": 2,
+    "spawns": 12,
+    "stabilityPassed": false
+  },
+  {
+    "case": "baseline-cold09",
+    "fixturePassed": true,
+    "nativeCrashes": 1,
+    "spawns": 12,
+    "stabilityPassed": false
+  },
+  {
+    "case": "baseline-cold10",
+    "fixturePassed": true,
+    "nativeCrashes": 0,
+    "spawns": 12,
+    "stabilityPassed": true
+  },
+  {
+    "case": "baseline-cold11",
+    "fixturePassed": true,
+    "nativeCrashes": 0,
+    "spawns": 12,
+    "stabilityPassed": true
+  },
+  {
+    "case": "baseline-cold12",
+    "fixturePassed": true,
+    "nativeCrashes": 0,
+    "spawns": 12,
+    "stabilityPassed": true
+  }
+]

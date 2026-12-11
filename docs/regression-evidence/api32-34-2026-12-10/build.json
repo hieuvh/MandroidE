@@ -1,0 +1,16 @@
+{
+  "releaseVersion": "0.10.1",
+  "build": "13",
+  "binarySHA256": "e67a70df6c6c53db83dea1d084c0e47e08d3f8593c9631930d49c08c41a307c1",
+  "adHocSignatureVerified": true,
+  "unsignedBinarySHA256": {
+    "candidate": "d2b5eb5438e353519bfca3505dd00fb05786594d1e84776a62d9beb6869fcb12",
+    "nativeTest": "d2b5eb5438e353519bfca3505dd00fb05786594d1e84776a62d9beb6869fcb12"
+  },
+  "nativeTestCodeMatchesCandidate": true,
+  "signatureDifferenceReason": "Native UI test uses its own bundle identifier and is re-signed; raw signed executable hashes differ.",
+  "deliveredApp": "dist/MandroidE.app",
+  "previousAppBackup": "dist/MandroidE-before-api32-34-20261210.app",
+  "deliveredBinarySHA256": "e67a70df6c6c53db83dea1d084c0e47e08d3f8593c9631930d49c08c41a307c1",
+  "signedBinaryHashesMatch": false
+}

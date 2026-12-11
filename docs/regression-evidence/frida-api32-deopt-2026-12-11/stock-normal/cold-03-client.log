@@ -1,0 +1,39 @@
+{"name": "client-server-version", "passed": true, "version": "17.31.1"}
+{"name": "spawn", "passed": true, "pid": 2467, "suspended": true}
+{"name": "spawn-native-attach", "passed": true, "pid": 2467, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "raw-api-java-bridge-detection", "passed": true, "rawJavaGlobal": "undefined"}
+{"name": "spawn-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336, "suspendAll": true, "fridaVersion": "17.31.1"}
+{"name": "spawn-java-hook", "passed": true, "pid": 2467, "baseline": "original:control", "kind": "java-hook", "token": "spawn-59b67bf57c3241c4a0eaa213e5b9f85d", "input": "spawn-59b67bf57c3241c4a0eaa213e5b9f85d:3", "original": "original:spawn-59b67bf57c3241c4a0eaa213e5b9f85d:3", "replacement": "hooked:spawn-59b67bf57c3241c4a0eaa213e5b9f85d:3", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "spawn-detach-restores-java", "passed": true, "pid": 2467}
+{"name": "spawn", "passed": true, "pid": 3016, "suspended": true}
+{"name": "spawn-native-attach", "passed": true, "pid": 3016, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "raw-api-java-bridge-detection", "passed": true, "rawJavaGlobal": "undefined"}
+{"name": "spawn-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336, "suspendAll": true, "fridaVersion": "17.31.1"}
+{"name": "spawn-java-hook", "passed": true, "pid": 3016, "baseline": "original:control", "kind": "java-hook", "token": "spawn-4f2c534b30b645ab82652ca43437a56a", "input": "spawn-4f2c534b30b645ab82652ca43437a56a:3", "original": "original:spawn-4f2c534b30b645ab82652ca43437a56a:3", "replacement": "hooked:spawn-4f2c534b30b645ab82652ca43437a56a:3", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "spawn-detach-restores-java", "passed": true, "pid": 3016}
+{"name": "spawn", "passed": true, "pid": 3481, "suspended": true}
+{"name": "spawn-native-attach", "passed": true, "pid": 3481, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "raw-api-java-bridge-detection", "passed": true, "rawJavaGlobal": "undefined"}
+{"name": "spawn-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336, "suspendAll": true, "fridaVersion": "17.31.1"}
+{"name": "spawn-java-hook", "passed": true, "pid": 3481, "baseline": "original:control", "kind": "java-hook", "token": "spawn-7e2bc80f32ea439c80e4a765a577cdf8", "input": "spawn-7e2bc80f32ea439c80e4a765a577cdf8:3", "original": "original:spawn-7e2bc80f32ea439c80e4a765a577cdf8:3", "replacement": "hooked:spawn-7e2bc80f32ea439c80e4a765a577cdf8:3", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "spawn-detach-restores-java", "passed": true, "pid": 3481}
+{"name": "spawn", "passed": true, "pid": 3965, "suspended": true}
+{"name": "spawn-native-attach", "passed": true, "pid": 3965, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "raw-api-java-bridge-detection", "passed": true, "rawJavaGlobal": "undefined"}
+{"name": "spawn-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336, "suspendAll": true, "fridaVersion": "17.31.1"}
+{"name": "spawn-java-hook", "passed": true, "pid": 3965, "baseline": "original:control", "kind": "java-hook", "token": "spawn-3ac320a585784022bb8b18775cc1cb28", "input": "spawn-3ac320a585784022bb8b18775cc1cb28:3", "original": "original:spawn-3ac320a585784022bb8b18775cc1cb28:3", "replacement": "hooked:spawn-3ac320a585784022bb8b18775cc1cb28:3", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "spawn-detach-restores-java", "passed": true, "pid": 3965}
+{"name": "spawn", "passed": true, "pid": 4403, "suspended": true}
+{"name": "spawn-native-attach", "passed": true, "pid": 4403, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "raw-api-java-bridge-detection", "passed": true, "rawJavaGlobal": "undefined"}
+{"name": "spawn-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336, "suspendAll": true, "fridaVersion": "17.31.1"}
+{"name": "spawn-java-hook", "passed": true, "pid": 4403, "baseline": "original:control", "kind": "java-hook", "token": "spawn-a8835d2466c44788921866ee2afe5149", "input": "spawn-a8835d2466c44788921866ee2afe5149:3", "original": "original:spawn-a8835d2466c44788921866ee2afe5149:3", "replacement": "hooked:spawn-a8835d2466c44788921866ee2afe5149:3", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "spawn-detach-restores-java", "passed": true, "pid": 4403}
+{"name": "attach-native-attach", "passed": true, "pid": 4403, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "attach-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336, "suspendAll": true, "fridaVersion": "17.31.1"}
+{"name": "attach-java-hook", "passed": true, "pid": 4403, "baseline": "original:control", "kind": "java-hook", "token": "attach-72c8c6556b6540998830a651a41d439c", "input": "attach-72c8c6556b6540998830a651a41d439c:9", "original": "original:attach-72c8c6556b6540998830a651a41d439c:9", "replacement": "hooked:attach-72c8c6556b6540998830a651a41d439c:9", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "attach-detach-restores-java", "passed": true, "pid": 4403}
+{"name": "attach-native-attach", "passed": true, "pid": 4403, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "attach-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336, "suspendAll": true, "fridaVersion": "17.31.1"}
+{"name": "attach-java-hook", "passed": true, "pid": 4403, "baseline": "original:control", "kind": "java-hook", "token": "attach-7925c2cd28234bbf9d7c06a750332f52", "input": "attach-7925c2cd28234bbf9d7c06a750332f52:14", "original": "original:attach-7925c2cd28234bbf9d7c06a750332f52:14", "replacement": "hooked:attach-7925c2cd28234bbf9d7c06a750332f52:14", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "attach-detach-restores-java", "passed": true, "pid": 4403}

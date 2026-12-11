@@ -1,0 +1,23 @@
+{
+  "started": "2026-12-10T19:06:47.546202+00:00",
+  "version": "17.31.1",
+  "writableSystem": false,
+  "spawnCycles": 5,
+  "attachCycles": 2,
+  "iterations": [
+    {
+      "case": "cold-01",
+      "passed": false,
+      "bootID": "f6b18ae2-02a6-4a08-8a3b-d7086c44e725",
+      "selinux": "Enforcing",
+      "userdataMarker": "preserved",
+      "fixturePassed": false,
+      "nativeCrashes": [
+        "12-11 02:07:04.778  2596  2655 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 2655 (Thread-2), pid 2596 (oide.fridaprobe)"
+      ],
+      "serverExit": 0,
+      "remainingForwardsForSerial": []
+    }
+  ],
+  "passed": false
+}

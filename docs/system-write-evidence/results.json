@@ -1,0 +1,36 @@
+[
+  {
+    "case": "api31-persist",
+    "passed": true,
+    "expected": "SYSTEM_PREVIOUS verified-31",
+    "log": "api31-persist.log"
+  },
+  {
+    "case": "api35-persist",
+    "passed": true,
+    "expected": "SYSTEM_PREVIOUS verified-35",
+    "log": "api35-persist.log"
+  },
+  {
+    "case": "api35-disabled",
+    "passed": true,
+    "expected": "SYSTEM_STOCK_READONLY",
+    "log": "api35-disabled.log"
+  },
+  {
+    "case": "api31-disabled",
+    "passed": true,
+    "expected": "SYSTEM_STOCK_READONLY",
+    "log": "api31-disabled.log"
+  },
+  {
+    "case": "api35-existing-file-and-nested-write",
+    "passed": true,
+    "log": "api35-file-operations.log"
+  },
+  {
+    "case": "api31-normal-adb-and-app-namespace",
+    "passed": true,
+    "log": "api31-app-namespace.log"
+  }
+]

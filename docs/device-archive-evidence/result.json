@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "androidAPI": 35,
+  "checks": [
+    "backup",
+    "clone boots after deleting source",
+    "restore as new boots",
+    "replace existing restores userdata"
+  ],
+  "log": "probe.log"
+}

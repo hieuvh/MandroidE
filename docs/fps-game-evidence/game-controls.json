@@ -1,0 +1,70 @@
+{
+  "actions": [
+    {
+      "enabled": true,
+      "key": "space",
+      "position": {
+        "x": 0.84,
+        "y": 0.78
+      }
+    },
+    {
+      "enabled": true,
+      "key": "e",
+      "position": {
+        "x": 0.88,
+        "y": 0.52
+      }
+    },
+    {
+      "enabled": true,
+      "key": "q",
+      "position": {
+        "x": 0.72,
+        "y": 0.52
+      }
+    },
+    {
+      "enabled": false,
+      "key": "r",
+      "position": {
+        "x": 0.9,
+        "y": 0.35
+      }
+    },
+    {
+      "enabled": false,
+      "key": "f",
+      "position": {
+        "x": 0.72,
+        "y": 0.35
+      }
+    }
+  ],
+  "enabled": true,
+  "fps": {
+    "aim": {
+      "x": 0.8193384223918575,
+      "y": 0.5916030534351145
+    },
+    "aimEnabled": true,
+    "camera": {
+      "x": 0.65,
+      "y": 0.45
+    },
+    "fire": {
+      "x": 0.8944020356234097,
+      "y": 0.8132598247102065
+    },
+    "invertY": false,
+    "radius": 0.18,
+    "sensitivity": 1
+  },
+  "joystick": {
+    "x": 0.18,
+    "y": 0.78
+  },
+  "radius": 0.1,
+  "showOverlay": true,
+  "trackpadEnabled": false
+}

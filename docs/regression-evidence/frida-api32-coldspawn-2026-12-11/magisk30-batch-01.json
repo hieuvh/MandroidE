@@ -1,0 +1,15 @@
+[
+  {
+    "case": "magisk30-cold01",
+    "writableSystem": false,
+    "spawnCycles": 12,
+    "selinux": "Enforcing",
+    "userdataMarker": "preserved",
+    "bootID": "929113f7-206b-4004-b46d-601dc41148a5",
+    "fixturePassed": true,
+    "nativeCrashes": 1,
+    "passed": false,
+    "serverExit": 0,
+    "forwardsAfter": ""
+  }
+]

@@ -1,0 +1,44 @@
+MandroidE — Third-party notices
+
+MandroidE's own code and documentation: MIT License.
+Copyright (c) 2026 MandroidE contributors. See the bundled LICENSE.txt.
+Third-party components retain their respective licenses below.
+
+Embedded Android display: scrcpy-server 5.0.1
+Copyright Genymobile and scrcpy contributors.
+License: Apache License, Version 2.0.
+Source: https://github.com/Genymobile/scrcpy/tree/v5.0.1
+Official server: https://github.com/Genymobile/scrcpy/releases/tag/v5.0.1
+The server is downloaded on first use and verified against its published SHA-256:
+764eb6f79811d5211fe9df341120882ba9994c7a61b897d7bf3fb662e53bc536
+
+The macOS client, player, control transport and native H.264 presentation are
+implemented in MandroidE. The scrcpy SDL client and FFmpeg are not bundled.
+
+Magisk 26.4 (Android 12–14) and 30.6 (Android 15) are downloaded separately
+from official topjohnwu/Magisk releases and verified using pinned SHA-256 values.
+Magisk is licensed under GPL-3.0: https://github.com/topjohnwu/Magisk
+
+frida-server is downloaded separately from official frida/frida releases.
+Source and releases: https://github.com/frida/frida
+License: wxWindows Library Licence, Version 3.1.
+License text: https://github.com/frida/frida/blob/main/COPYING
+The Python client/Frida CLI is not bundled or installed globally by MandroidE.
+
+The regression fixture uses frida-java-bridge 7.1.0 from npm, licensed as
+LGPL-2.0 WITH WxWindows-exception-3.1 according to its package metadata.
+Its source is at https://github.com/frida-packages/frida-java-bridge
+The dependency and generated test-agent bundles are not bundled in the app.
+
+Temporary FLAG_SECURE policy support uses frida-inject 16.7.19, downloaded
+from the official Frida release only when enabled on a verified rooted AVD.
+It uses the same Frida license above. Pinned archive SHA-256 values:
+Android arm64: fba7b529de7c25915f308d40a51e13da843580e1f5f8e139d2e1cda2597fa637
+Android x86_64: 5067656da28620d7016ff63b9149c75e9f08ffcc1fcf393d5adce9b4adf52026
+Source: https://github.com/frida/frida-core/tree/16.7.19/inject
+
+XZ and gzip decoding uses the system libarchive supplied by macOS.
+No additional libarchive binary is bundled.
+
+Android Emulator, Platform Tools and system images are downloaded separately
+from Google after the user accepts the corresponding SDK license agreements.

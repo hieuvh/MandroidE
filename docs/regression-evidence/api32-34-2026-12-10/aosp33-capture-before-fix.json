@@ -1,0 +1,8 @@
+{
+  "passed": false,
+  "width": 720,
+  "height": 1280,
+  "fixtureGreenPixels": 0,
+  "totalPixels": 921600,
+  "observation": "External pixel verification of the first completed AOSP33 journey, before extending the surface hooks. Original PNG was replaced by the explicit capture retest."
+}

@@ -1,0 +1,9 @@
+{
+  "name": "mandroide-frida-smoke-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "frida-java-bridge": "7.1.0"
+  }
+}

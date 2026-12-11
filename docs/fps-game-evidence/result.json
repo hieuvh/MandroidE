@@ -1,0 +1,121 @@
+{
+  "dates": [
+    "2026-12-09",
+    "2026-12-10"
+  ],
+  "app_version": "0.10.1",
+  "game": {
+    "name": "Valu",
+    "version": "1.0.0",
+    "package": "io.github.daksh_mor.valu",
+    "apk_sha256": "83e641639354336680c57ef50d3129f08e7487e56e8c8efb0ef2bf5eae070323",
+    "renderer": "Godot OpenGL Compatibility; existing APK, unmodified"
+  },
+  "runtime": {
+    "api": 35,
+    "flavor": "AOSP",
+    "abi": "arm64-v8a",
+    "emulator": "37.3.10",
+    "dimensions": [
+      1280,
+      720
+    ],
+    "isolated_avd": true,
+    "personal_userdata_used": false
+  },
+  "input_source": "CUA native app actions; mouse events with zero native delta and changing absolute coordinates",
+  "checks": [
+    {
+      "name": "WASD",
+      "result": "passed",
+      "evidence": [
+        "wasd-before.png",
+        "wasd-w.png",
+        "wasd-a.png",
+        "wasd-s.png",
+        "wasd-d.png"
+      ]
+    },
+    {
+      "name": "FPS camera horizontal",
+      "result": "passed",
+      "evidence": [
+        "valu-camera-horizontal-passed.png",
+        "native-mouse.log"
+      ]
+    },
+    {
+      "name": "FPS camera vertical",
+      "result": "passed",
+      "evidence": [
+        "valu-fps-after-fix.mp4",
+        "valu-vertical-passed.png"
+      ]
+    },
+    {
+      "name": "long camera drag / rebasing",
+      "result": "passed",
+      "evidence": [
+        "native-mouse.log"
+      ],
+      "observation": "Observed game scene continue turning toward side wall while capture stayed active."
+    },
+    {
+      "name": "fire with movement and camera contact",
+      "result": "passed",
+      "ammo_before": 25,
+      "ammo_after": 17,
+      "evidence": [
+        "valu-vertical-passed.png"
+      ]
+    },
+    {
+      "name": "aim with movement and camera contact",
+      "result": "passed",
+      "observation": "ADS activated; second right click deactivated ADS. Valu touch ADS toggles.",
+      "evidence": [
+        "valu-aim.mp4",
+        "aim-and-move.png"
+      ]
+    },
+    {
+      "name": "Escape unlock",
+      "result": "passed",
+      "observation": "Native UI returned to capture button; game stayed in match, no Back."
+    }
+  ],
+  "automated_tests": {
+    "passed": 116,
+    "suites": 15,
+    "fps_tests": 12,
+    "log": "full-tests.log"
+  },
+  "other_attempts": [
+    {
+      "game": "OpenArena 0.8.8.45",
+      "result": "blocked",
+      "reason": "Guest GLES1 glGetFloatv blocked while loading a match.",
+      "skipped": [
+        "WASD",
+        "camera",
+        "fire",
+        "aim"
+      ],
+      "android_apis": [
+        35,
+        31
+      ],
+      "emulators": [
+        "37.3.10",
+        "36.2.12"
+      ]
+    }
+  ],
+  "limitations": [
+    "No physical mouse test",
+    "No latency or sustained FPS measurement",
+    "No commercial FPS compatibility claim",
+    "No four simultaneous contacts verified in Valu; previous four-contact APK probe is separate"
+  ],
+  "deployment": "deployment.json"
+}

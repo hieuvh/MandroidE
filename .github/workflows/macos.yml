@@ -1,0 +1,64 @@
+name: macOS CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    name: Test and build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+          python3 --version
+      - name: Publication checks
+        run: |
+          python3 scripts/check-publication.py
+          python3 -m unittest discover -s Tests/Publication -p 'test_*.py' -v
+          python3 -m unittest discover -s Tests/FridaSmoke -p 'test_*.py' -v
+      - name: Swift tests
+        run: bash scripts/test.sh --no-parallel
+      - name: Build release app
+        run: bash scripts/build-app.sh
+      - name: Verify package
+        run: |
+          codesign --verify --strict dist/MandroidE.app
+          plutil -lint dist/MandroidE.app/Contents/Info.plist
+          cmp LICENSE dist/MandroidE.app/Contents/Resources/LICENSE.txt
+          cmp Resources/ThirdPartyNotices.txt dist/MandroidE.app/Contents/Resources/ThirdPartyNotices.txt
+          cmp Resources/Apache-2.0-scrcpy.txt dist/MandroidE.app/Contents/Resources/Apache-2.0-scrcpy.txt
+          cmp Sources/MandroidE/Resources/Frida/api32-compat.js dist/MandroidE.app/Contents/Resources/Frida/api32-compat.js
+      - name: Package development artifact
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent dist/MandroidE.app dist/MandroidE-macos.zip
+          cd dist
+          shasum -a256 MandroidE-macos.zip > SHA256SUMS
+      - name: Upload development artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: MandroidE-${{ matrix.os }}-${{ github.sha }}
+          path: |
+            dist/MandroidE-macos.zip
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7

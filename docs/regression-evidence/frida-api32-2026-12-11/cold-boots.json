@@ -1,0 +1,23 @@
+[
+  {
+    "case": "play-cold1",
+    "selinux": "Enforcing",
+    "passed": true,
+    "serverExit": 0,
+    "remainingForwards": ""
+  },
+  {
+    "case": "play-cold2",
+    "selinux": "Enforcing",
+    "passed": true,
+    "serverExit": 0,
+    "remainingForwards": ""
+  },
+  {
+    "case": "play-cold3",
+    "selinux": "Enforcing",
+    "passed": true,
+    "serverExit": 0,
+    "remainingForwards": ""
+  }
+]

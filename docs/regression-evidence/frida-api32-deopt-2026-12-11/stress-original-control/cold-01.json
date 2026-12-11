@@ -1,0 +1,102 @@
+{
+  "started": "2026-12-11T12:52:35.008150+00:00",
+  "client": "17.31.1",
+  "checks": [
+    {
+      "name": "client-server-version",
+      "passed": true,
+      "version": "17.31.1"
+    },
+    {
+      "name": "spawn",
+      "passed": true,
+      "pid": 2916,
+      "suspended": true
+    },
+    {
+      "name": "spawn-native-attach",
+      "passed": true,
+      "pid": 2916,
+      "arch": "arm64",
+      "javaGlobal": "undefined"
+    },
+    {
+      "name": "raw-api-java-bridge-detection",
+      "passed": true,
+      "rawJavaGlobal": "undefined"
+    }
+  ],
+  "agent": "agent.js",
+  "freshAttach": false,
+  "deoptimize": true,
+  "mainThread": true,
+  "spawnCycles": 10,
+  "attachCycles": 2,
+  "api32Compatibility": true,
+  "deoptimizationStress": true,
+  "api": "32",
+  "avd": "mandroide_3bc4a795f61d484db24e69754a98b831",
+  "serial": "emulator-5580",
+  "endpoint": "127.0.0.1:49710",
+  "bootID": "3397d9f7-256a-41ff-b945-dd01821498b9",
+  "uptimeBeforeInstall": "15.88 10.03",
+  "timeline": [
+    {
+      "stage": "before-spawn",
+      "at": "2026-12-11T12:52:35.582769+00:00"
+    },
+    {
+      "stage": "spawn-returned",
+      "at": "2026-12-11T12:52:35.837677+00:00"
+    },
+    {
+      "stage": "spawn-attached",
+      "at": "2026-12-11T12:52:36.212038+00:00"
+    },
+    {
+      "stage": "spawn-native-loaded",
+      "at": "2026-12-11T12:52:36.218043+00:00"
+    },
+    {
+      "stage": "spawn-before-java-load",
+      "at": "2026-12-11T12:52:36.272889+00:00"
+    },
+    {
+      "stage": "spawn-java-loaded",
+      "at": "2026-12-11T12:52:36.682950+00:00"
+    },
+    {
+      "stage": "spawn-resumed",
+      "at": "2026-12-11T12:52:36.683931+00:00"
+    },
+    {
+      "stage": "failure",
+      "at": "2026-12-11T12:52:37.884563+00:00",
+      "snapshotError": "CalledProcessError(1, ['$PROJECT/.research/frida32-coldspawn-20261211-011502/play32/sdk/platform-tools/adb', '-s', 'emulator-5580', 'shell', 'cat', '/proc/2916/status', '/proc/2916/cmdline'])"
+    }
+  ],
+  "events": [
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "java-perform"
+    },
+    {
+      "phase": "spawn",
+      "kind": "deopt-stress",
+      "workers": 2
+    },
+    {
+      "phase": "spawn",
+      "kind": "api32-compat",
+      "applied": true,
+      "api": 32,
+      "architecture": "arm64",
+      "deoptimizationEnabledOffset": 336
+    }
+  ],
+  "passed": false,
+  "error": "AssertionError({'type': 'detached', 'reason': 'process-terminated', 'crash': 'Crash(pid=2916, process_name=\\'oide.fridaprobe\\', summary=\\'Bad access due to protection failure\\', report=\"*** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***\\\\nBuild fingerprint: \\'google/sdk_gphone64_arm64/emulator64_arm64:12/SE1B.240122.005/11418786:user/release-keys\\'\\\\nRevision: \\'0\\'\\\\nABI: \\'arm64\\'\\\\nTimestamp: 2026-12-11 19:52:36.292046091+0700\\\\nProcess uptime: 0s\\\\nCmdline: app.mandroide.fridaprobe\\\\npid: 2916, tid: 2916, name: oide.fridaprobe  >>> app.mandroide.fridaprobe <<<\\\\nuid: 10150\\\\ntagged_addr_ctrl: 0000000000000001\\\\nsignal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x6d946d7880\\\\nAbort message: \\'While walking Probe-deopt-0 found unexpected non-runtime method without instrumentation exit return or interpreter frame. method is void app.mandroide.fridaprobe.Probe$1.run() return_pc is 6dd46ce080 dex pc: 1e\\'\\\\n    x0  0000000000000000  x1  0000006d6365e42c  x2  0000000000000002  x3  0000000000000000\\\\n    x4  0000006dd44b4e55  x5  b400006f16800fc2  x6  0000000000000020  x7  0000000000000028\\\\n    x8  0000007090393000  x9  0000006dd46d7880  x10 0000000070e9c060  x11 0000006d946d7000\\\\n    x12 0000000000004408  x13 0000036ca36bc408  x14 0000000000000110  x15 0000000000000008\\\\n    x16 0000006d946d7880  x17 000000708a265fe8  x18 0000007091032000  x19 b400006e9682ddf0\\\\n    x20 b400006e268371f0  x21 0000006dd44b40db  x22 b400006e9682ddf0  x23 0000000071ce6f58\\\\n    x24 b400006f2683ab48  x25 0000006dd44c2e00  x26 0000006dd44d1504  x27 b400006f2683aaf8\\\\n    x28 0000006dd44b4e53  x29 0000007fd1924340\\\\n    lr  0000006dd4860858  sp  0000007fd1924310  pc  0000006dd4a6a198  pst 0000000080000000\\\\nbacktrace:\\\\n      #00 pc 000000000066a198  /apex/com.android.art/lib64/libart.so!libart.so (art::PcIsWithinQuickCode(art::ArtMethod*, unsigned long)+264) (BuildId: 2b417e2566f5eb686666666b6ee952ea)\\\\n      #01 pc 0000000000460854  /apex/com.android.art/lib64/libart.so!libart.so (art::DumpNativeStack(std::__1::basic_ostream<char, std::__1::char_traits<char> >&, int, BacktraceMap*, char const*, art::ArtMethod*, void*, bool)+684) (BuildId: 2b417e2566f5eb686666666b6ee952ea)\\\\n      #02 pc 00000000006ffed0  /apex/com.android.art/lib64/libart.so!libart.so (art::Thread::DumpStack(std::__1::basic_ostream<char, std::__1::char_traits<char> >&, bool, BacktraceMap*, bool) const+252) (BuildId: 2b417e2566f5eb686666666b6ee952ea)\\\\n      #03 pc 00000000006e6be4  /apex/com.android.art/lib64/libart.so!libart.so (art::AbortState::DumpThread(std::__1::basic_ostream<char, std::__1::char_traits<char> >&, art::Thread*) const+60) (BuildId: 2b417e2566f5eb686666666b6ee952ea)\\\\n      #04 pc 00000000006d824c  /apex/com.android.art/lib64/libart.so!libart.so (art::AbortState::Dump(std::__1::basic_ostream<char, std::__1::char_traits<char> >&) const+280) (BuildId: 2b417e2566f5eb686666666b6ee952ea)\\\\n      #05 pc 00000000006d7fa8  /apex/com.android.art/lib64/libart.so!libart.so (art::Runtime::Abort(char const*)+1672) (BuildId: 2b417e2566f5eb686666666b6ee952ea)\\\\n      #06 pc 000000000001595c  /apex/com.android.art/lib64/libbase.so (android::base::SetAborter(std::__1::function<void (char const*)>&&)::$_3::__invoke(char const*)+76) (BuildId: 225cc3496ad7ce1867ed9bd3357de134)\\\\n      #07 pc 0000000000014f8c  /apex/com.android.art/lib64/libbase.so (android::base::LogMessage::~LogMessage()+364) (BuildId: 225cc3496ad7ce1867ed9bd3357de134)\\\\n      #08 pc 000000000053aca8  /apex/com.android.art/lib64/libart.so!libart.so (_ZZN3art15instrumentation27InstrumentationInstallStackEPNS_6ThreadEPvEN19InstallStackVisitor10VisitFrameEv$612e54661610515d03f74359c140ec07+1844) (BuildId: 2b417e2566f5eb686666666b6ee952ea)\\\\n      #09 pc 00000000002e8a54  /apex/com.android.art/lib64/libart.so!libart.so (void art::StackVisitor::WalkStack<(art::StackVisitor::CountTransitions)0>(bool)+3244) (BuildId: 2b417e2566f5eb686666666b6ee952ea)\\\\n      #10 pc 0000000000536a50  /apex/com.android.art/lib64/libart.so!libart.so (art::instrumentation::InstrumentationInstallStack(art::Thread*, void*)+104) (BuildId: 2b417e2566f5eb686666666b6ee952ea)\\\\n      #11 pc 0000000000537860  /apex/com.android.art/lib64/libart.so!libart.so (art::instrumentation::Instrumentation::UpdateStubs()+560) (BuildId: 2b417e2566f5eb686666666b6ee952ea)\\\\n      #12 pc 0000000000537428  /apex/com.android.art/lib64/libart.so!libart.so (art::instrumentation::Instrumentation::ConfigureStubs(char const*, art::instrumentation::Instrumentation::InstrumentationLevel)+116) (BuildId: 2b417e2566f5eb686666666b6ee952ea)\\\\n      #13 pc 0000000000539254  /apex/com.android.art/lib64/libart.so!libart.so (art::instrumentation::Instrumentation::DeoptimizeEverything(char const*)+60) (BuildId: 2b417e2566f5eb686666666b6ee952ea)\\\\n      #14 pc 0000000000fca42c  /memfd:frida-agent-64.so (deleted)\\\\n      #15 pc 0000000000fc9de0  /memfd:frida-agent-64.so (deleted)\\\\n      #16 pc 0000000000e85988  /memfd:frida-agent-64.so (deleted)\\\\n      #17 pc 0000000000e85548  /memfd:frida-agent-64.so (deleted)\\\\n      #18 pc 0000000000e854a4  /memfd:frida-agent-64.so (deleted)\\\\n      #19 pc 0000000001078d9c  /memfd:frida-agent-64.so (deleted)\\\\n      #20 pc 000000000107b378  /memfd:frida-agent-64.so (deleted)\\\\n      #21 pc 0000000001078acc  /memfd:frida-agent-64.so (deleted)\\\\n      #22 pc 0000000000e81c3c  /memfd:frida-agent-64.so (deleted)\\\\n      #23 pc 0000000000e8be9c  /memfd:frida-agent-64.so (deleted)\\\\n      #24 pc 0000000000fca120  /memfd:frida-agent-64.so (deleted)\\\\n      #25 pc 0000000000fca6c4  /memfd:frida-agent-64.so (deleted)\\\\n      #26 pc 0000000000000048  <anonymous:706e408000>\\\\n\")'})",
+  "crashLog": "cold-01-crash.txt",
+  "finished": "2026-12-11T12:52:38.123247+00:00"
+}

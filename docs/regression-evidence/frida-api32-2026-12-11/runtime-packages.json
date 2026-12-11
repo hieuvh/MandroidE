@@ -1,0 +1,78 @@
+{
+  "aosp32": [
+    {
+      "revision": "37.3.10",
+      "id": "emulator",
+      "name": "Android Emulator",
+      "licenseID": "android-sdk-license",
+      "archive": {
+        "checksumType": "sha1",
+        "checksum": "3ec739595d44092e835f006d806dd380bc8d6dd7",
+        "url": "https://dl.google.com/android/repository/emulator-darwin_aarch64-16970787.zip",
+        "size": 420629851
+      }
+    },
+    {
+      "revision": "37.0.3",
+      "id": "platform-tools",
+      "name": "Android SDK Platform-Tools",
+      "licenseID": "android-sdk-license",
+      "archive": {
+        "checksumType": "sha1",
+        "checksum": "d48920e2650321710b4d15d3acd9e277d59cd55b",
+        "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-darwin.zip",
+        "size": 16597626
+      }
+    },
+    {
+      "revision": "2.0.0",
+      "id": "system-images;android-32;default;arm64-v8a",
+      "name": "ARM 64 v8a System Image",
+      "licenseID": "android-sdk-license",
+      "archive": {
+        "checksumType": "sha1",
+        "checksum": "c57d92a4131590b2a3b62f2a728766aa6bbec57f",
+        "url": "https://dl.google.com/android/repository/sys-img/android/arm64-v8a-32_r02.zip",
+        "size": 643262633
+      }
+    }
+  ],
+  "play32": [
+    {
+      "id": "emulator",
+      "licenseID": "android-sdk-license",
+      "name": "Android Emulator",
+      "revision": "37.3.10",
+      "archive": {
+        "url": "https://dl.google.com/android/repository/emulator-darwin_aarch64-16970787.zip",
+        "size": 420629851,
+        "checksumType": "sha1",
+        "checksum": "3ec739595d44092e835f006d806dd380bc8d6dd7"
+      }
+    },
+    {
+      "id": "platform-tools",
+      "licenseID": "android-sdk-license",
+      "name": "Android SDK Platform-Tools",
+      "revision": "37.0.3",
+      "archive": {
+        "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-darwin.zip",
+        "size": 16597626,
+        "checksumType": "sha1",
+        "checksum": "d48920e2650321710b4d15d3acd9e277d59cd55b"
+      }
+    },
+    {
+      "id": "system-images;android-32;google_apis_playstore;arm64-v8a",
+      "licenseID": "android-sdk-arm-dbt-license",
+      "name": "Google Play ARM 64 v8a System Image",
+      "revision": "4.0.0",
+      "archive": {
+        "url": "https://dl.google.com/android/repository/sys-img/google_apis_playstore/arm64-v8a-32_r04-darwin.zip",
+        "size": 1528883651,
+        "checksumType": "sha1",
+        "checksum": "0a2cda9c5ee861f924170f07f272652732372f73"
+      }
+    }
+  ]
+}

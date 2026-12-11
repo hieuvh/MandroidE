@@ -1,0 +1,40 @@
+name: Báo lỗi
+description: Báo hành vi có thể tái hiện trong MandroidE.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Với lỗi bảo mật, xem SECURITY.md và dùng kênh báo riêng tư.
+        Không gửi tài khoản, token, userdata, backup máy hoặc log chưa làm sạch.
+  - type: input
+    id: version
+    attributes:
+      label: Phiên bản app hoặc commit
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Môi trường
+      description: macOS, CPU, Android API/flavor/revision và root/Frida nếu liên quan.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Các bước tái hiện
+      description: Ưu tiên máy disposable và APK fixture không có dữ liệu cá nhân.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Kết quả mong đợi và kết quả thực tế
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Log hoặc ảnh đã làm sạch
+      description: Nêu cả những lượt thất bại; không đính kèm binary bên thứ ba khi chưa có quyền phân phối.

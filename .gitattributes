@@ -1,0 +1,21 @@
+* text=auto
+*.swift text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.sh text eol=lf
+*.py text eol=lf
+*.js text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.png binary
+*.jpg binary
+*.mp4 binary
+*.zip binary
+*.gz binary
+*.xz binary
+
+/.research export-ignore
+/.build export-ignore
+/dist export-ignore
+/google-one-scanner-macos export-ignore

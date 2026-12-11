@@ -1,0 +1,978 @@
+{
+  "started": "2026-12-11T13:23:40.901871+00:00",
+  "client": "17.31.1",
+  "checks": [
+    {
+      "name": "client-server-version",
+      "passed": true,
+      "version": "17.31.1"
+    },
+    {
+      "name": "spawn",
+      "passed": true,
+      "pid": 2544,
+      "suspended": true
+    },
+    {
+      "name": "spawn-native-attach",
+      "passed": true,
+      "pid": 2544,
+      "arch": "arm64",
+      "javaGlobal": "undefined"
+    },
+    {
+      "name": "raw-api-java-bridge-detection",
+      "passed": true,
+      "rawJavaGlobal": "undefined"
+    },
+    {
+      "name": "spawn-deoptimization-stress",
+      "passed": true,
+      "workers": 2
+    },
+    {
+      "name": "spawn-art-layout",
+      "passed": true,
+      "kind": "api32-compat",
+      "applied": true,
+      "api": 32,
+      "architecture": "arm64",
+      "deoptimizationEnabledOffset": 336,
+      "suspendAll": true,
+      "fridaVersion": "17.31.1"
+    },
+    {
+      "name": "spawn-java-hook",
+      "passed": true,
+      "pid": 2544,
+      "baseline": "original:control",
+      "kind": "java-hook",
+      "token": "spawn-8ca5571c0a5d4f2998fabe13afd76ffc",
+      "input": "spawn-8ca5571c0a5d4f2998fabe13afd76ffc:3",
+      "original": "original:spawn-8ca5571c0a5d4f2998fabe13afd76ffc:3",
+      "replacement": "hooked:spawn-8ca5571c0a5d4f2998fabe13afd76ffc:3",
+      "activityObservedReplacement": true,
+      "callbackCount": 3
+    },
+    {
+      "name": "spawn-detach-restores-java",
+      "passed": true,
+      "pid": 2544
+    },
+    {
+      "name": "spawn",
+      "passed": true,
+      "pid": 3075,
+      "suspended": true
+    },
+    {
+      "name": "spawn-native-attach",
+      "passed": true,
+      "pid": 3075,
+      "arch": "arm64",
+      "javaGlobal": "undefined"
+    },
+    {
+      "name": "raw-api-java-bridge-detection",
+      "passed": true,
+      "rawJavaGlobal": "undefined"
+    },
+    {
+      "name": "spawn-deoptimization-stress",
+      "passed": true,
+      "workers": 2
+    },
+    {
+      "name": "spawn-art-layout",
+      "passed": true,
+      "kind": "api32-compat",
+      "applied": true,
+      "api": 32,
+      "architecture": "arm64",
+      "deoptimizationEnabledOffset": 336,
+      "suspendAll": true,
+      "fridaVersion": "17.31.1"
+    },
+    {
+      "name": "spawn-java-hook",
+      "passed": true,
+      "pid": 3075,
+      "baseline": "original:control",
+      "kind": "java-hook",
+      "token": "spawn-ea49483974df4828a273389fde18ee5f",
+      "input": "spawn-ea49483974df4828a273389fde18ee5f:3",
+      "original": "original:spawn-ea49483974df4828a273389fde18ee5f:3",
+      "replacement": "hooked:spawn-ea49483974df4828a273389fde18ee5f:3",
+      "activityObservedReplacement": true,
+      "callbackCount": 3
+    },
+    {
+      "name": "spawn-detach-restores-java",
+      "passed": true,
+      "pid": 3075
+    },
+    {
+      "name": "spawn",
+      "passed": true,
+      "pid": 3548,
+      "suspended": true
+    },
+    {
+      "name": "spawn-native-attach",
+      "passed": true,
+      "pid": 3548,
+      "arch": "arm64",
+      "javaGlobal": "undefined"
+    },
+    {
+      "name": "raw-api-java-bridge-detection",
+      "passed": true,
+      "rawJavaGlobal": "undefined"
+    },
+    {
+      "name": "spawn-deoptimization-stress",
+      "passed": true,
+      "workers": 2
+    },
+    {
+      "name": "spawn-art-layout",
+      "passed": true,
+      "kind": "api32-compat",
+      "applied": true,
+      "api": 32,
+      "architecture": "arm64",
+      "deoptimizationEnabledOffset": 336,
+      "suspendAll": true,
+      "fridaVersion": "17.31.1"
+    },
+    {
+      "name": "spawn-java-hook",
+      "passed": true,
+      "pid": 3548,
+      "baseline": "original:control",
+      "kind": "java-hook",
+      "token": "spawn-e37280b98c5546d3aaca8e3162dfc8d1",
+      "input": "spawn-e37280b98c5546d3aaca8e3162dfc8d1:3",
+      "original": "original:spawn-e37280b98c5546d3aaca8e3162dfc8d1:3",
+      "replacement": "hooked:spawn-e37280b98c5546d3aaca8e3162dfc8d1:3",
+      "activityObservedReplacement": true,
+      "callbackCount": 3
+    },
+    {
+      "name": "spawn-detach-restores-java",
+      "passed": true,
+      "pid": 3548
+    },
+    {
+      "name": "spawn",
+      "passed": true,
+      "pid": 4071,
+      "suspended": true
+    },
+    {
+      "name": "spawn-native-attach",
+      "passed": true,
+      "pid": 4071,
+      "arch": "arm64",
+      "javaGlobal": "undefined"
+    },
+    {
+      "name": "raw-api-java-bridge-detection",
+      "passed": true,
+      "rawJavaGlobal": "undefined"
+    },
+    {
+      "name": "spawn-deoptimization-stress",
+      "passed": true,
+      "workers": 2
+    },
+    {
+      "name": "spawn-art-layout",
+      "passed": true,
+      "kind": "api32-compat",
+      "applied": true,
+      "api": 32,
+      "architecture": "arm64",
+      "deoptimizationEnabledOffset": 336,
+      "suspendAll": true,
+      "fridaVersion": "17.31.1"
+    },
+    {
+      "name": "spawn-java-hook",
+      "passed": true,
+      "pid": 4071,
+      "baseline": "original:control",
+      "kind": "java-hook",
+      "token": "spawn-ebe9f349bae548b1a388234b28e67234",
+      "input": "spawn-ebe9f349bae548b1a388234b28e67234:3",
+      "original": "original:spawn-ebe9f349bae548b1a388234b28e67234:3",
+      "replacement": "hooked:spawn-ebe9f349bae548b1a388234b28e67234:3",
+      "activityObservedReplacement": true,
+      "callbackCount": 3
+    },
+    {
+      "name": "spawn-detach-restores-java",
+      "passed": true,
+      "pid": 4071
+    },
+    {
+      "name": "spawn",
+      "passed": true,
+      "pid": 4493,
+      "suspended": true
+    },
+    {
+      "name": "spawn-native-attach",
+      "passed": true,
+      "pid": 4493,
+      "arch": "arm64",
+      "javaGlobal": "undefined"
+    },
+    {
+      "name": "raw-api-java-bridge-detection",
+      "passed": true,
+      "rawJavaGlobal": "undefined"
+    },
+    {
+      "name": "spawn-deoptimization-stress",
+      "passed": true,
+      "workers": 2
+    },
+    {
+      "name": "spawn-art-layout",
+      "passed": true,
+      "kind": "api32-compat",
+      "applied": true,
+      "api": 32,
+      "architecture": "arm64",
+      "deoptimizationEnabledOffset": 336,
+      "suspendAll": true,
+      "fridaVersion": "17.31.1"
+    },
+    {
+      "name": "spawn-java-hook",
+      "passed": true,
+      "pid": 4493,
+      "baseline": "original:control",
+      "kind": "java-hook",
+      "token": "spawn-fa0ab8cc24894ab6b8a31bb58cc36f37",
+      "input": "spawn-fa0ab8cc24894ab6b8a31bb58cc36f37:3",
+      "original": "original:spawn-fa0ab8cc24894ab6b8a31bb58cc36f37:3",
+      "replacement": "hooked:spawn-fa0ab8cc24894ab6b8a31bb58cc36f37:3",
+      "activityObservedReplacement": true,
+      "callbackCount": 3
+    },
+    {
+      "name": "spawn-detach-restores-java",
+      "passed": true,
+      "pid": 4493
+    },
+    {
+      "name": "attach-native-attach",
+      "passed": true,
+      "pid": 4493,
+      "arch": "arm64",
+      "javaGlobal": "undefined"
+    },
+    {
+      "name": "attach-deoptimization-stress",
+      "passed": true,
+      "workers": 2
+    },
+    {
+      "name": "attach-art-layout",
+      "passed": true,
+      "kind": "api32-compat",
+      "applied": true,
+      "api": 32,
+      "architecture": "arm64",
+      "deoptimizationEnabledOffset": 336,
+      "suspendAll": true,
+      "fridaVersion": "17.31.1"
+    },
+    {
+      "name": "attach-java-hook",
+      "passed": true,
+      "pid": 4493,
+      "baseline": "original:control",
+      "kind": "java-hook",
+      "token": "attach-619355db126648c7ae5eca9b3b3d9f90",
+      "input": "attach-619355db126648c7ae5eca9b3b3d9f90:8",
+      "original": "original:attach-619355db126648c7ae5eca9b3b3d9f90:8",
+      "replacement": "hooked:attach-619355db126648c7ae5eca9b3b3d9f90:8",
+      "activityObservedReplacement": true,
+      "callbackCount": 3
+    },
+    {
+      "name": "attach-detach-restores-java",
+      "passed": true,
+      "pid": 4493
+    },
+    {
+      "name": "attach-native-attach",
+      "passed": true,
+      "pid": 4493,
+      "arch": "arm64",
+      "javaGlobal": "undefined"
+    },
+    {
+      "name": "attach-deoptimization-stress",
+      "passed": true,
+      "workers": 2
+    },
+    {
+      "name": "attach-art-layout",
+      "passed": true,
+      "kind": "api32-compat",
+      "applied": true,
+      "api": 32,
+      "architecture": "arm64",
+      "deoptimizationEnabledOffset": 336,
+      "suspendAll": true,
+      "fridaVersion": "17.31.1"
+    },
+    {
+      "name": "attach-java-hook",
+      "passed": true,
+      "pid": 4493,
+      "baseline": "original:control",
+      "kind": "java-hook",
+      "token": "attach-b7eeb5bc1d5846f0ae0a0faee0eca6df",
+      "input": "attach-b7eeb5bc1d5846f0ae0a0faee0eca6df:13",
+      "original": "original:attach-b7eeb5bc1d5846f0ae0a0faee0eca6df:13",
+      "replacement": "hooked:attach-b7eeb5bc1d5846f0ae0a0faee0eca6df:13",
+      "activityObservedReplacement": true,
+      "callbackCount": 3
+    },
+    {
+      "name": "attach-detach-restores-java",
+      "passed": true,
+      "pid": 4493
+    }
+  ],
+  "agent": "agent.js",
+  "freshAttach": false,
+  "deoptimize": true,
+  "mainThread": true,
+  "spawnCycles": 5,
+  "attachCycles": 2,
+  "api32Compatibility": true,
+  "deoptimizationStress": true,
+  "api": "32",
+  "avd": "mandroide_3bc4a795f61d484db24e69754a98b831",
+  "serial": "emulator-5580",
+  "endpoint": "127.0.0.1:58470",
+  "bootID": "948c1c5d-cc0a-407b-a813-7d5f1415d48a",
+  "uptimeBeforeInstall": "15.21 11.81",
+  "inputSHA256": {
+    "agent": "8e4b554c4082409eacc4e336bcafca3b5d8a2af3ae43ecafc706882faa2cbe82",
+    "apk": "4b4ae4e4cd8b9a0a40d702808a88f05cfbeb32d7ee1ca1d005ba9ad94393ea4c",
+    "compatibility": "de7e086611e6ba6b8ac3e6a7a36def5a82d7fd13ed48418c3b2a88cbc2a99504"
+  },
+  "timeline": [
+    {
+      "stage": "before-spawn",
+      "at": "2026-12-11T13:23:41.360230+00:00"
+    },
+    {
+      "stage": "spawn-returned",
+      "at": "2026-12-11T13:23:41.516875+00:00"
+    },
+    {
+      "stage": "spawn-attached",
+      "at": "2026-12-11T13:23:41.983471+00:00"
+    },
+    {
+      "stage": "spawn-native-loaded",
+      "at": "2026-12-11T13:23:41.989551+00:00"
+    },
+    {
+      "stage": "spawn-before-java-load",
+      "at": "2026-12-11T13:23:42.074458+00:00"
+    },
+    {
+      "stage": "spawn-java-loaded",
+      "at": "2026-12-11T13:23:42.465716+00:00"
+    },
+    {
+      "stage": "spawn-resumed",
+      "at": "2026-12-11T13:23:42.466574+00:00"
+    },
+    {
+      "stage": "before-spawn",
+      "at": "2026-12-11T13:23:44.838535+00:00"
+    },
+    {
+      "stage": "spawn-returned",
+      "at": "2026-12-11T13:23:45.008552+00:00"
+    },
+    {
+      "stage": "spawn-attached",
+      "at": "2026-12-11T13:23:45.178049+00:00"
+    },
+    {
+      "stage": "spawn-native-loaded",
+      "at": "2026-12-11T13:23:45.182705+00:00"
+    },
+    {
+      "stage": "spawn-before-java-load",
+      "at": "2026-12-11T13:23:45.253874+00:00"
+    },
+    {
+      "stage": "spawn-java-loaded",
+      "at": "2026-12-11T13:23:45.528167+00:00"
+    },
+    {
+      "stage": "spawn-resumed",
+      "at": "2026-12-11T13:23:45.530834+00:00"
+    },
+    {
+      "stage": "before-spawn",
+      "at": "2026-12-11T13:23:47.953060+00:00"
+    },
+    {
+      "stage": "spawn-returned",
+      "at": "2026-12-11T13:23:48.095124+00:00"
+    },
+    {
+      "stage": "spawn-attached",
+      "at": "2026-12-11T13:23:48.235965+00:00"
+    },
+    {
+      "stage": "spawn-native-loaded",
+      "at": "2026-12-11T13:23:48.238448+00:00"
+    },
+    {
+      "stage": "spawn-before-java-load",
+      "at": "2026-12-11T13:23:48.292102+00:00"
+    },
+    {
+      "stage": "spawn-java-loaded",
+      "at": "2026-12-11T13:23:48.653983+00:00"
+    },
+    {
+      "stage": "spawn-resumed",
+      "at": "2026-12-11T13:23:48.654920+00:00"
+    },
+    {
+      "stage": "before-spawn",
+      "at": "2026-12-11T13:23:51.260064+00:00"
+    },
+    {
+      "stage": "spawn-returned",
+      "at": "2026-12-11T13:23:51.428149+00:00"
+    },
+    {
+      "stage": "spawn-attached",
+      "at": "2026-12-11T13:23:51.583661+00:00"
+    },
+    {
+      "stage": "spawn-native-loaded",
+      "at": "2026-12-11T13:23:51.588120+00:00"
+    },
+    {
+      "stage": "spawn-before-java-load",
+      "at": "2026-12-11T13:23:51.675707+00:00"
+    },
+    {
+      "stage": "spawn-java-loaded",
+      "at": "2026-12-11T13:23:51.936856+00:00"
+    },
+    {
+      "stage": "spawn-resumed",
+      "at": "2026-12-11T13:23:51.937739+00:00"
+    },
+    {
+      "stage": "before-spawn",
+      "at": "2026-12-11T13:23:54.396873+00:00"
+    },
+    {
+      "stage": "spawn-returned",
+      "at": "2026-12-11T13:23:54.763392+00:00"
+    },
+    {
+      "stage": "spawn-attached",
+      "at": "2026-12-11T13:23:55.102641+00:00"
+    },
+    {
+      "stage": "spawn-native-loaded",
+      "at": "2026-12-11T13:23:55.105494+00:00"
+    },
+    {
+      "stage": "spawn-before-java-load",
+      "at": "2026-12-11T13:23:55.243552+00:00"
+    },
+    {
+      "stage": "spawn-java-loaded",
+      "at": "2026-12-11T13:23:55.497775+00:00"
+    },
+    {
+      "stage": "spawn-resumed",
+      "at": "2026-12-11T13:23:55.499110+00:00"
+    },
+    {
+      "stage": "attach-attached",
+      "at": "2026-12-11T13:23:58.068111+00:00"
+    },
+    {
+      "stage": "attach-native-loaded",
+      "at": "2026-12-11T13:23:58.071486+00:00"
+    },
+    {
+      "stage": "attach-before-java-load",
+      "at": "2026-12-11T13:23:58.094486+00:00"
+    },
+    {
+      "stage": "attach-java-loaded",
+      "at": "2026-12-11T13:23:58.131607+00:00"
+    },
+    {
+      "stage": "attach-attached",
+      "at": "2026-12-11T13:24:00.589091+00:00"
+    },
+    {
+      "stage": "attach-native-loaded",
+      "at": "2026-12-11T13:24:00.594461+00:00"
+    },
+    {
+      "stage": "attach-before-java-load",
+      "at": "2026-12-11T13:24:00.620678+00:00"
+    },
+    {
+      "stage": "attach-java-loaded",
+      "at": "2026-12-11T13:24:00.651324+00:00"
+    }
+  ],
+  "events": [
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "java-perform"
+    },
+    {
+      "phase": "spawn",
+      "kind": "deopt-stress",
+      "workers": 2
+    },
+    {
+      "phase": "spawn",
+      "kind": "api32-compat",
+      "applied": true,
+      "api": 32,
+      "architecture": "arm64",
+      "deoptimizationEnabledOffset": 336,
+      "suspendAll": true,
+      "fridaVersion": "17.31.1"
+    },
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "class-loaded"
+    },
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "baseline-called"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-ready",
+      "available": true,
+      "baseline": "original:control",
+      "token": "spawn-8ca5571c0a5d4f2998fabe13afd76ffc"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-hook",
+      "token": "spawn-8ca5571c0a5d4f2998fabe13afd76ffc",
+      "input": "spawn-8ca5571c0a5d4f2998fabe13afd76ffc:1",
+      "original": "original:spawn-8ca5571c0a5d4f2998fabe13afd76ffc:1",
+      "replacement": "hooked:spawn-8ca5571c0a5d4f2998fabe13afd76ffc:1"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-hook",
+      "token": "spawn-8ca5571c0a5d4f2998fabe13afd76ffc",
+      "input": "spawn-8ca5571c0a5d4f2998fabe13afd76ffc:2",
+      "original": "original:spawn-8ca5571c0a5d4f2998fabe13afd76ffc:2",
+      "replacement": "hooked:spawn-8ca5571c0a5d4f2998fabe13afd76ffc:2"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-hook",
+      "token": "spawn-8ca5571c0a5d4f2998fabe13afd76ffc",
+      "input": "spawn-8ca5571c0a5d4f2998fabe13afd76ffc:3",
+      "original": "original:spawn-8ca5571c0a5d4f2998fabe13afd76ffc:3",
+      "replacement": "hooked:spawn-8ca5571c0a5d4f2998fabe13afd76ffc:3"
+    },
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "java-perform"
+    },
+    {
+      "phase": "spawn",
+      "kind": "deopt-stress",
+      "workers": 2
+    },
+    {
+      "phase": "spawn",
+      "kind": "api32-compat",
+      "applied": true,
+      "api": 32,
+      "architecture": "arm64",
+      "deoptimizationEnabledOffset": 336,
+      "suspendAll": true,
+      "fridaVersion": "17.31.1"
+    },
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "class-loaded"
+    },
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "baseline-called"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-ready",
+      "available": true,
+      "baseline": "original:control",
+      "token": "spawn-ea49483974df4828a273389fde18ee5f"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-hook",
+      "token": "spawn-ea49483974df4828a273389fde18ee5f",
+      "input": "spawn-ea49483974df4828a273389fde18ee5f:1",
+      "original": "original:spawn-ea49483974df4828a273389fde18ee5f:1",
+      "replacement": "hooked:spawn-ea49483974df4828a273389fde18ee5f:1"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-hook",
+      "token": "spawn-ea49483974df4828a273389fde18ee5f",
+      "input": "spawn-ea49483974df4828a273389fde18ee5f:2",
+      "original": "original:spawn-ea49483974df4828a273389fde18ee5f:2",
+      "replacement": "hooked:spawn-ea49483974df4828a273389fde18ee5f:2"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-hook",
+      "token": "spawn-ea49483974df4828a273389fde18ee5f",
+      "input": "spawn-ea49483974df4828a273389fde18ee5f:3",
+      "original": "original:spawn-ea49483974df4828a273389fde18ee5f:3",
+      "replacement": "hooked:spawn-ea49483974df4828a273389fde18ee5f:3"
+    },
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "java-perform"
+    },
+    {
+      "phase": "spawn",
+      "kind": "deopt-stress",
+      "workers": 2
+    },
+    {
+      "phase": "spawn",
+      "kind": "api32-compat",
+      "applied": true,
+      "api": 32,
+      "architecture": "arm64",
+      "deoptimizationEnabledOffset": 336,
+      "suspendAll": true,
+      "fridaVersion": "17.31.1"
+    },
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "class-loaded"
+    },
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "baseline-called"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-ready",
+      "available": true,
+      "baseline": "original:control",
+      "token": "spawn-e37280b98c5546d3aaca8e3162dfc8d1"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-hook",
+      "token": "spawn-e37280b98c5546d3aaca8e3162dfc8d1",
+      "input": "spawn-e37280b98c5546d3aaca8e3162dfc8d1:1",
+      "original": "original:spawn-e37280b98c5546d3aaca8e3162dfc8d1:1",
+      "replacement": "hooked:spawn-e37280b98c5546d3aaca8e3162dfc8d1:1"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-hook",
+      "token": "spawn-e37280b98c5546d3aaca8e3162dfc8d1",
+      "input": "spawn-e37280b98c5546d3aaca8e3162dfc8d1:2",
+      "original": "original:spawn-e37280b98c5546d3aaca8e3162dfc8d1:2",
+      "replacement": "hooked:spawn-e37280b98c5546d3aaca8e3162dfc8d1:2"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-hook",
+      "token": "spawn-e37280b98c5546d3aaca8e3162dfc8d1",
+      "input": "spawn-e37280b98c5546d3aaca8e3162dfc8d1:3",
+      "original": "original:spawn-e37280b98c5546d3aaca8e3162dfc8d1:3",
+      "replacement": "hooked:spawn-e37280b98c5546d3aaca8e3162dfc8d1:3"
+    },
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "java-perform"
+    },
+    {
+      "phase": "spawn",
+      "kind": "deopt-stress",
+      "workers": 2
+    },
+    {
+      "phase": "spawn",
+      "kind": "api32-compat",
+      "applied": true,
+      "api": 32,
+      "architecture": "arm64",
+      "deoptimizationEnabledOffset": 336,
+      "suspendAll": true,
+      "fridaVersion": "17.31.1"
+    },
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "class-loaded"
+    },
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "baseline-called"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-ready",
+      "available": true,
+      "baseline": "original:control",
+      "token": "spawn-ebe9f349bae548b1a388234b28e67234"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-hook",
+      "token": "spawn-ebe9f349bae548b1a388234b28e67234",
+      "input": "spawn-ebe9f349bae548b1a388234b28e67234:1",
+      "original": "original:spawn-ebe9f349bae548b1a388234b28e67234:1",
+      "replacement": "hooked:spawn-ebe9f349bae548b1a388234b28e67234:1"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-hook",
+      "token": "spawn-ebe9f349bae548b1a388234b28e67234",
+      "input": "spawn-ebe9f349bae548b1a388234b28e67234:2",
+      "original": "original:spawn-ebe9f349bae548b1a388234b28e67234:2",
+      "replacement": "hooked:spawn-ebe9f349bae548b1a388234b28e67234:2"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-hook",
+      "token": "spawn-ebe9f349bae548b1a388234b28e67234",
+      "input": "spawn-ebe9f349bae548b1a388234b28e67234:3",
+      "original": "original:spawn-ebe9f349bae548b1a388234b28e67234:3",
+      "replacement": "hooked:spawn-ebe9f349bae548b1a388234b28e67234:3"
+    },
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "java-perform"
+    },
+    {
+      "phase": "spawn",
+      "kind": "deopt-stress",
+      "workers": 2
+    },
+    {
+      "phase": "spawn",
+      "kind": "api32-compat",
+      "applied": true,
+      "api": 32,
+      "architecture": "arm64",
+      "deoptimizationEnabledOffset": 336,
+      "suspendAll": true,
+      "fridaVersion": "17.31.1"
+    },
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "class-loaded"
+    },
+    {
+      "phase": "spawn",
+      "kind": "stage",
+      "stage": "baseline-called"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-ready",
+      "available": true,
+      "baseline": "original:control",
+      "token": "spawn-fa0ab8cc24894ab6b8a31bb58cc36f37"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-hook",
+      "token": "spawn-fa0ab8cc24894ab6b8a31bb58cc36f37",
+      "input": "spawn-fa0ab8cc24894ab6b8a31bb58cc36f37:1",
+      "original": "original:spawn-fa0ab8cc24894ab6b8a31bb58cc36f37:1",
+      "replacement": "hooked:spawn-fa0ab8cc24894ab6b8a31bb58cc36f37:1"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-hook",
+      "token": "spawn-fa0ab8cc24894ab6b8a31bb58cc36f37",
+      "input": "spawn-fa0ab8cc24894ab6b8a31bb58cc36f37:2",
+      "original": "original:spawn-fa0ab8cc24894ab6b8a31bb58cc36f37:2",
+      "replacement": "hooked:spawn-fa0ab8cc24894ab6b8a31bb58cc36f37:2"
+    },
+    {
+      "phase": "spawn",
+      "kind": "java-hook",
+      "token": "spawn-fa0ab8cc24894ab6b8a31bb58cc36f37",
+      "input": "spawn-fa0ab8cc24894ab6b8a31bb58cc36f37:3",
+      "original": "original:spawn-fa0ab8cc24894ab6b8a31bb58cc36f37:3",
+      "replacement": "hooked:spawn-fa0ab8cc24894ab6b8a31bb58cc36f37:3"
+    },
+    {
+      "phase": "attach",
+      "kind": "stage",
+      "stage": "java-perform"
+    },
+    {
+      "phase": "attach",
+      "kind": "deopt-stress",
+      "workers": 2
+    },
+    {
+      "phase": "attach",
+      "kind": "api32-compat",
+      "applied": true,
+      "api": 32,
+      "architecture": "arm64",
+      "deoptimizationEnabledOffset": 336,
+      "suspendAll": true,
+      "fridaVersion": "17.31.1"
+    },
+    {
+      "phase": "attach",
+      "kind": "stage",
+      "stage": "class-loaded"
+    },
+    {
+      "phase": "attach",
+      "kind": "stage",
+      "stage": "baseline-called"
+    },
+    {
+      "phase": "attach",
+      "kind": "java-ready",
+      "available": true,
+      "baseline": "original:control",
+      "token": "attach-619355db126648c7ae5eca9b3b3d9f90"
+    },
+    {
+      "phase": "attach",
+      "kind": "java-hook",
+      "token": "attach-619355db126648c7ae5eca9b3b3d9f90",
+      "input": "attach-619355db126648c7ae5eca9b3b3d9f90:6",
+      "original": "original:attach-619355db126648c7ae5eca9b3b3d9f90:6",
+      "replacement": "hooked:attach-619355db126648c7ae5eca9b3b3d9f90:6"
+    },
+    {
+      "phase": "attach",
+      "kind": "java-hook",
+      "token": "attach-619355db126648c7ae5eca9b3b3d9f90",
+      "input": "attach-619355db126648c7ae5eca9b3b3d9f90:7",
+      "original": "original:attach-619355db126648c7ae5eca9b3b3d9f90:7",
+      "replacement": "hooked:attach-619355db126648c7ae5eca9b3b3d9f90:7"
+    },
+    {
+      "phase": "attach",
+      "kind": "java-hook",
+      "token": "attach-619355db126648c7ae5eca9b3b3d9f90",
+      "input": "attach-619355db126648c7ae5eca9b3b3d9f90:8",
+      "original": "original:attach-619355db126648c7ae5eca9b3b3d9f90:8",
+      "replacement": "hooked:attach-619355db126648c7ae5eca9b3b3d9f90:8"
+    },
+    {
+      "phase": "attach",
+      "kind": "stage",
+      "stage": "java-perform"
+    },
+    {
+      "phase": "attach",
+      "kind": "deopt-stress",
+      "workers": 2
+    },
+    {
+      "phase": "attach",
+      "kind": "api32-compat",
+      "applied": true,
+      "api": 32,
+      "architecture": "arm64",
+      "deoptimizationEnabledOffset": 336,
+      "suspendAll": true,
+      "fridaVersion": "17.31.1"
+    },
+    {
+      "phase": "attach",
+      "kind": "stage",
+      "stage": "class-loaded"
+    },
+    {
+      "phase": "attach",
+      "kind": "stage",
+      "stage": "baseline-called"
+    },
+    {
+      "phase": "attach",
+      "kind": "java-ready",
+      "available": true,
+      "baseline": "original:control",
+      "token": "attach-b7eeb5bc1d5846f0ae0a0faee0eca6df"
+    },
+    {
+      "phase": "attach",
+      "kind": "java-hook",
+      "token": "attach-b7eeb5bc1d5846f0ae0a0faee0eca6df",
+      "input": "attach-b7eeb5bc1d5846f0ae0a0faee0eca6df:11",
+      "original": "original:attach-b7eeb5bc1d5846f0ae0a0faee0eca6df:11",
+      "replacement": "hooked:attach-b7eeb5bc1d5846f0ae0a0faee0eca6df:11"
+    },
+    {
+      "phase": "attach",
+      "kind": "java-hook",
+      "token": "attach-b7eeb5bc1d5846f0ae0a0faee0eca6df",
+      "input": "attach-b7eeb5bc1d5846f0ae0a0faee0eca6df:12",
+      "original": "original:attach-b7eeb5bc1d5846f0ae0a0faee0eca6df:12",
+      "replacement": "hooked:attach-b7eeb5bc1d5846f0ae0a0faee0eca6df:12"
+    },
+    {
+      "phase": "attach",
+      "kind": "java-hook",
+      "token": "attach-b7eeb5bc1d5846f0ae0a0faee0eca6df",
+      "input": "attach-b7eeb5bc1d5846f0ae0a0faee0eca6df:13",
+      "original": "original:attach-b7eeb5bc1d5846f0ae0a0faee0eca6df:13",
+      "replacement": "hooked:attach-b7eeb5bc1d5846f0ae0a0faee0eca6df:13"
+    }
+  ],
+  "passed": true,
+  "crashLog": "cold-01-crash.txt",
+  "finished": "2026-12-11T13:24:03.046728+00:00"
+}

@@ -1,0 +1,16 @@
+BOOTED emulator-5582 Magisk: true
+FRIDA_READY emulator-5582 50472 UID0 true
+[02:15:27] accel:
+0
+Hypervisor.Framework OS X Version 27.2
+accel
+[02:15:27] Khởi động Regression coldspawn API32 · emulator-5582 · 2048 MB RAM
+[02:15:40] Magisk 26.4 đã hoạt động. Chọn Xác minh root để cấp quyền su cho ADB shell.
+[02:15:41] Đã xác minh Google Play Store, Google Play Services và Google Services Framework.
+[02:15:41] Android đã sẵn sàng. Magisk su: cần xác minh UID 0.
+[02:15:41] Đang yêu cầu su cho ADB shell. Chọn Grant trong Magisk trên Android nếu được hỏi.
+[02:15:41] Đã xác minh Magisk qua ADB su: UID 0. Tiến trình adbd vẫn dùng UID 2000.
+[02:15:41] Đang yêu cầu su cho ADB shell. Chọn Grant trong Magisk trên Android nếu được hỏi.
+[02:15:41] Đã xác minh Magisk qua ADB su: UID 0. Tiến trình adbd vẫn dùng UID 2000.
+[02:15:43] frida-server 16.7.19 · UID 0 · 127.0.0.1:50472. Client phải cùng phiên bản.
+

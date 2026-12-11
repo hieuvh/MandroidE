@@ -1,0 +1,16 @@
+{
+  "version": "0.9.0",
+  "build": "11",
+  "app": "$PROJECT/dist/MandroidE.app",
+  "previousApp": "$PROJECT/dist/MandroidE-previous-10528ae7.app",
+  "sha256": "5c327ecc79bf0de80074d943f16841b27224086a04901e87cf182044dcd0194b",
+  "verifiedRunning": [
+    "65438 $PROJECT/dist/MandroidE.app/Contents/MacOS/MandroidE"
+  ],
+  "uiChecks": [
+    "gaming preset populates dimensions/DPI/CPU/storage",
+    "odd pixel width disables creation and shows validation",
+    "existing disk size locked",
+    "draft cancelled without creating a device"
+  ]
+}

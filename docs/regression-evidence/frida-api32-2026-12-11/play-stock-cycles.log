@@ -1,0 +1,5 @@
+{"name": "client-server-version", "passed": true, "version": "17.31.1"}
+{"name": "spawn", "passed": true, "pid": 4429, "suspended": true}
+{"name": "spawn-native-attach", "passed": true, "pid": 4429, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "raw-api-java-bridge-detection", "passed": true, "rawJavaGlobal": "undefined"}
+FAILED TransportError('the connection is closed')

@@ -1,0 +1,96 @@
+{
+  "api" : 32,
+  "checks" : [
+    {
+      "evidence" : "API 32, default, root=true",
+      "name" : "boot-root",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "UID 0 → 2000 → 0",
+      "name" : "aosp-root-unroot",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "package:\/data\/app\/~~coJMtG7JXXMWYf6vYV4xww==\/app.mandroide.displayprobe-MNuF04QSCMdB7lvswCAUog==\/base.apk",
+      "name" : "apk-install",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "720x1280; frames=2",
+      "name" : "video",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Đã tắt FLAG_SECURE · Chỉ trong phiên máy ảo này",
+      "name" : "capture-policy",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Xin chào Android · regression 72195284-dc17-4b9c-9892-7e53eea123a4 🧪",
+      "name" : "clipboard-to-android",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Sao chép từ Android · 72195284-dc17-4b9c-9892-7e53eea123a4",
+      "name" : "clipboard-from-android",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Selected text removed; transport returned the same Unicode value",
+      "name" : "clipboard-cut",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "secure-display.png; fixture has FLAG_SECURE; fixture pixels verified",
+      "name" : "secure-screenshot",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Marker visible from normal ADB; Enforcing",
+      "name" : "system-write",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Marker retained and repeated activation succeeded",
+      "name" : "system-reboot-idempotent",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "FAILED: client\/server 17.31.1; see regression-frida-result.json. Continuing other explicitly disposable checks.",
+      "name" : "frida-java-spawn-attach-detach",
+      "passed" : "false"
+    },
+    {
+      "evidence" : "stopped",
+      "name" : "frida-stop",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Stock system hides the overlay marker",
+      "name" : "system-disabled",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Clone booted after deleting only the disposable source; root, userdata and \/system retained",
+      "name" : "backup-clone-independent",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "New UUID boots with correct userdata, root and overlay",
+      "name" : "restore-new",
+      "passed" : "true"
+    },
+    {
+      "evidence" : "Target UUID retained and changed userdata reverted",
+      "name" : "restore-replace",
+      "passed" : "true"
+    }
+  ],
+  "completed" : true,
+  "failures" : [
+    "frida-java-spawn-attach-detach"
+  ],
+  "flavor" : "default",
+  "passed" : false
+}

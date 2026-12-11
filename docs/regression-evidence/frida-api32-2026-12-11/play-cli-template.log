@@ -1,0 +1,9 @@
+Spawned `app.mandroide.fridaprobe`. Resuming main thread!
+message: {'type': 'send', 'payload': {'kind': 'stage', 'stage': 'java-perform'}} data: None
+message: {'type': 'send', 'payload': {'kind': 'api32-compat', 'applied': True, 'api': 32, 'architecture': 'arm64', 'deoptimizationEnabledOffset': 336}} data: None
+message: {'type': 'send', 'payload': {'kind': 'stage', 'stage': 'class-loaded'}} data: None
+message: {'type': 'send', 'payload': {'kind': 'stage', 'stage': 'baseline-called'}} data: None
+message: {'type': 'send', 'payload': {'kind': 'java-ready', 'available': True, 'baseline': 'original:control', 'token': 'cli-api32'}} data: None
+message: {'type': 'send', 'payload': {'kind': 'java-hook', 'token': 'cli-api32', 'input': 'cli-api32:1', 'original': 'original:cli-api32:1', 'replacement': 'hooked:cli-api32:1'}} data: None
+message: {'type': 'send', 'payload': {'kind': 'java-hook', 'token': 'cli-api32', 'input': 'cli-api32:2', 'original': 'original:cli-api32:2', 'replacement': 'hooked:cli-api32:2'}} data: None
+message: {'type': 'send', 'payload': {'kind': 'java-hook', 'token': 'cli-api32', 'input': 'cli-api32:3', 'original': 'original:cli-api32:3', 'replacement': 'hooked:cli-api32:3'}} data: None

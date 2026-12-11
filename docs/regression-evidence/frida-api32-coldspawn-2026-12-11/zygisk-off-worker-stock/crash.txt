@@ -1,0 +1,26 @@
+--------- beginning of crash
+12-11 02:06:09.416  4342  4373 F libc    : Fatal signal 6 (SIGABRT), code -1 (SI_QUEUE) in tid 4373 (Thread-2), pid 4342 (oide.fridaprobe)
+12-11 02:06:09.967  4468  4468 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+12-11 02:06:09.967  4468  4468 F DEBUG   : Build fingerprint: 'google/sdk_gphone64_arm64/emulator64_arm64:12/SE1B.240122.005/11418786:user/release-keys'
+12-11 02:06:09.967  4468  4468 F DEBUG   : Revision: '0'
+12-11 02:06:09.967  4468  4468 F DEBUG   : ABI: 'arm64'
+12-11 02:06:09.967  4468  4468 F DEBUG   : Timestamp: 2026-12-11 02:06:09.464456928+0700
+12-11 02:06:09.967  4468  4468 F DEBUG   : Process uptime: 0s
+12-11 02:06:09.967  4468  4468 F DEBUG   : Cmdline: app.mandroide.fridaprobe
+12-11 02:06:09.967  4468  4468 F DEBUG   : pid: 4342, tid: 4373, name: Thread-2  >>> app.mandroide.fridaprobe <<<
+12-11 02:06:09.967  4468  4468 F DEBUG   : uid: 10150
+12-11 02:06:09.967  4468  4468 F DEBUG   : tagged_addr_ctrl: 0000000000000001
+12-11 02:06:09.967  4468  4468 F DEBUG   : signal 6 (SIGABRT), code -1 (SI_QUEUE), fault addr --------
+12-11 02:06:09.967  4468  4468 F DEBUG   : Abort message: 'While walking main found unexpected non-runtime method without instrumentation exit return or interpreter frame. method is void android.app.ActivityThread.handleBindApplication(android.app.ActivityThread$AppBindData) return_pc is 77dd4cdd68 dex pc: ffffffff'
+12-11 02:06:09.967  4468  4468 F DEBUG   :     x0  0000000000000000  x1  0000000000001115  x2  0000000000000006  x3  000000776b390c50
+12-11 02:06:09.967  4468  4468 F DEBUG   :     x4  626f1f2f31221f39  x5  626f1f2f31221f39  x6  626f1f2f31221f39  x7  7f7f7f7f7f7f7f7f
+12-11 02:06:09.967  4468  4468 F DEBUG   :     x8  00000000000000f0  x9  2be001732d65e6e4  x10 0000000000000000  x11 ffffff80fffffbdf
+12-11 02:06:09.967  4468  4468 F DEBUG   :     x12 0000000000000001  x13 0000000000000259  x14 000000776b38fa60  x15 00001d47bccbecb5
+12-11 02:06:09.967  4468  4468 F DEBUG   :     x16 0000007a79168050  x17 0000007a79144db0  x18 0000007768d74000  x19 00000000000010f6
+12-11 02:06:09.967  4468  4468 F DEBUG   :     x20 0000000000001115  x21 00000000ffffffff  x22 00000077ddc18000  x23 00000077dd2bc5db
+12-11 02:06:09.967  4468  4468 F DEBUG   :     x24 00000077dd2cb18c  x25 000000776b395000  x26 00000077ddc17000  x27 0000000000000043
+12-11 02:06:09.967  4468  4468 F DEBUG   :     x28 00000077ddc15000  x29 000000776b390cd0
+12-11 02:06:09.967  4468  4468 F DEBUG   :     lr  0000007a790f7aa0  sp  000000776b390c30  pc  0000007a790f7acc  pst 0000000000000000
+12-11 02:06:09.967  4468  4468 F DEBUG   : backtrace:
+12-11 02:06:09.967  4468  4468 F DEBUG   :       #00 pc 000000000004facc  /apex/com.android.runtime/lib64/bionic/libc.so!libc.so (abort+164) (BuildId: cd7952cb40d1a2deca6420c2da7910be)
+12-11 02:06:09.967  4468  4468 F DEBUG   :       #01 pc 000000000000020c  <anonymous:7a71c80000>

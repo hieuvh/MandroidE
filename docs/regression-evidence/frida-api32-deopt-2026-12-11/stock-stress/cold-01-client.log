@@ -1,0 +1,46 @@
+{"name": "client-server-version", "passed": true, "version": "17.31.1"}
+{"name": "spawn", "passed": true, "pid": 2544, "suspended": true}
+{"name": "spawn-native-attach", "passed": true, "pid": 2544, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "raw-api-java-bridge-detection", "passed": true, "rawJavaGlobal": "undefined"}
+{"name": "spawn-deoptimization-stress", "passed": true, "workers": 2}
+{"name": "spawn-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336, "suspendAll": true, "fridaVersion": "17.31.1"}
+{"name": "spawn-java-hook", "passed": true, "pid": 2544, "baseline": "original:control", "kind": "java-hook", "token": "spawn-8ca5571c0a5d4f2998fabe13afd76ffc", "input": "spawn-8ca5571c0a5d4f2998fabe13afd76ffc:3", "original": "original:spawn-8ca5571c0a5d4f2998fabe13afd76ffc:3", "replacement": "hooked:spawn-8ca5571c0a5d4f2998fabe13afd76ffc:3", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "spawn-detach-restores-java", "passed": true, "pid": 2544}
+{"name": "spawn", "passed": true, "pid": 3075, "suspended": true}
+{"name": "spawn-native-attach", "passed": true, "pid": 3075, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "raw-api-java-bridge-detection", "passed": true, "rawJavaGlobal": "undefined"}
+{"name": "spawn-deoptimization-stress", "passed": true, "workers": 2}
+{"name": "spawn-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336, "suspendAll": true, "fridaVersion": "17.31.1"}
+{"name": "spawn-java-hook", "passed": true, "pid": 3075, "baseline": "original:control", "kind": "java-hook", "token": "spawn-ea49483974df4828a273389fde18ee5f", "input": "spawn-ea49483974df4828a273389fde18ee5f:3", "original": "original:spawn-ea49483974df4828a273389fde18ee5f:3", "replacement": "hooked:spawn-ea49483974df4828a273389fde18ee5f:3", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "spawn-detach-restores-java", "passed": true, "pid": 3075}
+{"name": "spawn", "passed": true, "pid": 3548, "suspended": true}
+{"name": "spawn-native-attach", "passed": true, "pid": 3548, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "raw-api-java-bridge-detection", "passed": true, "rawJavaGlobal": "undefined"}
+{"name": "spawn-deoptimization-stress", "passed": true, "workers": 2}
+{"name": "spawn-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336, "suspendAll": true, "fridaVersion": "17.31.1"}
+{"name": "spawn-java-hook", "passed": true, "pid": 3548, "baseline": "original:control", "kind": "java-hook", "token": "spawn-e37280b98c5546d3aaca8e3162dfc8d1", "input": "spawn-e37280b98c5546d3aaca8e3162dfc8d1:3", "original": "original:spawn-e37280b98c5546d3aaca8e3162dfc8d1:3", "replacement": "hooked:spawn-e37280b98c5546d3aaca8e3162dfc8d1:3", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "spawn-detach-restores-java", "passed": true, "pid": 3548}
+{"name": "spawn", "passed": true, "pid": 4071, "suspended": true}
+{"name": "spawn-native-attach", "passed": true, "pid": 4071, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "raw-api-java-bridge-detection", "passed": true, "rawJavaGlobal": "undefined"}
+{"name": "spawn-deoptimization-stress", "passed": true, "workers": 2}
+{"name": "spawn-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336, "suspendAll": true, "fridaVersion": "17.31.1"}
+{"name": "spawn-java-hook", "passed": true, "pid": 4071, "baseline": "original:control", "kind": "java-hook", "token": "spawn-ebe9f349bae548b1a388234b28e67234", "input": "spawn-ebe9f349bae548b1a388234b28e67234:3", "original": "original:spawn-ebe9f349bae548b1a388234b28e67234:3", "replacement": "hooked:spawn-ebe9f349bae548b1a388234b28e67234:3", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "spawn-detach-restores-java", "passed": true, "pid": 4071}
+{"name": "spawn", "passed": true, "pid": 4493, "suspended": true}
+{"name": "spawn-native-attach", "passed": true, "pid": 4493, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "raw-api-java-bridge-detection", "passed": true, "rawJavaGlobal": "undefined"}
+{"name": "spawn-deoptimization-stress", "passed": true, "workers": 2}
+{"name": "spawn-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336, "suspendAll": true, "fridaVersion": "17.31.1"}
+{"name": "spawn-java-hook", "passed": true, "pid": 4493, "baseline": "original:control", "kind": "java-hook", "token": "spawn-fa0ab8cc24894ab6b8a31bb58cc36f37", "input": "spawn-fa0ab8cc24894ab6b8a31bb58cc36f37:3", "original": "original:spawn-fa0ab8cc24894ab6b8a31bb58cc36f37:3", "replacement": "hooked:spawn-fa0ab8cc24894ab6b8a31bb58cc36f37:3", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "spawn-detach-restores-java", "passed": true, "pid": 4493}
+{"name": "attach-native-attach", "passed": true, "pid": 4493, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "attach-deoptimization-stress", "passed": true, "workers": 2}
+{"name": "attach-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336, "suspendAll": true, "fridaVersion": "17.31.1"}
+{"name": "attach-java-hook", "passed": true, "pid": 4493, "baseline": "original:control", "kind": "java-hook", "token": "attach-619355db126648c7ae5eca9b3b3d9f90", "input": "attach-619355db126648c7ae5eca9b3b3d9f90:8", "original": "original:attach-619355db126648c7ae5eca9b3b3d9f90:8", "replacement": "hooked:attach-619355db126648c7ae5eca9b3b3d9f90:8", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "attach-detach-restores-java", "passed": true, "pid": 4493}
+{"name": "attach-native-attach", "passed": true, "pid": 4493, "arch": "arm64", "javaGlobal": "undefined"}
+{"name": "attach-deoptimization-stress", "passed": true, "workers": 2}
+{"name": "attach-art-layout", "passed": true, "kind": "api32-compat", "applied": true, "api": 32, "architecture": "arm64", "deoptimizationEnabledOffset": 336, "suspendAll": true, "fridaVersion": "17.31.1"}
+{"name": "attach-java-hook", "passed": true, "pid": 4493, "baseline": "original:control", "kind": "java-hook", "token": "attach-b7eeb5bc1d5846f0ae0a0faee0eca6df", "input": "attach-b7eeb5bc1d5846f0ae0a0faee0eca6df:13", "original": "original:attach-b7eeb5bc1d5846f0ae0a0faee0eca6df:13", "replacement": "hooked:attach-b7eeb5bc1d5846f0ae0a0faee0eca6df:13", "activityObservedReplacement": true, "callbackCount": 3}
+{"name": "attach-detach-restores-java", "passed": true, "pid": 4493}

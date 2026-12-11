@@ -1,0 +1,10 @@
+{
+  "version": "0.10.2",
+  "build": "14",
+  "codesignStrict": true,
+  "atomicBundleReplacement": true,
+  "previousBundle": "MandroidE-before-frida32-20261211.app",
+  "shimSHA256": "069f46fb9fc812d828bed74d1e363489dceaad21875fe68a609b58b3e4eec67e",
+  "nativeUISmoke": "incomplete: computer-use tool timed out while selecting validation app; no template copy attempted",
+  "foundationResolvesPackagedShim": true
+}

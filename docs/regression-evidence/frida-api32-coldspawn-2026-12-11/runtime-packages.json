@@ -1,0 +1,38 @@
+[
+  {
+    "licenseID": "android-sdk-license",
+    "archive": {
+      "checksumType": "sha1",
+      "size": 420629851,
+      "url": "https://dl.google.com/android/repository/emulator-darwin_aarch64-16970787.zip",
+      "checksum": "3ec739595d44092e835f006d806dd380bc8d6dd7"
+    },
+    "id": "emulator",
+    "revision": "37.3.10",
+    "name": "Android Emulator"
+  },
+  {
+    "licenseID": "android-sdk-license",
+    "archive": {
+      "checksumType": "sha1",
+      "size": 16597626,
+      "url": "https://dl.google.com/android/repository/platform-tools_r37.0.3-darwin.zip",
+      "checksum": "d48920e2650321710b4d15d3acd9e277d59cd55b"
+    },
+    "id": "platform-tools",
+    "revision": "37.0.3",
+    "name": "Android SDK Platform-Tools"
+  },
+  {
+    "licenseID": "android-sdk-arm-dbt-license",
+    "archive": {
+      "checksumType": "sha1",
+      "size": 1528883651,
+      "url": "https://dl.google.com/android/repository/sys-img/google_apis_playstore/arm64-v8a-32_r04-darwin.zip",
+      "checksum": "0a2cda9c5ee861f924170f07f272652732372f73"
+    },
+    "id": "system-images;android-32;google_apis_playstore;arm64-v8a",
+    "revision": "4.0.0",
+    "name": "Google Play ARM 64 v8a System Image"
+  }
+]

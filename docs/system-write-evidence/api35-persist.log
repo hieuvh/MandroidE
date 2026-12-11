@@ -1,0 +1,20 @@
+BOOTED emulator-5582 Magisk: false
+SYSTEM_WRITE /system đã ghi được · OverlayFS riêng 512 MB · giữ thay đổi trong dữ liệu máy ảo.
+SYSTEM_REVERIFY /system đã ghi được · OverlayFS riêng 512 MB · giữ thay đổi trong dữ liệu máy ảo.
+SYSTEM_PREVIOUS verified-35
+SYSTEM_PROOF Enforcing
+mandroide-system-rw /system overlay rw,seclabel,relatime,lowerdir=/system,upperdir=/dev/mandroide-system-rw/upper,workdir=/dev/mandroide-system-rw/work 0 0
+
+[07:02:47] accel:
+0
+Hypervisor.Framework OS X Version 27.2
+accel
+[07:02:47] Khởi động MandroidE System RW Test API 35 · emulator-5582 · 2048 MB RAM
+[07:03:04] 
+[07:03:04] Đã xác minh ADB UID 0 (root).
+[07:03:04] Android đã sẵn sàng. Root ADB: bật.
+[07:03:04] MANDROID_SYSTEM_OVERLAY_READY
+[07:03:05] /system đã ghi được · OverlayFS riêng 512 MB · giữ thay đổi trong dữ liệu máy ảo.
+[07:03:05] MANDROID_SYSTEM_OVERLAY_READY
+[07:03:05] /system đã ghi được · OverlayFS riêng 512 MB · giữ thay đổi trong dữ liệu máy ảo.
+

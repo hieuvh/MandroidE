@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "coreTests": 130,
+  "featureTests": 8,
+  "totalTests": 138,
+  "transportErrorCases": 3,
+  "appExecutableSHA256": "6e9709fd55ea72adc7da98397417a85cf11579329fadddd64c8cc88d947250a0",
+  "signature": "ad-hoc; codesign --verify --strict passed",
+  "notarized": false
+}

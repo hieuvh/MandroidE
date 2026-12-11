@@ -1,0 +1,522 @@
+Building for debugging...
+[Pre-planning 1 / 300]
+[Planning deferred tasks]
+[85 / 152] MandroidE_MandroidCoreTests
+[86 / 152]
+[88 / 153] CArchive
+[95 / 160]
+[97 / 160] MandroidCore
+[107 / 215]
+[116 / 215]
+[118 / 215]
+[123 / 215]
+[126 / 215]
+[133 / 215]
+[135 / 215]
+[136 / 215]
+[137 / 215]
+[152 / 215] MandroidCore
+[165 / 216] MandroidCore
+[167 / 218] MandroidCore
+[167 / 218] MandroidEProbe-product
+[179 / 230]
+[192 / 286]
+[205 / 303]
+[211 / 303] MandroidEProbe-product
+[215 / 303]
+[223 / 303] MandroidCoreTests-product
+[225 / 303]
+[227 / 303]
+[229 / 303]
+[232 / 303]
+[234 / 303] MandroidE
+[238 / 303] MandroidCoreTests-product
+[245 / 303] MandroidE-product
+[247 / 303] MandroidE-product
+[249 / 303] MandroidE-product
+[257 / 303] MandroidE-product
+[258 / 303] MandroidEProbe-product
+[264 / 303] MandroidE
+[267 / 303] MandroidEProbe-product
+[269 / 303] MandroidE
+[272 / 303] MandroidE
+[273 / 303]
+[277 / 303] MandroidE-product
+[279 / 303] MandroidE
+[281 / 303] MandroidE
+[283 / 303] MandroidE
+[287 / 303] MandroidE
+[293 / 304] MandroidEFeatureTests-product
+[300 / 311] MandroidEFeatureTests-product
+[305 / 311] MandroidEFeatureTests-product
+[307 / 311] MandroidEFeatureTests-product
+Build complete! (11,01 secs)
+Test Suite 'All tests' started at 2026-12-11 21:17:59.970.
+Test Suite 'All tests' passed at 2026-12-11 21:17:59.972.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'All tests' started at 2026-12-11 21:18:00.379.
+Test Suite 'All tests' passed at 2026-12-11 21:18:00.380.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+􀟈  Test run started.
+􀄵  Testing Library Version: 2403
+􀄵  Target Platform: arm64e-apple-macos14.0
+􀟈  Suite "Design system contrast" started.
+􀟈  Suite "API 32 ART compatibility" started.
+􀟈  Suite "Device creation draft" started.
+􀟈  Test primaryActionTextMeetsNormalTextContrast(appearanceName:) started.
+􀟈  Suite "Workspace navigation" started.
+􀟈  Test legacyBridgeRetainsItsVerifiedBehavior() started.
+􀟈  Test thrownNativeCallStillResumesThreadsAndRestoresTheBridge(failure:) started.
+􀟈  Test rejectsUnverifiedLayoutsBeforeMutation(setup:) started.
+􀟈  Test rejectsReentryBeforeNestedSuspension() started.
+􀟈  Test packagedTemplateRunsDeoptimizationOnMainThread(legacy:) started.
+􀟈  Test deoptimizationKeepsBridgeLocksAndRestoresNativeFunctions() started.
+􀟈  Test suspendFailureDoesNotResumeOrLeaveWrapperBusy() started.
+􀟈  Test invalidHardwareCannotBeSubmittedAndWhitespaceNamesAreRejected() started.
+􀟈  Test versionAndImageChangesKeepNamesConsistentWithoutReplacingCustomNames() started.
+􀟈  Test case passing 1 argument failure → "failDeoptimization = true;" to thrownNativeCallStillResumesThreadsAndRestoresTheBridge(failure:) started.
+􀟈  Test case passing 1 argument failure → "failEnable = true;" to thrownNativeCallStillResumesThreadsAndRestoresTheBridge(failure:) started.
+􀟈  Test case passing 1 argument failure → "flag = 2;" to thrownNativeCallStillResumesThreadsAndRestoresTheBridge(failure:) started.
+􀟈  Test case passing 1 argument setup → "Process.arch = 'x64';" to rejectsUnverifiedLayoutsBeforeMutation(setup:) started.
+􀟈  Test case passing 1 argument setup → "flag = 2;" to rejectsUnverifiedLayoutsBeforeMutation(setup:) started.
+􀟈  Test selectingPresetUpdatesTheEntireConfiguration(preset:) started.
+􀟈  Test defaultHardwareMatchesTheDisplayedPreset() started.
+􀟈  Test case passing 1 argument setup → "moduleName = 'other.so';" to rejectsUnverifiedLayoutsBeforeMutation(setup:) started.
+􀟈  Test case passing 1 argument setup → "hasReturn = false;" to rejectsUnverifiedLayoutsBeforeMutation(setup:) started.
+􀟈  Test case passing 1 argument setup → "api[enableKey] = undefined;" to rejectsUnverifiedLayoutsBeforeMutation(setup:) started.
+􀟈  Test case passing 1 argument failure → "failFlagRead = true;" to thrownNativeCallStillResumesThreadsAndRestoresTheBridge(failure:) started.
+􀟈  Test case passing 1 argument legacy → false to packagedTemplateRunsDeoptimizationOnMainThread(legacy:) started.
+􀟈  Test otherRuntimesAreUnchanged(setup:) started.
+􀟈  Test case passing 1 argument legacy → true to packagedTemplateRunsDeoptimizationOnMainThread(legacy:) started.
+􀟈  Test case passing 1 argument appearanceName → NSAppearanceName(rawValue: "NSAppearanceNameAqua") to primaryActionTextMeetsNormalTextContrast(appearanceName:) started.
+􀟈  Test case passing 1 argument appearanceName → NSAppearanceName(rawValue: "NSAppearanceNameDarkAqua") to primaryActionTextMeetsNormalTextContrast(appearanceName:) started.
+􀟈  Test case passing 1 argument setup → "api[suspendKey] = undefined;" to rejectsUnverifiedLayoutsBeforeMutation(setup:) started.
+􀟈  Test case passing 1 argument setup → "Process.pointerSize = 4;" to rejectsUnverifiedLayoutsBeforeMutation(setup:) started.
+􀟈  Test case passing 1 argument setup → "offset = 180;" to rejectsUnverifiedLayoutsBeforeMutation(setup:) started.
+􀟈  Test stoppingDeviceKeepsTheSelectedConfigurationPage() started.
+􀟈  Test case passing 1 argument setup → "api.artThreadList = null;" to rejectsUnverifiedLayoutsBeforeMutation(setup:) started.
+􀟈  Test case passing 1 argument setup → "api[resumeKey] = undefined;" to rejectsUnverifiedLayoutsBeforeMutation(setup:) started.
+􀟈  Test stoppedDeviceUsesFullPageSections() started.
+􀟈  Test case passing 1 argument setup → "clobberAlias = true;" to rejectsUnverifiedLayoutsBeforeMutation(setup:) started.
+􀟈  Test case passing 1 argument setup → "Frida.version = '17.99.0';" to rejectsUnverifiedLayoutsBeforeMutation(setup:) started.
+􀟈  Test case passing 1 argument setup → "api.artThreadList = ptr(0);" to rejectsUnverifiedLayoutsBeforeMutation(setup:) started.
+􀟈  Test runningDeviceOpensToolsAlongsidePlayer() started.
+􀟈  Test case passing 1 argument setup → "sdk = 31;" to otherRuntimesAreUnchanged(setup:) started.
+􀟈  Test case passing 1 argument preset → .compactPhone to selectingPresetUpdatesTheEntireConfiguration(preset:) started.
+􀟈  Test case passing 1 argument preset → .fullHDPhone to selectingPresetUpdatesTheEntireConfiguration(preset:) started.
+􀟈  Test case passing 1 argument preset → .gaming to selectingPresetUpdatesTheEntireConfiguration(preset:) started.
+􀟈  Test case passing 1 argument setup → "Java.available = false;" to otherRuntimesAreUnchanged(setup:) started.
+􀟈  Test case passing 1 argument preset → .tablet to selectingPresetUpdatesTheEntireConfiguration(preset:) started.
+􀟈  Test case passing 1 argument setup → "suspensionModule = 'other.so';" to rejectsUnverifiedLayoutsBeforeMutation(setup:) started.
+􁁛  Test versionAndImageChangesKeepNamesConsistentWithoutReplacingCustomNames() passed after 0.001 seconds.
+􁁛  Test invalidHardwareCannotBeSubmittedAndWhitespaceNamesAreRejected() passed after 0.001 seconds.
+􁁛  Test defaultHardwareMatchesTheDisplayedPreset() passed after 0.001 seconds.
+􁁛  Test selectingPresetUpdatesTheEntireConfiguration(preset:) with 4 test cases passed after 0.001 seconds.
+􁁛  Suite "Device creation draft" passed after 0.001 seconds.
+PRIMARY_ACTION_CONTRAST NSAppearanceNameAqua 6.942773802275062
+PRIMARY_ACTION_CONTRAST NSAppearanceNameDarkAqua 9.699412441391873
+􁁛  Test legacyBridgeRetainsItsVerifiedBehavior() passed after 0.092 seconds.
+􁁛  Test rejectsReentryBeforeNestedSuspension() passed after 0.094 seconds.
+􁁛  Test thrownNativeCallStillResumesThreadsAndRestoresTheBridge(failure:) with 4 test cases passed after 0.096 seconds.
+􁁛  Test suspendFailureDoesNotResumeOrLeaveWrapperBusy() passed after 0.096 seconds.
+􁁛  Test deoptimizationKeepsBridgeLocksAndRestoresNativeFunctions() passed after 0.096 seconds.
+􁁛  Test packagedTemplateRunsDeoptimizationOnMainThread(legacy:) with 2 test cases passed after 0.096 seconds.
+􁁛  Test primaryActionTextMeetsNormalTextContrast(appearanceName:) with 2 test cases passed after 0.096 seconds.
+􁁛  Suite "Design system contrast" passed after 0.096 seconds.
+􁁛  Test otherRuntimesAreUnchanged(setup:) with 2 test cases passed after 0.097 seconds.
+􁁛  Test rejectsUnverifiedLayoutsBeforeMutation(setup:) with 14 test cases passed after 0.097 seconds.
+􁁛  Test runningDeviceOpensToolsAlongsidePlayer() passed after 0.097 seconds.
+􁁛  Suite "API 32 ART compatibility" passed after 0.097 seconds.
+􁁛  Test stoppedDeviceUsesFullPageSections() passed after 0.097 seconds.
+􁁛  Test stoppingDeviceKeepsTheSelectedConfigurationPage() passed after 0.097 seconds.
+􁁛  Suite "Workspace navigation" passed after 0.097 seconds.
+􁁛  Test run with 16 tests in 4 suites passed after 0.098 seconds.
+􀟈  Test run started.
+􀄵  Testing Library Version: 2403
+􀄵  Target Platform: arm64e-apple-macos14.0
+􀟈  Suite "Child process lifecycle" started.
+􀟈  Suite "Frida download validation and native decompression" started.
+􀟈  Suite "Frida API 32 Zygisk compatibility" started.
+􀟈  Suite "Magisk boot images and per-device isolation" started.
+􀟈  Suite "Device configuration" started.
+􀟈  Suite "Capture policy preserves other restrictions" started.
+􀟈  Suite "Game input and flexible hardware" started.
+􀟈  Suite "Offline device backup, restore and cloning" started.
+􀟈  Suite "Repository selection and download integrity" started.
+􀟈  Suite "Emulator port reservations" started.
+􀟈  Suite "Android versions, automatic root and device removal" started.
+􀟈  Suite "SDK ZIP extraction" started.
+􀟈  Suite "Embedded display protocol and input mapping" started.
+􀟈  Suite "Resumable runtime downloads" started.
+􀟈  Suite "Pinned Frida offline cache" started.
+􀟈  Suite "Crash recovery and exclusive data access" started.
+􀟈  Suite "Display modes, capture policy and decoder backpressure" started.
+􀟈  Suite "FPS relative camera and pointer ownership" started.
+􀟈  Suite "Device configuration rules" started.
+􀟈  Suite "Android launcher activity resolution" started.
+􀟈  Suite "Adding Google Play without losing AOSP data" started.
+􀟈  Suite "Writable system lifecycle" started.
+􀟈  Test rootReconnectsAfterADBDClosesTransport(message:) started.
+􀟈  Test alreadyRootedAOSPDoesNotRestartADBD() started.
+􀟈  Test playSystemWritesUseGlobalMountNamespace() started.
+􀟈  Test missingManagerRejectsUnverifiedCachedAPK() started.
+􀟈  Test refusesToReportPlayReadyWhenServicesAreMissing() started.
+􀟈  Test timesOutHungProcess() started.
+􀟈  Test aospSystemWritesUseVerifiedRoot() started.
+􀟈  Test supportsCancellation() started.
+􀟈  Test playImageVerifiesGooglePackagesWithoutCallingRoot() started.
+􀟈  Test refusesToRootAnotherAVD() started.
+􀟈  Test systemWritesMustBeVisibleOutsideRootNamespace() started.
+􀟈  Test rootLifecycleWithControlledADB() started.
+􀟈  Test deniedMagiskRequestDoesNotReportRoot() started.
+􀟈  Test selectsOnlyTheRequestedDeviceRamdiskAndKeepsStockModeAvailable() started.
+􀟈  Test requiresExactVersionABIAndOfficialURL() started.
+􀟈  Test receiptDetectsStockUpdatesTamperingAndAnotherDevice() started.
+􀟈  Test decompressesXZAndGzipWithSizeAndIntegrityLimits() started.
+􀟈  Test rejectsConfigInjectionAndInvalidResources() started.
+􀟈  Test drainsLargeOutputWithoutDeadlock() started.
+􀟈  Test rootMustBeVerifiedAsExactUID() started.
+􀟈  Test verifiesMagiskSUWhileKeepingADBDUnprivileged() started.
+􀟈  Test shellPathsCannotExecuteSubstitutions() started.
+􀟈  Test playImagesRequireMagiskForSystemWrites() started.
+􀟈  Test persistsDevicesAndUsesPrivateAVDDirectory() started.
+􀟈  Test unexpectedDatabaseRepliesAreRejected(reply:) started.
+􀟈  Test newerAndroidUsesOriginalPolicyWithoutLegacySurfaceHooks() started.
+􀟈  Test resolvesOfficialPlayStoreImageAndItsAdditionalLicense() started.
+􀟈  Test rejectsWrongELFArchitectureBeforeExecution() started.
+􀟈  Test migratesOldAOSPProfilesWithoutChangingTheirRootOrDataIdentity() started.
+􀟈  Test mergesConcatenatedArchivesAndPreservesLaterEntries() started.
+􀟈  Test absenceOfASettingIsNotDisabledOnEmulators() started.
+􀟈  Test disablingPreservesOtherSettingsAndRootGrants() started.
+􀟈  Test checksumAndLengthMustBothMatch() started.
+􀟈  Test identifiesPIDLifetimeWithoutRepeatedRootRequests() started.
+􀟈  Test surfaceCreationHandlesInlinedPolicyAndForwardsArguments(api:) started.
+􀟈  Test incompleteMagiskSetupExplainsRequiredActionBeforeReboot() started.
+􀟈  Test scopeIsOnlyMagiskPlayAPI32() started.
+􀟈  Test reservesAcrossSeparateLeasesAndReleasesOnClose() started.
+􀟈  Test restoresWindowFlagsWhenSurfaceCreationThrows(api:) started.
+􀟈  Test oldProfilesKeepAPI35AndAutomaticRootIsOptIn() started.
+􀟈  Test resolvesStableNativeArchives() started.
+􀟈  Test devicePolicyStillProtectsCreationAndUpdates(api:) started.
+􀟈  Test removalRefusesSymlinkedParentOutsideAppData() started.
+􀟈  Test rejectsTraversalBeforeCreatingExtractionDirectory() started.
+􀟈  Test rejectsTruncatedUnsafeOrUnsupportedRamdisks() started.
+􀟈  Test android12UsesItsOwnImageReceiptAndRootRelease() started.
+􀟈  Test extractsStreamingZIP64AndPreservesExecutablePermissions() started.
+􀟈  Test joystickUsesOneHeldPointerAndNormalizesDiagonals() started.
+􀟈  Test rejectsInvalidBackupBeforePublishingAnything(kind:) started.
+􀟈  Test removalDeletesOnlyChosenDeviceDataAndLeavesSharedRuntime() started.
+􀟈  Test clipboardPreservesUnicodeAndCapsPayloadWithoutBreakingUTF8() started.
+􀟈  Test latestVersionPreservesHardwareAndControlsAcrossBackupRestoreAndClone() started.
+􀟈  Test serializesTouchAndKeyboardInServerByteOrder() started.
+􀟈  Test mouseAndActionKeysStayIndependentOfWASD() started.
+􀟈  Test clonedMachineStaysIndependentAfterOriginalIsDeleted() started.
+􀟈  Test validatesPositionsDuplicatesAndHardwareBounds() started.
+􀟈  Test rotationReleasesAllContactsInTheNewCoordinateSpace() started.
+􀟈  Test onlyExactPreviouslyAcceptedLicenseTextCanBeReused() started.
+􀟈  Test oppositeKeysCenterWithoutReleasingAndUnknownKeysRemainText() started.
+􀙟  Test flattensRealQCOWOverlayAndRestoresWithoutItsOriginalBacking() skipped.
+􀟈  Test oldProfilesKeepTheirOriginalHardwareAndTextInput() started.
+􀟈  Test writesFlexibleHardwareAndRefusesToResizeExistingData() started.
+􀟈  Test corruptPayloadCannotReplaceCurrentMachine() started.
+􀟈  Test parsesBothAnnexBStartCodeLengthsWithoutEatingNALPayloads() started.
+􀟈  Test refusesWrongArchitectureAndExternalDownloads() started.
+􀟈  Test rejectsAnEmulatorThatOutlivedItsAppSession() started.
+􀟈  Test embeddedBootNeverOpensAnEmulatorWindowAndCanKeepAudio() started.
+􀟈  Test retriesTransientHTTPFailuresWithoutLosingPartial(status:) started.
+􀟈  Test refusesRunningDevicesAndExistingBackupDestinations() started.
+􀟈  Test backupAndRestorePreserveDataKeysAndRemapMagisk(magisk:) started.
+􀟈  Test capsAtTenPointersAndNeverSendsOrphanMovesOrUps() started.
+􀟈  Test cancellationNeverPublishesPartialBackupOrNewProfile(backup:) started.
+􀟈  Test serverIgnoringRangeReplacesRatherThanAppends() started.
+􀟈  Test rejectsBackingFilesOutsideTheSourceMachine() started.
+􀟈  Test mapsLetterboxedPortraitAndRotatedLandscapeWithoutOffset() started.
+􀟈  Test exactPinReusesOnlyAnIntactMatchingCache() started.
+􀟈  Test missingCacheDoesNotWriteAndUnsafePinsAreRejected() started.
+􀟈  Test replacingRestoresSelectedIdentityAndKeepsBackupAndOtherDevices() started.
+􀟈  Test lockRejectsSecondOwnerAndReleasesOnClose() started.
+􀟈  Test rejectsCorruptOrMismatchedCache(mutation:) started.
+􀟈  Test cachedArchiveIsVerifiedAndCorruptDataIsDiscarded() started.
+􀟈  Test oldGamingProfileKeepsBindingsAndDefaultsFPS() started.
+􀟈  Test serializesIndependentPointerIDsAndUpPressure() started.
+􀟈  Test enablingAOSPSystemWritesRetainsDeviceIdentityAndHardware() started.
+􀟈  Test retriesLostConnectionUsingRangeAndIfRange() started.
+􀟈  Test decodesSessionConfigKeyFrameAndTimestampHeaders() started.
+􀟈  Test committedRuntimeKeepsNewDataAndOnlyDiscardsBackups() started.
+􀟈  Test changedValidatorOrUnsatisfiableRangeRestartsSafely(changedValidator:) started.
+􀟈  Test legacyVersionOneBackupRestoresWithOriginalHardwareAndControlsDefaults() started.
+􀟈  Test interruptedRemovalRestoresDeviceUntilCommit(committed:) started.
+􀟈  Test resumesOnlyAtKeyFramesAfterRendererBackpressure() started.
+􀟈  Test wrongContentRangeNeverAppendsToPartial() started.
+􀟈  Test interruptedRuntimeInstallRestoresToolsImageAndReceipt(stepCount:) started.
+􀟈  Test onlyAcceptsValidAndroidRotationPolicies() started.
+􀟈  Test malformedDeltasAndTouchQuotaNeverCreateOrphanMotion() started.
+􀟈  Test stoppedSessionNeverDownloadsOrReportsAnActiveOverride() started.
+􀟈  Test digestMismatchAfterNetworkDownloadCannotBecomeAnInstalledArchive() started.
+􀟈  Test corruptOrSymlinkedJournalsPreserveRecoveryData() started.
+􀟈  Test invalidCacheMetadataOrOversizedFileStartsFresh(invalidMetadata:) started.
+􀟈  Test changedChecksumCannotReuseAnotherArchiveOrFollowCacheSymlink() started.
+􀟈  Test disablingSystemWritesPreservesExistingRootConfiguration() started.
+􀟈  Test cancellationKeepsWrittenBytesAndDoesNotRetry() started.
+􀟈  Test preservesPartialAfterFailureAndResumesWithNewDownloader() started.
+􀟈  Test legacyVersionTwoKeepsExistingGameLayoutAndDefaultsFPS() started.
+􀟈  Test presetsReduceTrafficAndLeaveSharpOptionAvailable() started.
+􀟈  Test recoveryCanItselfBeInterruptedWithoutDeletingRestoredFiles() started.
+􀟈  Test case passing 1 argument message → "adb: unable to connect for root: closed" to rootReconnectsAfterADBDClosesTransport(message:) started.
+􀟈  Test recaptureAndInvalidMouseEventsCannotReuseOldPosition() started.
+􀟈  Test rejectsOtherPackagesOrInjectedComponents() started.
+􀟈  Test case passing 1 argument message → "error: device offline" to rootReconnectsAfterADBDClosesTransport(message:) started.
+􀟈  Test playSystemWritesUseInstalledMagiskWhenAvailable(installed:) started.
+􀟈  Test failedRecoveryKeepsBackupAndCanResumeAfterIOProblemIsFixed() started.
+􀟈  Test restoresExistingRuntimeWhenCommitFails(receiptFailure:) started.
+􀟈  Test case passing 1 argument message → "error: device 'emulator-5580' not found" to rootReconnectsAfterADBDClosesTransport(message:) started.
+􀟈  Test failedActivityLaunchDoesNotReportSuccess() started.
+􀟈  Test resumesAfterAnActualTCPDisconnect() started.
+􀟈  Test keyboardRepeatCannotReacquireContactsAfterEscapeOrFocusRelease() started.
+􀟈  Test migratesExistingDevicesAndPersistsExplicitPreferences() started.
+􀟈  Test waitsForNewlyInstalledLauncherAndStopsAtTheBound() started.
+􀟈  Test rebasingKeepsMotionDirectionAndLeavesOtherFingersHeld() started.
+􀟈  Test relativeMotionUsesOneFingerAndRetainsFractionalDeltas() started.
+􀟈  Test absoluteRemoteMouseEventsRotateWithoutNativeDeltas() started.
+􀟈  Test nativeDeltasAreNeverCountedTwiceOrLostAtStationaryCursor() started.
+􀟈  Test sensitivityScalesWithResolutionAndSupportsInvertedY() started.
+􀟈  Test opensResolvedLauncherWithoutDefaultCategoryRequirement() started.
+􀟈  Test installingPlayPreservesAOSPAndAVDData() started.
+􀟈  Test mouseButtonsUseConfiguredPositionsAndIgnoreRepeatedDowns() started.
+􀟈  Test validatesFPSSettings() started.
+􀟈  Test hugeDeltasAndBoundaryAnchorsAreBounded() started.
+􀟈  Test activationIsIdempotentAndPreservesExistingBacking() started.
+􀟈  Test validatesAllVersionsWithoutChangingADBRootRules() started.
+􀟈  Test case passing 1 argument reply → "error: locked" to unexpectedDatabaseRepliesAreRejected(reply:) started.
+􀟈  Test case passing 1 argument reply → "value=2" to unexpectedDatabaseRepliesAreRejected(reply:) started.
+􀟈  Test refusesOtherOverlaysWithoutDeletingExistingProbe() started.
+􀟈  Test case passing 1 argument reply → "value=0
+value=1" to unexpectedDatabaseRepliesAreRejected(reply:) started.
+􀟈  Test case passing 1 argument reply → "key=zygisk|value=0" to unexpectedDatabaseRepliesAreRejected(reply:) started.
+􀟈  Test bootInstallerPreservesUnownedScript() started.
+􀟈  Test permanentBackingMountFailureIsNotRetried() started.
+􀟈  Test case passing 1 argument api → 31 to surfaceCreationHandlesInlinedPolicyAndForwardsArguments(api:) started.
+􀟈  Test case passing 1 argument api → 31 to restoresWindowFlagsWhenSurfaceCreationThrows(api:) started.
+􀟈  Test case passing 1 argument api → 32 to surfaceCreationHandlesInlinedPolicyAndForwardsArguments(api:) started.
+􀟈  Test case passing 1 argument api → 32 to restoresWindowFlagsWhenSurfaceCreationThrows(api:) started.
+􀟈  Test case passing 1 argument api → 33 to surfaceCreationHandlesInlinedPolicyAndForwardsArguments(api:) started.
+􀟈  Test case passing 1 argument api → 31 to devicePolicyStillProtectsCreationAndUpdates(api:) started.
+􀟈  Test case passing 1 argument api → 33 to restoresWindowFlagsWhenSurfaceCreationThrows(api:) started.
+􀟈  Test case passing 1 argument api → 34 to surfaceCreationHandlesInlinedPolicyAndForwardsArguments(api:) started.
+􀟈  Test probeCleanupDeletesOnlyItsOwnToken() started.
+􀟈  Test case passing 1 argument api → 32 to devicePolicyStillProtectsCreationAndUpdates(api:) started.
+􀟈  Test case passing 1 argument api → 34 to restoresWindowFlagsWhenSurfaceCreationThrows(api:) started.
+􀟈  Test case passing 1 argument api → 33 to devicePolicyStillProtectsCreationAndUpdates(api:) started.
+􀟈  Test disablingBootFlagDoesNotDeleteBacking() started.
+􀟈  Test case passing 1 argument api → 34 to devicePolicyStillProtectsCreationAndUpdates(api:) started.
+􀢄  Test reservesAcrossSeparateLeasesAndReleasesOnClose() recorded an issue at EmulatorPortLeaseTests.swift:7:6: Caught error: .message("Không tìm được cổng trống cho Android Emulator.")
+􀟈  Test case passing 1 argument kind → "traversal" to rejectsInvalidBackupBeforePublishingAnything(kind:) started.
+􀟈  Test failedFormatDoesNotPublishOrDeleteUnrelatedFiles() started.
+􀟈  Test case passing 1 argument kind → "duplicate" to rejectsInvalidBackupBeforePublishingAnything(kind:) started.
+􀟈  Test rejectsUnownedDirectoriesWithoutFormatting() started.
+􀟈  Test bootInstallerIsIdempotentAndNeverMountsLate() started.
+􀟈  Test case passing 1 argument kind → "version" to rejectsInvalidBackupBeforePublishingAnything(kind:) started.
+􀟈  Test rejectsBackingSymlinksWithoutTouchingTheirTarget() started.
+􀟈  Test case passing 1 argument kind → "symlink" to rejectsInvalidBackupBeforePublishingAnything(kind:) started.
+􀟈  Test case passing 1 argument kind → "runtime" to rejectsInvalidBackupBeforePublishingAnything(kind:) started.
+􀟈  Test waitsForDelayedLoopNodeWithBoundedRetries(failures:) started.
+􀟈  Test bootHookHonorsDisabledFlag() started.
+􀟈  Test failedMountUnwindsOnlyItsOwnMountAndCanRetry() started.
+􀟈  Test case passing 1 argument status → 408 to retriesTransientHTTPFailuresWithoutLosingPartial(status:) started.
+􀟈  Test case passing 1 argument status → 429 to retriesTransientHTTPFailuresWithoutLosingPartial(status:) started.
+􀟈  Test case passing 1 argument status → 503 to retriesTransientHTTPFailuresWithoutLosingPartial(status:) started.
+􀟈  Test case passing 1 argument magisk → false to backupAndRestorePreserveDataKeysAndRemapMagisk(magisk:) started.
+􀟈  Test bootHookMountsAndRecordsThisBootWithoutLeavingProbe() started.
+􀟈  Test case passing 1 argument magisk → true to backupAndRestorePreserveDataKeysAndRemapMagisk(magisk:) started.
+􀟈  Test case passing 1 argument backup → false to cancellationNeverPublishesPartialBackupOrNewProfile(backup:) started.
+􀟈  Test case passing 1 argument backup → true to cancellationNeverPublishesPartialBackupOrNewProfile(backup:) started.
+􀟈  Test case passing 1 argument mutation → "hash" to rejectsCorruptOrMismatchedCache(mutation:) started.
+􀟈  Test case passing 1 argument mutation → "version" to rejectsCorruptOrMismatchedCache(mutation:) started.
+􀟈  Test case passing 1 argument mutation → "abi" to rejectsCorruptOrMismatchedCache(mutation:) started.
+􀟈  Test case passing 1 argument mutation → "elf" to rejectsCorruptOrMismatchedCache(mutation:) started.
+􀟈  Test case passing 1 argument mutation → "digest" to rejectsCorruptOrMismatchedCache(mutation:) started.
+􀟈  Test case passing 1 argument mutation → "archive" to rejectsCorruptOrMismatchedCache(mutation:) started.
+􀟈  Test case passing 1 argument changedValidator → true to changedValidatorOrUnsatisfiableRangeRestartsSafely(changedValidator:) started.
+􀟈  Test case passing 1 argument changedValidator → false to changedValidatorOrUnsatisfiableRangeRestartsSafely(changedValidator:) started.
+􀟈  Test case passing 1 argument committed → false to interruptedRemovalRestoresDeviceUntilCommit(committed:) started.
+􀟈  Test case passing 1 argument committed → true to interruptedRemovalRestoresDeviceUntilCommit(committed:) started.
+􀟈  Test case passing 1 argument stepCount → 0 to interruptedRuntimeInstallRestoresToolsImageAndReceipt(stepCount:) started.
+􀟈  Test case passing 1 argument stepCount → 1 to interruptedRuntimeInstallRestoresToolsImageAndReceipt(stepCount:) started.
+􀟈  Test case passing 1 argument stepCount → 2 to interruptedRuntimeInstallRestoresToolsImageAndReceipt(stepCount:) started.
+􀟈  Test case passing 1 argument stepCount → 3 to interruptedRuntimeInstallRestoresToolsImageAndReceipt(stepCount:) started.
+􀟈  Test case passing 1 argument stepCount → 4 to interruptedRuntimeInstallRestoresToolsImageAndReceipt(stepCount:) started.
+􀟈  Test case passing 1 argument stepCount → 5 to interruptedRuntimeInstallRestoresToolsImageAndReceipt(stepCount:) started.
+􀟈  Test case passing 1 argument stepCount → 6 to interruptedRuntimeInstallRestoresToolsImageAndReceipt(stepCount:) started.
+􀟈  Test case passing 1 argument invalidMetadata → true to invalidCacheMetadataOrOversizedFileStartsFresh(invalidMetadata:) started.
+􀟈  Test case passing 1 argument invalidMetadata → false to invalidCacheMetadataOrOversizedFileStartsFresh(invalidMetadata:) started.
+􀟈  Test case passing 1 argument installed → false to playSystemWritesUseInstalledMagiskWhenAvailable(installed:) started.
+􀟈  Test case passing 1 argument installed → true to playSystemWritesUseInstalledMagiskWhenAvailable(installed:) started.
+􀟈  Test case passing 1 argument receiptFailure → false to restoresExistingRuntimeWhenCommitFails(receiptFailure:) started.
+􀟈  Test case passing 1 argument receiptFailure → true to restoresExistingRuntimeWhenCommitFails(receiptFailure:) started.
+􁁛  Test rootMustBeVerifiedAsExactUID() passed after 0.072 seconds.
+􁁛  Test selectsOnlyTheRequestedDeviceRamdiskAndKeepsStockModeAvailable() passed after 0.072 seconds.
+􁁛  Test rejectsWrongELFArchitectureBeforeExecution() passed after 0.072 seconds.
+􁁛  Test rejectsConfigInjectionAndInvalidResources() passed after 0.072 seconds.
+􁁛  Test unexpectedDatabaseRepliesAreRejected(reply:) with 4 test cases passed after 0.072 seconds.
+􁁛  Test requiresExactVersionABIAndOfficialURL() passed after 0.072 seconds.
+􁁛  Test absenceOfASettingIsNotDisabledOnEmulators() passed after 0.072 seconds.
+􁁛  Test playImagesRequireMagiskForSystemWrites() passed after 0.072 seconds.
+􁁛  Test identifiesPIDLifetimeWithoutRepeatedRootRequests() passed after 0.072 seconds.
+􁁛  Test mergesConcatenatedArchivesAndPreservesLaterEntries() passed after 0.072 seconds.
+􁁛  Test scopeIsOnlyMagiskPlayAPI32() passed after 0.072 seconds.
+􁁛  Test migratesOldAOSPProfilesWithoutChangingTheirRootOrDataIdentity() passed after 0.073 seconds.
+􁁛  Test oldProfilesKeepAPI35AndAutomaticRootIsOptIn() passed after 0.073 seconds.
+􁁛  Test rejectsTruncatedUnsafeOrUnsupportedRamdisks() passed after 0.077 seconds.
+􀢄  Test reservesAcrossSeparateLeasesAndReleasesOnClose() failed after 0.080 seconds with 1 issue.
+􁁛  Test joystickUsesOneHeldPointerAndNormalizesDiagonals() passed after 0.080 seconds.
+􁁛  Test checksumAndLengthMustBothMatch() passed after 0.080 seconds.
+􁁛  Test removalRefusesSymlinkedParentOutsideAppData() passed after 0.080 seconds.
+􁁛  Test clipboardPreservesUnicodeAndCapsPayloadWithoutBreakingUTF8() passed after 0.081 seconds.
+􁁛  Test persistsDevicesAndUsesPrivateAVDDirectory() passed after 0.081 seconds.
+􁁛  Test serializesTouchAndKeyboardInServerByteOrder() passed after 0.081 seconds.
+􁁛  Test receiptDetectsStockUpdatesTamperingAndAnotherDevice() passed after 0.083 seconds.
+􁁛  Test resolvesStableNativeArchives() passed after 0.083 seconds.
+􁁛  Test mouseAndActionKeysStayIndependentOfWASD() passed after 0.083 seconds.
+􁁛  Test validatesPositionsDuplicatesAndHardwareBounds() passed after 0.083 seconds.
+􀟈  Test case passing 1 argument failures → 1 to waitsForDelayedLoopNodeWithBoundedRetries(failures:) started.
+􀟈  Test case passing 1 argument failures → 100 to waitsForDelayedLoopNodeWithBoundedRetries(failures:) started.
+􁁛  Test resolvesOfficialPlayStoreImageAndItsAdditionalLicense() passed after 0.085 seconds.
+􁁛  Test oppositeKeysCenterWithoutReleasingAndUnknownKeysRemainText() passed after 0.085 seconds.
+􁁛  Test oldProfilesKeepTheirOriginalHardwareAndTextInput() passed after 0.085 seconds.
+􁁛  Test decompressesXZAndGzipWithSizeAndIntegrityLimits() passed after 0.085 seconds.
+􁁛  Test rotationReleasesAllContactsInTheNewCoordinateSpace() passed after 0.086 seconds.
+􁁛  Test onlyExactPreviouslyAcceptedLicenseTextCanBeReused() passed after 0.086 seconds.
+􁁛  Test android12UsesItsOwnImageReceiptAndRootRelease() passed after 0.087 seconds.
+􁁛  Test parsesBothAnnexBStartCodeLengthsWithoutEatingNALPayloads() passed after 0.087 seconds.
+􁁛  Test refusesWrongArchitectureAndExternalDownloads() passed after 0.087 seconds.
+􁁛  Test embeddedBootNeverOpensAnEmulatorWindowAndCanKeepAudio() passed after 0.087 seconds.
+􁁛  Test writesFlexibleHardwareAndRefusesToResizeExistingData() passed after 0.087 seconds.
+􁁛  Test capsAtTenPointersAndNeverSendsOrphanMovesOrUps() passed after 0.088 seconds.
+􁁛  Test mapsLetterboxedPortraitAndRotatedLandscapeWithoutOffset() passed after 0.089 seconds.
+􁁛  Test exactPinReusesOnlyAnIntactMatchingCache() passed after 0.089 seconds.
+􁁛  Test missingCacheDoesNotWriteAndUnsafePinsAreRejected() passed after 0.089 seconds.
+􁁛  Test oldGamingProfileKeepsBindingsAndDefaultsFPS() passed after 0.090 seconds.
+􁁛  Test serializesIndependentPointerIDsAndUpPressure() passed after 0.090 seconds.
+􁁛  Test enablingAOSPSystemWritesRetainsDeviceIdentityAndHardware() passed after 0.090 seconds.
+􁁛  Test lockRejectsSecondOwnerAndReleasesOnClose() passed after 0.090 seconds.
+􁁛  Test rejectsCorruptOrMismatchedCache(mutation:) with 6 test cases passed after 0.090 seconds.
+􁁛  Test decodesSessionConfigKeyFrameAndTimestampHeaders() passed after 0.090 seconds.
+􁁛  Test resumesOnlyAtKeyFramesAfterRendererBackpressure() passed after 0.091 seconds.
+􁁛  Test removalDeletesOnlyChosenDeviceDataAndLeavesSharedRuntime() passed after 0.092 seconds.
+􁁛  Test onlyAcceptsValidAndroidRotationPolicies() passed after 0.092 seconds.
+􁁛  Test malformedDeltasAndTouchQuotaNeverCreateOrphanMotion() passed after 0.092 seconds.
+􁁛  Test committedRuntimeKeepsNewDataAndOnlyDiscardsBackups() passed after 0.095 seconds.
+􁁛  Test corruptOrSymlinkedJournalsPreserveRecoveryData() passed after 0.096 seconds.
+􁁛  Test disablingSystemWritesPreservesExistingRootConfiguration() passed after 0.096 seconds.
+􁁛  Test changedChecksumCannotReuseAnotherArchiveOrFollowCacheSymlink() passed after 0.096 seconds.
+􁁛  Test interruptedRemovalRestoresDeviceUntilCommit(committed:) with 2 test cases passed after 0.096 seconds.
+􁁛  Test presetsReduceTrafficAndLeaveSharpOptionAvailable() passed after 0.096 seconds.
+􁁛  Test recaptureAndInvalidMouseEventsCannotReuseOldPosition() passed after 0.096 seconds.
+􁁛  Test playSystemWritesUseInstalledMagiskWhenAvailable(installed:) with 2 test cases passed after 0.097 seconds.
+􁁛  Test interruptedRuntimeInstallRestoresToolsImageAndReceipt(stepCount:) with 7 test cases passed after 0.097 seconds.
+􁁛  Test keyboardRepeatCannotReacquireContactsAfterEscapeOrFocusRelease() passed after 0.097 seconds.
+􁁛  Test migratesExistingDevicesAndPersistsExplicitPreferences() passed after 0.097 seconds.
+􁁛  Test rebasingKeepsMotionDirectionAndLeavesOtherFingersHeld() passed after 0.097 seconds.
+􁁛  Test relativeMotionUsesOneFingerAndRetainsFractionalDeltas() passed after 0.097 seconds.
+􁁛  Test nativeDeltasAreNeverCountedTwiceOrLostAtStationaryCursor() passed after 0.097 seconds.
+􁁛  Test sensitivityScalesWithResolutionAndSupportsInvertedY() passed after 0.097 seconds.
+􁁛  Test absoluteRemoteMouseEventsRotateWithoutNativeDeltas() passed after 0.097 seconds.
+􁁛  Test mouseButtonsUseConfiguredPositionsAndIgnoreRepeatedDowns() passed after 0.097 seconds.
+􁁛  Test hugeDeltasAndBoundaryAnchorsAreBounded() passed after 0.097 seconds.
+􁁛  Test validatesAllVersionsWithoutChangingADBRootRules() passed after 0.097 seconds.
+􁁛  Test restoresExistingRuntimeWhenCommitFails(receiptFailure:) with 2 test cases passed after 0.097 seconds.
+􁁛  Test validatesFPSSettings() passed after 0.097 seconds.
+􁁛  Test installingPlayPreservesAOSPAndAVDData() passed after 0.098 seconds.
+􁁛  Test recoveryCanItselfBeInterruptedWithoutDeletingRestoredFiles() passed after 0.098 seconds.
+􁁛  Suite "Magisk boot images and per-device isolation" passed after 0.105 seconds.
+􁁛  Suite "Frida download validation and native decompression" passed after 0.105 seconds.
+􁁛  Suite "Android versions, automatic root and device removal" passed after 0.105 seconds.
+􀢄  Suite "Emulator port reservations" failed after 0.105 seconds with 1 issue.
+􁁛  Suite "Game input and flexible hardware" passed after 0.105 seconds.
+􁁛  Suite "Repository selection and download integrity" passed after 0.105 seconds.
+􁁛  Test serverIgnoringRangeReplacesRatherThanAppends() passed after 0.099 seconds.
+􁁛  Suite "Embedded display protocol and input mapping" passed after 0.105 seconds.
+􁁛  Suite "Pinned Frida offline cache" passed after 0.105 seconds.
+􁁛  Suite "Device configuration rules" passed after 0.105 seconds.
+􁁛  Suite "FPS relative camera and pointer ownership" passed after 0.105 seconds.
+􁁛  Test invalidCacheMetadataOrOversizedFileStartsFresh(invalidMetadata:) with 2 test cases passed after 0.106 seconds.
+􁁛  Suite "Adding Google Play without losing AOSP data" passed after 0.107 seconds.
+􁁛  Test stoppedSessionNeverDownloadsOrReportsAnActiveOverride() passed after 0.106 seconds.
+􁁛  Test opensResolvedLauncherWithoutDefaultCategoryRequirement() passed after 0.106 seconds.
+􁁛  Suite "Display modes, capture policy and decoder backpressure" passed after 0.107 seconds.
+􁁛  Test shellPathsCannotExecuteSubstitutions() passed after 0.107 seconds.
+􁁛  Test drainsLargeOutputWithoutDeadlock() passed after 0.107 seconds.
+􁁛  Suite "Device configuration" passed after 0.108 seconds.
+􁁛  Test failedActivityLaunchDoesNotReportSuccess() passed after 0.109 seconds.
+􁁛  Test newerAndroidUsesOriginalPolicyWithoutLegacySurfaceHooks() passed after 0.109 seconds.
+􁁛  Test surfaceCreationHandlesInlinedPolicyAndForwardsArguments(api:) with 4 test cases passed after 0.109 seconds.
+􁁛  Test restoresWindowFlagsWhenSurfaceCreationThrows(api:) with 4 test cases passed after 0.109 seconds.
+􁁛  Test devicePolicyStillProtectsCreationAndUpdates(api:) with 4 test cases passed after 0.109 seconds.
+􁁛  Suite "Capture policy preserves other restrictions" passed after 0.110 seconds.
+􁁛  Test rejectsOtherPackagesOrInjectedComponents() passed after 0.109 seconds.
+􁁛  Test rejectsTraversalBeforeCreatingExtractionDirectory() passed after 0.110 seconds.
+􁁛  Test waitsForNewlyInstalledLauncherAndStopsAtTheBound() passed after 0.110 seconds.
+􁁛  Suite "Android launcher activity resolution" passed after 0.111 seconds.
+􁁛  Test failedRecoveryKeepsBackupAndCanResumeAfterIOProblemIsFixed() passed after 0.099 seconds.
+􁁛  Test wrongContentRangeNeverAppendsToPartial() passed after 0.099 seconds.
+􁁛  Suite "Crash recovery and exclusive data access" passed after 0.113 seconds.
+􁁛  Test cachedArchiveIsVerifiedAndCorruptDataIsDiscarded() passed after 0.099 seconds.
+􁁛  Test digestMismatchAfterNetworkDownloadCannotBecomeAnInstalledArchive() passed after 0.101 seconds.
+􁁛  Test cancellationKeepsWrittenBytesAndDoesNotRetry() passed after 0.114 seconds.
+􁁛  Test retriesTransientHTTPFailuresWithoutLosingPartial(status:) with 3 test cases passed after 0.115 seconds.
+􁁛  Test changedValidatorOrUnsatisfiableRangeRestartsSafely(changedValidator:) with 2 test cases passed after 0.115 seconds.
+􁁛  Test retriesLostConnectionUsingRangeAndIfRange() passed after 0.115 seconds.
+􁁛  Test preservesPartialAfterFailureAndResumesWithNewDownloader() passed after 0.119 seconds.
+􁁛  Test bootInstallerPreservesUnownedScript() passed after 0.188 seconds.
+􁁛  Test supportsCancellation() passed after 0.202 seconds.
+􁁛  Test bootHookHonorsDisabledFlag() passed after 0.191 seconds.
+􁁛  Test timesOutHungProcess() passed after 0.213 seconds.
+􁁛  Test extractsStreamingZIP64AndPreservesExecutablePermissions() passed after 0.213 seconds.
+􁁛  Suite "SDK ZIP extraction" passed after 0.214 seconds.
+􁁛  Test resumesAfterAnActualTCPDisconnect() passed after 0.293 seconds.
+􁁛  Suite "Resumable runtime downloads" passed after 0.294 seconds.
+􁁛  Test probeCleanupDeletesOnlyItsOwnToken() passed after 0.290 seconds.
+􁁛  Test rejectsInvalidBackupBeforePublishingAnything(kind:) with 5 test cases passed after 0.362 seconds.
+􁁛  Test legacyVersionTwoKeepsExistingGameLayoutAndDefaultsFPS() passed after 0.410 seconds.
+􁁛  Test corruptPayloadCannotReplaceCurrentMachine() passed after 0.473 seconds.
+􁁛  Test replacingRestoresSelectedIdentityAndKeepsBackupAndOtherDevices() passed after 0.492 seconds.
+􁁛  Test rejectsBackingFilesOutsideTheSourceMachine() passed after 0.779 seconds.
+􁁛  Test rejectsAnEmulatorThatOutlivedItsAppSession() passed after 0.786 seconds.
+􁁛  Test clonedMachineStaysIndependentAfterOriginalIsDeleted() passed after 0.793 seconds.
+􁁛  Test backupAndRestorePreserveDataKeysAndRemapMagisk(magisk:) with 2 test cases passed after 0.813 seconds.
+􁁛  Test legacyVersionOneBackupRestoresWithOriginalHardwareAndControlsDefaults() passed after 0.817 seconds.
+􁁛  Test cancellationNeverPublishesPartialBackupOrNewProfile(backup:) with 2 test cases passed after 0.835 seconds.
+􁁛  Test refusesRunningDevicesAndExistingBackupDestinations() passed after 0.893 seconds.
+􁁛  Test rejectsBackingSymlinksWithoutTouchingTheirTarget() passed after 0.929 seconds.
+􁁛  Test latestVersionPreservesHardwareAndControlsAcrossBackupRestoreAndClone() passed after 1.036 seconds.
+􁁛  Suite "Offline device backup, restore and cloning" passed after 1.037 seconds.
+􁁛  Test refusesOtherOverlaysWithoutDeletingExistingProbe() passed after 1.145 seconds.
+􁁛  Test disablingBootFlagDoesNotDeleteBacking() passed after 1.143 seconds.
+􁁛  Test rejectsUnownedDirectoriesWithoutFormatting() passed after 1.244 seconds.
+􁁛  Test bootInstallerIsIdempotentAndNeverMountsLate() passed after 1.245 seconds.
+􁁛  Test permanentBackingMountFailureIsNotRetried() passed after 1.251 seconds.
+􁁛  Test disablingPreservesOtherSettingsAndRootGrants() passed after 1.352 seconds.
+􁁛  Suite "Frida API 32 Zygisk compatibility" passed after 1.353 seconds.
+􁁛  Test failedFormatDoesNotPublishOrDeleteUnrelatedFiles() passed after 1.348 seconds.
+􁁛  Test activationIsIdempotentAndPreservesExistingBacking() passed after 1.461 seconds.
+􁁛  Test bootHookMountsAndRecordsThisBootWithoutLeavingProbe() passed after 1.539 seconds.
+􁁛  Test failedMountUnwindsOnlyItsOwnMountAndCanRetry() passed after 1.661 seconds.
+􁁛  Test refusesToRootAnotherAVD() passed after 1.875 seconds.
+􁁛  Test playImageVerifiesGooglePackagesWithoutCallingRoot() passed after 2.206 seconds.
+􁁛  Test refusesToReportPlayReadyWhenServicesAreMissing() passed after 2.208 seconds.
+􁁛  Test missingManagerRejectsUnverifiedCachedAPK() passed after 2.210 seconds.
+􁁛  Test deniedMagiskRequestDoesNotReportRoot() passed after 2.237 seconds.
+􁁛  Test alreadyRootedAOSPDoesNotRestartADBD() passed after 2.409 seconds.
+􁁛  Test systemWritesMustBeVisibleOutsideRootNamespace() passed after 2.532 seconds.
+􁁛  Test incompleteMagiskSetupExplainsRequiredActionBeforeReboot() passed after 2.642 seconds.
+􁁛  Test playSystemWritesUseGlobalMountNamespace() passed after 2.747 seconds.
+􁁛  Test verifiesMagiskSUWhileKeepingADBDUnprivileged() passed after 2.755 seconds.
+􁁛  Test waitsForDelayedLoopNodeWithBoundedRetries(failures:) with 2 test cases passed after 3.268 seconds.
+􁁛  Suite "Writable system lifecycle" passed after 3.279 seconds.
+􁁛  Test rootLifecycleWithControlledADB() passed after 4.193 seconds.
+􁁛  Test rootReconnectsAfterADBDClosesTransport(message:) with 3 test cases passed after 4.724 seconds.
+􁁛  Test aospSystemWritesUseVerifiedRoot() passed after 5.047 seconds.
+􁁛  Suite "Child process lifecycle" passed after 5.047 seconds.
+􀢄  Test run with 141 tests in 22 suites failed after 5.048 seconds with 1 issue.
+Note: Some test targets reported failures:
+  - MandroidCoreTests (Swift Testing)

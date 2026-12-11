@@ -1,0 +1,11 @@
+{
+  "bridgeVersion": "7.1.0",
+  "bridgeCommit": "f9d1620947f926fa0f5c8ba2095666be74fb2e36",
+  "registry": "https://registry.npmjs.org/frida-java-bridge/7.1.0",
+  "integrity": "sha512-pO4EiE44n1gIdIhR9twHEKeAssQN9d546ZTl+AjEcrTrFL8FiaT9Zkoc0mabwxU/qbZsEJ/yQt++MSMv7k8jLQ==",
+  "bridgeSource": "https://raw.githubusercontent.com/frida-packages/frida-java-bridge/f9d1620947f926fa0f5c8ba2095666be74fb2e36/lib/android.js",
+  "bridgeSHA256": "119771f9c5b86254ece5ff7cb55e614154497f6d9fddde8240f9dafa37b0061e",
+  "bridgeMatchesInstalled": true,
+  "artThreadListSHA256": "dc2de8609173263a2bc7f092bb8ca87f805cadf827ae30f801b9d884c166b690",
+  "artMatchesSaved": true
+}

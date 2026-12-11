@@ -1,0 +1,11 @@
+--------- beginning of main
+12-11 19:52:34.942  2916  2916 I oide.fridaprob: Late-enabling -Xcheck:jni
+12-11 19:52:35.908  2916  2916 D CompatibilityChangeReporter: Compat change id reported: 171979766; UID 10150; state: ENABLED
+12-11 19:52:35.977  2916  2916 V GraphicsEnvironment: ANGLE Developer option for 'app.mandroide.fridaprobe' set to: 'default'
+12-11 19:52:35.977  2916  2916 V GraphicsEnvironment: ANGLE GameManagerService for app.mandroide.fridaprobe: false
+12-11 19:52:35.977  2916  2916 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+12-11 19:52:35.978  2916  2916 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 19:52:35.978  2916  2916 D NetworkSecurityConfig: No Network Security Config specified, using platform default
+12-11 19:52:36.227  2916  2916 F oide.fridaprob: instrumentation.cc:380] While walking Probe-deopt-0 found unexpected non-runtime method without instrumentation exit return or interpreter frame. method is void app.mandroide.fridaprobe.Probe$1.run() return_pc is 6dd46ce080 dex pc: 1e
+--------- beginning of crash
+12-11 19:52:36.240  2916  2916 F libc    : Fatal signal 11 (SIGSEGV), code 2 (SEGV_ACCERR), fault addr 0x6d946d7880 in tid 2916 (oide.fridaprobe), pid 2916 (oide.fridaprobe)

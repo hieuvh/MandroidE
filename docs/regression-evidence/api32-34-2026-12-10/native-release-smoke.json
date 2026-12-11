@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "isolatedLibraryInitiallyEmpty": true,
+  "newDeviceSheetOpened": true,
+  "androidAPIsListed": [
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "api32SelectionUsesMagisk": "26.4",
+  "cancelLeavesTestProfilesEmpty": true,
+  "testAppStopped": true,
+  "uiToolUnexpectedRelaunchWithoutDataRoot": true,
+  "relaunchStoppedBeforeFurtherInteraction": true,
+  "baselineFilesWithChangedSizeOrMtimeAfterRelaunch": 0,
+  "fullSHA256Comparison": "passed: 542 original files unchanged in SHA-256, size and mtime",
+  "aospAPI32CompatibilityNoticeVisible": true,
+  "fridaVersionFieldRemainsEditable": true,
+  "compatibilityCheckUsedTestProfileOnly": true,
+  "api32CompatibilityNoticeVisible": true,
+  "adaptiveWorkspace": {
+    "passed": true,
+    "windowWidthPoints": 1080,
+    "compactMainColumnPoints": 275,
+    "inspectorOpen": true,
+    "menuListsAllFourSections": true,
+    "menuSwitchToControlsPassed": true,
+    "command2ShowsConfiguration": true,
+    "command1RestoresFourTabs": true,
+    "androidVideoRemained720x1280": true,
+    "statusStayedOnSingleLine": true,
+    "stoppedAVDBeforeClosingApp": true,
+    "nativeToolSessionRecoveredAfterExpiry": true
+  }
+}

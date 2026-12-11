@@ -1,0 +1,17 @@
+[
+  {
+    "case": "control-no-frida-01",
+    "bootID": "ac4f5566-fd68-4746-b9c7-575f8647e23c",
+    "nativeCrashes": 0
+  },
+  {
+    "case": "control-no-frida-02",
+    "bootID": "0cdc6937-96e7-4650-a720-459452cd71cf",
+    "nativeCrashes": 1
+  },
+  {
+    "case": "control-no-frida-03",
+    "bootID": "f988cdff-8567-4fc3-b20f-2fd5cb6db7a1",
+    "nativeCrashes": 0
+  }
+]
